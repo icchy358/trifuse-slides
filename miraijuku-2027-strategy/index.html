@@ -1,0 +1,1603 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="kit-version" content="live_slides_kit skeleton v1.3">
+<title>2027年の投資戦略｜強気・中立・弱気で何を確認し、どう動くか（SVG＋写真版）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!--
+  動く資料の骨組み（skeleton v1.3）
+  ・この1ファイルを案件のフォルダへ deck.html の名前で写し、【ここから中身】〜【ここまで中身】の section を書き換えて作る。
+  ・【骨組み】と書いた CSS と JS は書き換えない（台紙・操作・段階・スマホ・台本欄・足・写真）。
+  ・図は【型】の見本を写して使う。型に無い図は「案件ごとの図」の欄へ CSS を足す。
+  ・学ぶための資料・発信用の資料は【型8】図が主役 を基本にする（図を画面いっぱいに置き、説明は図の中と下の1文だけ）。
+    左右に並べる型（型2・型4・型6）は社内報告向け。型8 は、パソコン用の横長の図とスマホ用の縦長の図の2つを必ず描く。
+  ・build_deck.py が、二重の波かっこで囲んだ6つの印（版・題・足の文字・使わない語・案件の色・台本欄）を差し込む。印は消さない。
+  ・できたら必ず node check.js <できたファイル> を打ち、合格（終了コード 0）になるまで直す。
+-->
+<style>
+/* ===== 【骨組み】色の変数。既定は TriFuse の色。別の案件は brand.css で上書きする ===== */
+:root{
+  --navy:#0F1B2D; --ink:#16233A; --ink2:#5A6B82; --paper:#F7F9FC; --white:#FFFFFF;
+  --sky:#65CCFE; --muted:#6B7C93; --rule:#D8DFE8;
+  --warn:#F88039; --warnT:#B5500F; --safe:#2B5FA8; --ok:#2E9A7F; --okT:#1F7A63;
+  --brand:linear-gradient(90deg,#2B5FA8,#65CCFE,#40B69A,#82D548,#FEDA37,#F88039);
+  --coverbg:linear-gradient(90deg,#EAF4FF,#FFF3E3);
+  --font:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --mono:"Roboto Mono",ui-monospace,monospace;
+  --bg:var(--paper); --card:#FFFFFF; --cardline:var(--rule);
+}
+.theme-photo{--bg:#FFFFFF; --card:#F7F9FC}
+.theme-photo{
+  --navy:#13293D;
+  --safe:#1B6B7A;
+  --sky:#8ED8E3;
+  --ink:#162A3A;
+  --muted:#4D6373;
+  --ok:#1F8A6C;
+  --okT:#176951;
+  --warn:#E0702A;
+  --warnT:#B34E12;
+  --danger:#C83E3B;
+  --brand:linear-gradient(90deg,#1B6B7A,#4CB5AB,#D49A45);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#E9EDF3;color:var(--ink);font-family:var(--font);overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+.theme-trifuse .only-b{display:none!important}
+.theme-photo .only-a{display:none!important}
+
+/* ===== 【骨組み】台紙 1280×720 ===== */
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center;background:var(--bg);overflow:hidden;box-shadow:0 10px 50px rgba(15,27,45,.18)}
+.slide{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease;transform:translateX(26px)}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+.slide.prev{transform:translateX(-26px)}
+
+/* 見出しの帯（タイトルは2行まで） */
+.hd{position:absolute;left:0;top:0;right:0;height:104px;background:var(--navy);color:#fff;padding:0 56px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;isolation:isolate}
+.hd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--brand)}
+.hd .chap{font-size:15px;font-weight:700;color:var(--sky);letter-spacing:.12em;margin-bottom:4px}
+.hd h2{font-size:31px;font-weight:900;line-height:1.25;letter-spacing:.01em}
+.theme-photo .hd{background:linear-gradient(100deg,var(--navy),var(--safe))}
+/* 写真: data-photo と data-credit を付けた要素。読めたときだけ写真とクレジットが出る */
+.pbg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:-2}
+.pbg.mono{filter:grayscale(1) contrast(1.1)}
+.theme-trifuse .pbg,.theme-trifuse .credit{display:none}
+.hd .pbg.loaded+.shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,27,45,.92) 0%,rgba(15,27,45,.78) 45%,rgba(15,27,45,.35) 100%)}
+.credit{position:absolute;right:14px;bottom:10px;font-size:12px;color:rgba(255,255,255,.8);letter-spacing:.02em;z-index:3}
+.body{position:absolute;left:56px;right:56px;top:128px;bottom:58px}
+.ft{position:absolute;left:0;right:0;bottom:0;height:44px;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding:0 56px;font-size:12px;color:var(--muted);background:var(--bg)}
+.ft .no{font-family:var(--mono)}
+
+/* ===== 【骨組み】共通の部品 ===== */
+.card{background:var(--card);border:1px solid var(--cardline);border-radius:14px;padding:18px 20px}
+.theme-trifuse .card{box-shadow:0 2px 10px rgba(15,27,45,.05)}
+.lead{font-size:17px;color:var(--ink2);line-height:1.75}
+.hl{color:var(--safe);font-weight:900}
+.wt{color:var(--warnT);font-weight:900}
+.okt{color:var(--okT);font-weight:900}
+.mono{font-family:var(--mono)}
+.t3{font-size:19px;font-weight:900;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:30px;background:#EAF4FF;color:var(--safe)}
+.tag.w{background:#FFF1E6;color:var(--warnT)}
+.tag.g{background:#E7F6F1;color:var(--okT)}
+.row{display:flex;gap:18px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fade{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.slide.active .fade{opacity:1;transform:none}
+.slide.active .d1{transition-delay:.1s}.slide.active .d2{transition-delay:.25s}.slide.active .d3{transition-delay:.4s}
+.slide.active .d4{transition-delay:.55s}.slide.active .d5{transition-delay:.7s}.slide.active .d6{transition-delay:.85s}
+.ico{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible;flex:none}
+.btn{background:#fff;color:var(--ink);border:1.5px solid var(--rule);border-radius:8px;padding:7px 14px;font-size:14px;font-weight:700}
+.btn:hover{border-color:var(--safe)}
+.btn.pr{background:var(--safe);color:#fff;border-color:var(--safe)}
+.hint{font-size:12px;color:var(--muted)}
+.quote{border-left:5px solid var(--safe);background:var(--card);border-radius:0 12px 12px 0;padding:14px 20px;font-size:18px;font-weight:700;line-height:1.7}
+.theme-trifuse .quote{background:#fff}
+.stepbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.src{font-size:12px;color:var(--muted);margin-top:8px}
+
+/* ===== 【型】段階で出る要素: data-s="k" を付けると k 段階目で .on が付く ===== */
+.rev{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.rev.on{opacity:1;transform:none}
+
+/* ===== 【型1】表紙 ===== */
+.cover{position:absolute;inset:0}
+.theme-trifuse .cover{background:var(--coverbg)}
+.cover .brandbar{position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--brand)}
+.cover .kicker{font-size:16px;color:var(--ink2);font-weight:700;letter-spacing:.06em}
+.cover h1{font-size:50px;font-weight:900;line-height:1.22;color:var(--ink);letter-spacing:.01em}
+.cover h1 .hl2{color:var(--safe)}
+.cover .sub{font-size:19px;color:var(--ink2);line-height:1.7;font-weight:500}
+.theme-trifuse .cover-text{position:absolute;left:72px;top:170px;width:1000px;display:flex;flex-direction:column;gap:22px}
+.theme-photo .cover-text{position:absolute;left:64px;right:64px;top:392px;display:flex;flex-direction:column;gap:12px}
+.theme-photo .cover h1{font-size:46px}
+.theme-photo .cover .sub{font-size:17px}
+.cover-photo{position:absolute;left:0;right:0;top:0;height:360px;overflow:hidden;background:linear-gradient(135deg,var(--ink),var(--safe));isolation:isolate}
+.cover-photo .pbg{z-index:0}
+
+/* ===== 【型2】問いと要点（要点が1つずつ出る） ===== */
+.ask{font-size:30px;font-weight:900;line-height:1.5}
+.points{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.pt{display:grid;grid-template-columns:54px 1fr;align-items:center;gap:16px;padding:14px 20px}
+.pt .ico{width:40px;height:40px;color:var(--safe)}
+.pt h4{font-size:20px;font-weight:900}
+.pt p{font-size:15.5px;color:var(--ink2);margin-top:2px;line-height:1.55}
+
+/* ===== 【型3】流れ図（→ で1つずつ点く。最後の箱が結論） ===== */
+.flow{display:flex;align-items:stretch}
+.fs{flex:1;background:var(--card);border:1.5px solid var(--cardline);border-radius:12px;padding:12px 10px;text-align:center;font-size:16px;font-weight:700;line-height:1.5;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:.32;transform:scale(.96);transition:all .45s ease;min-height:132px}
+.fs .n{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:4px}
+.fs .ico{width:34px;height:34px;color:var(--muted);margin-bottom:6px;transition:color .4s}
+.fs.on{opacity:1;transform:none;border-color:var(--c,var(--safe));box-shadow:0 8px 24px -12px var(--c,var(--safe))}
+.fs.on .ico,.fs.on .n{color:var(--c,var(--safe))}
+.fs.last.on{background:color-mix(in srgb,var(--c,var(--safe)) 12%,#fff)}
+.fa{width:28px;display:flex;align-items:center;justify-content:center;color:var(--rule);font-size:20px;transition:color .4s}
+.fa.on{color:var(--c,var(--safe))}
+/* 流れ図がそのページの主役のときは .tall を付けて大きくする（下を空けない） */
+.flow.tall .fs{min-height:250px;font-size:20px;padding:18px 12px}
+.flow.tall .fs .ico{width:60px;height:60px;margin-bottom:12px}
+.flow.tall .fs .n{font-size:14px;margin-bottom:8px}
+
+/* ===== 【型4】2つを比べる（左→右の順に出る。最後に差が出る） ===== */
+.vs h4{font-size:21px;font-weight:900;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.vs .ico{width:36px;height:36px}
+.vs ul{margin-left:1.2em;font-size:16px;line-height:1.9;color:var(--ink)}
+.vs.a{border-top:5px solid var(--safe)} .vs.a .ico{color:var(--safe)}
+.vs.b{border-top:5px solid var(--warn)} .vs.b .ico{color:var(--warnT)}
+
+/* ===== 【型5】折れ線グラフ（段階ごとに線が伸びる。スライドの .sK で動かす） ===== */
+.chart{width:100%;height:auto;display:block}
+.chart .ln{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.4s ease}
+.slide.s1 .chart .l1{stroke-dashoffset:0}
+.slide.s2 .chart .l2{stroke-dashoffset:0}
+.chart .mk{opacity:0;transition:opacity .5s ease .9s}
+.slide.s1 .chart .m1,.slide.s2 .chart .m2{opacity:1}
+
+/* ===== 【型6】大きな数字（開いたときに数え上がる） ===== */
+.big{display:flex;align-items:baseline;gap:10px;font-family:var(--mono);font-weight:700;color:var(--safe)}
+.big .count{font-size:96px;line-height:1}
+.big .unit{font-size:28px;color:var(--ink)}
+
+/* ===== 【型7】まとめ ===== */
+.sum{display:flex;flex-direction:column;gap:10px}
+.si{display:grid;grid-template-columns:54px 50px 1fr;align-items:center;gap:16px;padding:16px 22px}
+.si .n{font-family:var(--mono);font-size:30px;font-weight:700;color:var(--safe)}
+.si .ico{width:46px;height:46px;color:var(--safe)}
+.si h4{font-size:21px;font-weight:900}
+.si p{font-size:15.5px;color:var(--ink2);margin-top:3px;line-height:1.5}
+
+/* ===== 【型8】図が主役（学ぶための資料・発信用の資料の基本） =====
+   ・.body に hero を付け、中に図を2つ置く: <svg class="fig pc">（横長）と <svg class="fig sp">（縦長・スマホ用）
+   ・説明の文は横に並べない。図の中の、動いた所のそばに <text> で出す。下には .capbox の1文だけ
+   ・図の中の要素に付ける印（pc と sp で同じ印を使う）:
+       data-s="k"            … k 段階目から出る（.rev ふわっと出る／.pop 弾んで出る／.draw 線が伸びる）
+       class="focus"         … いまの段階だけ濃く、次の段階へ進むと薄くなる（目を新しい所へ送る）
+       data-until="k"        … k 段階目で消える
+       data-dim="k"          … k 段階目で薄くなる
+   ・.draw の線には pathLength="100" を書く（長さを数えなくてよい）
+   ・字の大きさ: pc の図は 18 以上、sp の図は 13 以上（スマホで 12px を切らないため）
+   ・段階の変化は、止まる動き（transition）で作る。回り続ける動き（animation の infinite）は飾りにだけ使う。
+     検査は回り続ける動きを止めた絵で比べるので、それだけでは「何も変わらない」になる */
+.body.hero{display:flex;flex-direction:column;gap:10px}
+.fig{display:block;width:100%;flex:1 1 0;min-height:0}
+.fig.sp{display:none}
+/* 字の色は fill 属性で書く（CSS で fill を決めると、属性の色が効かなくなる） */
+.fig text{font-family:var(--font);font-weight:700}
+.fig .draw{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100 120;stroke-dashoffset:110;transition:stroke-dashoffset .9s ease,opacity .5s ease}
+.fig .draw.on{stroke-dashoffset:0}
+.fig .pop{opacity:0;transform:scale(.6);transform-box:fill-box;transform-origin:center;transition:opacity .4s ease,transform .5s cubic-bezier(.2,1.4,.4,1)}
+.fig .pop.on{opacity:1;transform:none}
+.focus{transition:opacity .5s ease,transform .5s ease,stroke-dashoffset .9s ease}
+/* 済んだ所は薄くするが、字は読める濃さに残す（2026-11-14 の作り比べで、薄すぎて読めない字が出たため） */
+/* まとまり（g）ごと薄くしたときに、中の字が二重に薄くならないよう、字だけの決まりは字そのものに付けた印にだけ効かせる */
+.focus.on:not(.now){opacity:.6}
+.fig text.focus.on:not(.now){opacity:.72}
+[data-until],[data-dim]{transition:opacity .5s ease,transform .5s ease}
+.gone{opacity:0!important}
+.dim{opacity:.6!important}
+.fig text.dim{opacity:.72!important}
+.capbox{display:grid;align-items:center;min-height:68px;flex:none}
+.cap{grid-area:1/1;text-align:center;font-size:24px;font-weight:900;line-height:1.5;color:var(--ink);opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
+.cap.now{opacity:1;transform:none}
+
+/* ===== 案件ごとの図（型に無い図の CSS はここへ足す。.slide.sK で段階ごとに動かす） ===== */
+
+/* ===== 案件ごとの図（全ページで話の内容と連想する絵の動きを作る） ===== */
+.fig text{user-select:none}
+.fig .mono{font-family:var(--mono)}
+.fig .bar-x{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);transition:transform .85s cubic-bezier(.2,.9,.2,1)}
+.fig .bar-y{transform-box:fill-box;transform-origin:center bottom;transform:scaleY(0);transition:transform .85s cubic-bezier(.2,.9,.2,1)}
+.fig .bar-y-down{transform-box:fill-box;transform-origin:center top;transform:scaleY(0);transition:transform .85s cubic-bezier(.2,.9,.2,1)}
+.fig .slide-r{opacity:0;transform:translateX(-28px);transition:opacity .55s ease,transform .65s cubic-bezier(.2,.9,.2,1)}
+.fig .slide-r.on{opacity:1;transform:none}
+.fig .slide-d{opacity:0;transform:translateY(-24px);transition:opacity .55s ease,transform .65s cubic-bezier(.2,.9,.2,1)}
+.fig .slide-d.on{opacity:1;transform:none}
+.fig .slide-u{opacity:0;transform:translateY(24px);transition:opacity .55s ease,transform .65s cubic-bezier(.2,.9,.2,1)}
+.fig .slide-u.on{opacity:1;transform:none}
+
+/* Slide 1: cover */
+.cover-svg{width:100%;height:100%;display:block}
+.cover-svg.sp{display:none}
+.mobile .cover-svg.pc{display:none}
+.mobile .cover-svg.sp{display:block}
+.cover-svg .compass-needle{transform-box:fill-box;transform-origin:center;transform:rotate(-55deg);transition:transform .9s cubic-bezier(.2,1.2,.3,1)}
+.slide[data-n="cover"].s1 .compass-needle{transform:rotate(0deg)}
+.slide[data-n="cover"].s2 .compass-needle{transform:rotate(28deg)}
+.cover-svg .draw{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100 120;stroke-dashoffset:110;transition:stroke-dashoffset .9s ease}
+.cover-svg .draw.on{stroke-dashoffset:0}
+.cover-svg .pop{opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .55s cubic-bezier(.2,1.3,.4,1)}
+.cover-svg .pop.on{opacity:1;transform:none}
+/* 文字を含む要素が段階0で12px未満に縮まないよう、popの初期縮小を抑える */
+.fig .pop,.sum-svg .pop{transform:scale(.86)}
+
+/* Slide 2: gauge（3計器の針が振れて追加投資ペダルが動く） */
+.slide[data-n="gauge"] .needle{transform-box:fill-box;transform-origin:50% 85%;transform:rotate(-52deg);transition:transform .9s cubic-bezier(.2,1.25,.3,1)}
+.slide[data-n="gauge"].s1 .needle.n1{transform:rotate(36deg)}
+.slide[data-n="gauge"].s1 .needle.n2{transform:rotate(-8deg)}
+.slide[data-n="gauge"].s1 .needle.n3{transform:rotate(22deg)}
+.slide[data-n="gauge"] .knob{transform:translateY(0);transition:transform .75s cubic-bezier(.2,1.2,.3,1)}
+.slide[data-n="gauge"].s3 .knob.pc-k{transform:translateY(-64px)}
+.slide[data-n="gauge"].s3 .knob.sp-k{transform:translateX(84px)}
+
+/* Slide 3: baseline（3地域のバーが伸びて基準旗と上下矢印が出る） */
+.slide[data-n="baseline"].s1 .bar-x{transform:scaleX(1)}
+
+/* Slide 4: bull（インフレ温度計が下がり、利益バーが伸び、一時停止バーが降りる） */
+.slide[data-n="bull"] .thermo-lv{transform-box:fill-box;transform-origin:center bottom;transform:scaleY(1);transition:transform .85s ease}
+.slide[data-n="bull"].s1 .thermo-lv{transform:scaleY(.45)}
+.slide[data-n="bull"].s1 .bar-y{transform:scaleY(1)}
+.slide[data-n="bull"] .coin{opacity:0;transform:translate(-70px,35px);transition:opacity .45s ease,transform .7s cubic-bezier(.2,1.1,.3,1)}
+.slide[data-n="bull"].s2 .coin{opacity:1;transform:none}
+.slide[data-n="bull"] .coin.c2{transition-delay:.12s}
+.slide[data-n="bull"] .coin.c3{transition-delay:.24s}
+.slide[data-n="bull"] .trim-cap{transform:translateX(0);opacity:1;transition:transform .7s ease,opacity .7s ease}
+.slide[data-n="bull"].s3 .trim-cap{transform:translateX(26px);opacity:.35}
+
+/* Slide 5: neutral（振り子が傾き、企業A上昇・企業B下降、資金が1回分移動） */
+.slide[data-n="neutral"] .pendulum{transform-box:fill-box;transform-origin:50% 0%;transform:rotate(0deg);transition:transform .85s cubic-bezier(.2,1.2,.3,1)}
+.slide[data-n="neutral"].s1 .pendulum{transform:rotate(-20deg)}
+.slide[data-n="neutral"] .firm-up{transform:translateY(0);transition:transform .75s ease}
+.slide[data-n="neutral"].s1 .firm-up{transform:translateY(-22px)}
+.slide[data-n="neutral"].s3 .firm-up{transform:translateY(-32px)}
+.slide[data-n="neutral"] .firm-dn{transform:translateY(0);transition:transform .75s ease}
+.slide[data-n="neutral"].s1 .firm-dn{transform:translateY(22px)}
+.slide[data-n="neutral"] .fund-move{opacity:0;transform:translateX(-95px);transition:opacity .45s ease,transform .75s cubic-bezier(.2,1.1,.3,1)}
+.slide[data-n="neutral"].s2 .fund-move{opacity:1;transform:none}
+.slide[data-n="neutral"] .fund-move-sp{opacity:0;transform:translateY(50px);transition:opacity .45s ease,transform .75s cubic-bezier(.2,1.1,.3,1)}
+.slide[data-n="neutral"].s2 .fund-move-sp{opacity:1;transform:none}
+
+/* Slide 6: bear（バルブが絞られ、景気後退柱が沈み、インフレ柱とPER風船が膨らむ） */
+.slide[data-n="bear"] .valve{transform-box:fill-box;transform-origin:center;transform:rotate(0deg);transition:transform .8s ease}
+.slide[data-n="bear"].s1 .valve{transform:rotate(90deg)}
+.slide[data-n="bear"].s2 .bar-y-down{transform:scaleY(1)}
+.slide[data-n="bear"].s3 .bar-y{transform:scaleY(1)}
+.slide[data-n="bear"] .balloon{transform-box:fill-box;transform-origin:center;transform:scale(.82);opacity:.3;transition:transform .75s cubic-bezier(.2,1.3,.3,1),opacity .5s ease}
+.slide[data-n="bear"].s3 .balloon{transform:scale(1);opacity:1}
+
+/* Slide 7: ratecut（金利レバーが下に倒れ、上下ルートに分岐する） */
+.slide[data-n="ratecut"] .lever{transform-box:fill-box;transform-origin:15% 50%;transform:rotate(-32deg);transition:transform .8s cubic-bezier(.2,1.25,.3,1)}
+.slide[data-n="ratecut"].s1 .lever{transform:rotate(32deg)}
+
+/* Slide 8: stocks（液体が満ち、虫眼鏡が動き、天秤が傾く） */
+.slide[data-n="stocks"].s1 .bar-y{transform:scaleY(1)}
+.slide[data-n="stocks"] .lens{transform:translateX(-44px);opacity:0;transition:transform .8s cubic-bezier(.2,1.1,.3,1),opacity .45s ease}
+.slide[data-n="stocks"].s2 .lens{transform:none;opacity:1}
+.slide[data-n="stocks"] .beam{transform-box:fill-box;transform-origin:center;transform:rotate(0deg);transition:transform .85s cubic-bezier(.2,1.2,.3,1)}
+.slide[data-n="stocks"].s3 .beam{transform:rotate(-7deg)}
+
+/* Slide 9: physicalai（ロボットが階段を登り、スイッチと温度計が動く） */
+.slide[data-n="physicalai"] .bot-pc{transform:translate(0,0);transition:transform .8s cubic-bezier(.2,1.1,.3,1)}
+.slide[data-n="physicalai"].s1 .bot-pc{transform:translate(185px,-38px)}
+.slide[data-n="physicalai"].s2 .bot-pc{transform:translate(555px,-114px)}
+.slide[data-n="physicalai"].s3 .bot-pc{transform:translate(925px,-190px)}
+.slide[data-n="physicalai"] .bot-sp{transform:translate(0,0);transition:transform .8s cubic-bezier(.2,1.1,.3,1)}
+.slide[data-n="physicalai"].s1 .bot-sp{transform:translate(0,68px)}
+.slide[data-n="physicalai"].s2 .bot-sp{transform:translate(0,204px)}
+.slide[data-n="physicalai"].s3 .bot-sp{transform:translate(0,340px)}
+.slide[data-n="physicalai"] .sw-knob{transform:translateX(0);transition:transform .6s ease}
+.slide[data-n="physicalai"].s2 .sw-knob{transform:translateX(26px)}
+
+/* Slide 10: dip_setup（隔離ロックと南京錠、100万円タンクの4分割） */
+.slide[data-n="dip_setup"] .shackle{transform:translateY(-10px);transition:transform .6s cubic-bezier(.2,1.3,.3,1)}
+.slide[data-n="dip_setup"].s2 .shackle{transform:translateY(0)}
+
+/* Slide 11: dip_steps（資金ブロックが各下落ラインへ落下投入される） */
+.slide[data-n="dip_steps"] .drop1{opacity:0;transform:translateY(-42px);transition:opacity .45s ease,transform .7s cubic-bezier(.2,1.15,.3,1)}
+.slide[data-n="dip_steps"].s1 .drop1{opacity:1;transform:none}
+.slide[data-n="dip_steps"] .drop2{opacity:0;transform:translateY(-42px);transition:opacity .45s ease,transform .7s cubic-bezier(.2,1.15,.3,1)}
+.slide[data-n="dip_steps"].s2 .drop2{opacity:1;transform:none}
+.slide[data-n="dip_steps"] .drop3{opacity:0;transform:translateY(-42px);transition:opacity .45s ease .15s,transform .7s cubic-bezier(.2,1.15,.3,1) .15s}
+.slide[data-n="dip_steps"].s2 .drop3{opacity:1;transform:none}
+
+/* Slide 12: summary（左に動くサイクル図、右に3つのまとめ） */
+.sum-grid{display:grid;grid-template-columns:420px 1fr;gap:24px;align-items:center;height:100%}
+.sum-svg{width:100%;height:auto;display:block}
+.sum-svg text{font-family:var(--font);font-weight:700}
+.sum-svg .draw{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100 120;stroke-dashoffset:110;transition:stroke-dashoffset .85s ease}
+.sum-svg .draw.on{stroke-dashoffset:0}
+.sum-svg .pop{opacity:0;transform:scale(.86);transform-box:fill-box;transform-origin:center;transition:opacity .45s ease,transform .55s cubic-bezier(.2,1.3,.4,1)}
+.sum-svg .pop.on{opacity:1;transform:none}
+.mobile .sum-grid{grid-template-columns:1fr!important;gap:14px!important}
+.mobile .sum-svg{max-width:340px;margin:0 auto}
+.mobile .sum-svg text{font-size:16px}
+
+
+/* ===== 【骨組み】操作まわり ===== */
+#progress{position:absolute;left:0;top:0;height:4px;background:var(--sky);transition:width .4s ease;z-index:20}
+#nav{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;z-index:50;opacity:.3;transition:opacity .3s}
+#nav:hover{opacity:1}
+#nav button{background:#fff;color:var(--ink);border:1px solid var(--rule);border-radius:8px;width:40px;height:34px;font-size:14px}
+#nav button.wide{width:auto;padding:0 12px;font-size:13px}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:rgba(255,255,255,.98);border-top:4px solid var(--sky);padding:16px 32px 60px;font-size:16px;line-height:1.95;color:var(--ink);transform:translateY(100%);visibility:hidden;transition:transform .35s ease,visibility 0s linear .35s;z-index:40;box-shadow:0 -10px 30px rgba(15,27,45,.12)}
+#notes.show{transform:none;visibility:visible;transition:transform .35s ease}
+#notes h4{font-size:13px;color:var(--safe);letter-spacing:.12em;margin-bottom:6px}
+#notes p{margin-bottom:8px}
+#notes .dir{display:block;color:var(--warnT);font-size:14px;background:#FFF5EC;border-radius:6px;padding:2px 10px;margin:6px 0}
+#notes ul,#notes ol{margin:4px 0 10px 1.6em}
+#help{position:fixed;left:16px;bottom:14px;font-size:12px;color:var(--ink2);z-index:50;transition:opacity .6s;background:rgba(255,255,255,.9);padding:4px 10px;border-radius:6px}
+#help.hide{opacity:0;pointer-events:none}
+.notes-src{display:none}
+
+/* ===== 【骨組み】スマホ（縦）: 1枚ずつ縦スクロールで読む ===== */
+.mobile,.mobile body{height:auto;overflow:auto}
+.mobile #viewport{position:static;display:block}
+.mobile #stage{width:100%;height:auto;min-height:100vh;transform:none!important;box-shadow:none;overflow:visible}
+.mobile .slide{position:relative;inset:auto;display:none;transform:none;transition:none;opacity:1;padding-bottom:92px}
+.mobile .slide.active{display:block}
+.mobile .hd{position:relative;height:auto;padding:16px 16px 18px}
+.mobile .hd h2{font-size:21px}
+.mobile .hd .chap{font-size:12px}
+.mobile .body{position:relative;left:auto;right:auto;top:auto;bottom:auto;padding:16px 14px 8px;display:flex!important;flex-direction:column;gap:14px!important}
+.mobile .body>*{margin-top:0!important;margin-bottom:0!important}
+.mobile .ft{position:relative;height:auto;padding:12px 14px;font-size:12px;gap:8px}
+.mobile .g2,.mobile .g3{grid-template-columns:1fr!important}
+.mobile .g4{grid-template-columns:1fr 1fr}
+.mobile .row{flex-direction:column}
+.mobile .card{padding:14px}
+.mobile .lead,.mobile p{font-size:15px!important}
+.mobile .quote{font-size:16px!important}
+.mobile .t3{font-size:17px}
+.mobile .ask{font-size:22px}
+.mobile svg:not(.ico){max-width:100%;height:auto!important}
+.mobile .flow{flex-direction:column;gap:2px}
+.mobile .fs{min-height:0;flex-direction:row;gap:10px;text-align:left;justify-content:flex-start;padding:10px 12px;font-size:15px}
+.mobile .flow.tall .fs{min-height:0;font-size:15px;padding:10px 12px}
+.mobile .flow.tall .fs .ico{width:30px;height:30px;margin:0}
+.mobile .flow.tall .fs .n{font-size:12px;margin:0}
+.mobile .fs br{display:none}
+.mobile .fs .ico{margin:0;width:30px;height:30px}
+.mobile .fs .n{margin:0;min-width:48px}
+.mobile .fa{width:auto;height:16px;transform:rotate(90deg);font-size:14px}
+.mobile .stepbar{flex-wrap:wrap}
+.mobile .cover{position:relative;inset:auto;padding-bottom:30px}
+.mobile .cover-photo{position:relative;height:200px}
+.mobile .cover-text{position:relative!important;left:auto!important;right:auto!important;top:auto!important;width:auto!important;padding:20px 16px}
+.mobile .cover h1{font-size:28px!important}
+.mobile .cover .sub{font-size:15px!important}
+/* SVG の中の字はスマホで図ごと縮む。縮んでも 12px を切らない大きさを CSS で指定し直す */
+.mobile .chart text{font-size:40px}
+.mobile .big .count{font-size:64px}
+.mobile .si{grid-template-columns:36px 1fr;padding:12px 14px}
+.mobile .si .ico{display:none}
+.mobile .si .n{font-size:22px}
+.mobile .pt{grid-template-columns:40px 1fr;padding:12px 14px}
+/* 【型8】図が主役: スマホでは縦長の図（.fig.sp）に切り替える。図をやめて文字のカードに置き換えない */
+.mobile .body.hero{gap:8px!important}
+.mobile .fig.pc{display:none}
+.mobile .fig.sp{display:block;flex:none}
+.mobile .capbox{min-height:60px}
+.mobile .cap{font-size:17px}
+/* 幅の広い図は class="fitw" を付ける。スマホでは骨組みが zoom で自動で縮める（transform:scale は使わない） */
+.mobile .fitw{transform-origin:left top}
+.mobile #nav{left:0;right:0;bottom:0;opacity:1;background:rgba(255,255,255,.97);border-top:1px solid var(--rule);padding:8px 12px;justify-content:center;gap:10px}
+.mobile #nav button{width:64px;height:40px;font-size:16px}
+.mobile #nav button.wide{width:auto;padding:0 16px;font-size:14px}
+.mobile #bFull,.mobile #help{display:none}
+.mobile #notes{bottom:57px;max-height:55vh;padding:14px 16px 24px;font-size:15px;transform:translateY(calc(100% + 70px))}
+.mobile #notes.show{transform:none}
+.mobile #progress{position:fixed}
+</style>
+</head>
+<body class="theme-photo" data-foot="未来塾 勉強会資料 ｜ 2026年11月23日時点" data-ban="">
+<!-- アイコン集。使うときは <svg class="ico"><use href="#i-名前"/></svg>。足りない形は symbol を足す -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-chart-down" viewBox="0 0 64 64"><path d="M8 6v50h50"/><path d="M14 16l10 10 8-6 10 14 10 10"/><path d="M42 44h10V34"/></symbol>
+<symbol id="i-chart-up" viewBox="0 0 64 64"><path d="M8 6v50h50"/><path d="M14 44l10-10 8 6 10-14 10-10"/><path d="M42 16h10v10"/></symbol>
+<symbol id="i-user" viewBox="0 0 64 64"><circle cx="32" cy="18" r="9"/><path d="M14 58c0-13 8-22 18-22s18 9 18 22"/></symbol>
+<symbol id="i-users" viewBox="0 0 64 64"><circle cx="22" cy="20" r="8"/><circle cx="44" cy="22" r="7"/><path d="M6 56c0-11 7-19 16-19s16 8 16 19"/><path d="M36 40c2-2 5-3 8-3 8 0 14 7 14 17"/></symbol>
+<symbol id="i-report" viewBox="0 0 64 64"><path d="M12 6h28l10 10v42H12z"/><path d="M40 6v10h10"/><path d="M18 26l8 8 6-5 12 14"/><path d="M36 43h8v-8"/></symbol>
+<symbol id="i-yen" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26"/><path d="M20 16l12 16 12-16M32 32v18M22 34h20M22 42h20"/></symbol>
+<symbol id="i-pc" viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="34" rx="3"/><path d="M24 56h16M32 44v12"/><path d="M14 34l10-8 8 6 8-12 10 4"/></symbol>
+<symbol id="i-shield" viewBox="0 0 64 64"><path d="M32 4 54 12v16c0 14-9 25-22 32C19 53 10 42 10 28V12z"/><path d="M22 32l7 7 14-14"/></symbol>
+<symbol id="i-eye" viewBox="0 0 64 64"><path d="M4 32s10-18 28-18 28 18 28 18-10 18-28 18S4 32 4 32z"/><circle cx="32" cy="32" r="8"/></symbol>
+<symbol id="i-search" viewBox="0 0 64 64"><circle cx="27" cy="27" r="17"/><path d="M40 40l18 18"/></symbol>
+<symbol id="i-warning" viewBox="0 0 64 64"><path d="M32 6 60 56H4z"/><path d="M32 24v14"/><circle cx="32" cy="47" r="1.5" fill="currentColor"/></symbol>
+<symbol id="i-link" viewBox="0 0 64 64"><path d="M26 38l12-12"/><path d="M22 30l-6 6a9 9 0 0 0 12 12l6-6"/><path d="M42 34l6-6a9 9 0 0 0-12-12l-6 6"/></symbol>
+<symbol id="i-scale" viewBox="0 0 64 64"><path d="M32 8v48M18 56h28M10 18h44"/><path d="M10 18l-7 16h14zM54 18l-7 16h14z"/></symbol>
+<symbol id="i-flag" viewBox="0 0 64 64"><path d="M14 58V6"/><path d="M14 8h34l-8 10 8 10H14"/></symbol>
+<symbol id="i-pen" viewBox="0 0 64 64"><path d="M10 54l4-14L44 10l10 10-30 30z"/><path d="M38 16l10 10"/></symbol>
+<symbol id="i-camera" viewBox="0 0 64 64"><rect x="6" y="18" width="52" height="36" rx="5"/><path d="M22 18l4-8h12l4 8"/><circle cx="32" cy="36" r="10"/></symbol>
+<symbol id="i-check" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26"/><path d="M20 33l9 9 16-18"/></symbol>
+</defs></svg>
+
+<div id="viewport"><div id="stage">
+<div id="progress"></div>
+
+<!-- ============ 【ここから中身】 ============ -->
+
+<!-- 01. 表紙 -->
+<section class="slide" data-n="cover" data-steps="2">
+  <div class="cover">
+    <div class="cover-photo only-b" style="background:linear-gradient(135deg,#0F2436 0%,#1B6B7A 100%)">
+      <svg class="cover-svg pc" viewBox="0 0 1280 360" aria-label="2027年の3シナリオとコンパスの図（パソコン用）">
+        <!-- 土台の長期積立レール -->
+        <rect x="70" y="286" width="1140" height="34" rx="17" fill="rgba(255,255,255,0.14)" stroke="rgba(142,216,227,0.5)" stroke-width="2"/>
+        <text x="640" y="309" font-size="18" fill="#E8F6F8" text-anchor="middle" font-weight="700">土台：全世界株・TOPIX の長期積立</text>
+        <!-- コンパス円 -->
+        <circle cx="210" cy="150" r="88" fill="rgba(255,255,255,0.08)" stroke="#8ED8E3" stroke-width="3"/>
+        <circle cx="210" cy="150" r="66" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-dasharray="6 6"/>
+        <g class="compass-needle">
+          <polygon points="210,82 222,150 210,162 198,150" fill="#FEDA37"/>
+          <polygon points="210,218 222,150 210,138 198,150" fill="#8ED8E3"/>
+        </g>
+        <circle cx="210" cy="150" r="10" fill="#FFFFFF"/>
+        <text x="210" y="262" font-size="18" fill="#8ED8E3" text-anchor="middle" font-weight="700">3指標コンパス</text>
+        <!-- 3本のシナリオレール（段階1で伸びる） -->
+        <path class="draw" data-s="1" pathLength="100" d="M316 150 C460 150 520 70 760 70 L940 70" stroke="#45C49E" stroke-width="10"/>
+        <path class="draw" data-s="1" pathLength="100" d="M316 150 L940 150" stroke="#F4B942" stroke-width="10"/>
+        <path class="draw" data-s="1" pathLength="100" d="M316 150 C460 150 520 230 760 230 L940 230" stroke="#F07167" stroke-width="10"/>
+        <!-- シナリオバッジ（段階2で出る） -->
+        <g class="pop" data-s="2">
+          <rect x="955" y="42" width="245" height="56" rx="12" fill="#1F8A6C"/>
+          <text x="1077" y="77" font-size="22" fill="#FFFFFF" text-anchor="middle" font-weight="900">強気：分割購入・調整</text>
+        </g>
+        <g class="pop" data-s="2">
+          <rect x="955" y="122" width="245" height="56" rx="12" fill="#C98A1A"/>
+          <text x="1077" y="157" font-size="22" fill="#FFFFFF" text-anchor="middle" font-weight="900">中立：決算選別・待機</text>
+        </g>
+        <g class="pop" data-s="2">
+          <rect x="955" y="202" width="245" height="56" rx="12" fill="#C83E3B"/>
+          <text x="1077" y="237" font-size="22" fill="#FFFFFF" text-anchor="middle" font-weight="900">弱気：防御・指数段階</text>
+        </g>
+      </svg>
+      <svg class="cover-svg sp" viewBox="0 0 360 190" aria-label="2027年の3シナリオとコンパスの図（スマホ用）">
+        <circle cx="56" cy="76" r="38" fill="rgba(255,255,255,0.08)" stroke="#8ED8E3" stroke-width="2.5"/>
+        <g class="compass-needle">
+          <polygon points="56,44 63,76 56,82 49,76" fill="#FEDA37"/>
+          <polygon points="56,108 63,76 56,70 49,76" fill="#8ED8E3"/>
+        </g>
+        <circle cx="56" cy="76" r="5" fill="#FFFFFF"/>
+        <text x="56" y="134" font-size="13" fill="#8ED8E3" text-anchor="middle" font-weight="700">3指標</text>
+        <path class="draw" data-s="1" pathLength="100" d="M100 76 C128 76 136 34 176 34" stroke="#45C49E" stroke-width="6"/>
+        <path class="draw" data-s="1" pathLength="100" d="M100 76 H176" stroke="#F4B942" stroke-width="6"/>
+        <path class="draw" data-s="1" pathLength="100" d="M100 76 C128 76 136 118 176 118" stroke="#F07167" stroke-width="6"/>
+        <g class="pop" data-s="2">
+          <rect x="182" y="16" width="164" height="34" rx="8" fill="#1F8A6C"/>
+          <text x="264" y="38" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700">強気：分割購入</text>
+          <rect x="182" y="59" width="164" height="34" rx="8" fill="#C98A1A"/>
+          <text x="264" y="81" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700">中立：決算選別</text>
+          <rect x="182" y="102" width="164" height="34" rx="8" fill="#C83E3B"/>
+          <text x="264" y="124" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700">弱気：防御段階</text>
+        </g>
+        <rect x="14" y="150" width="332" height="28" rx="14" fill="rgba(255,255,255,0.14)" stroke="rgba(142,216,227,0.5)" stroke-width="1.5"/>
+        <text x="180" y="169" font-size="13" fill="#E8F6F8" text-anchor="middle" font-weight="700">土台：全世界株・TOPIX の長期積立</text>
+      </svg>
+    </div>
+    <div class="cover-text">
+      <div class="kicker fade d1">未来塾 勉強会資料 ｜ 2026年11月23日時点</div>
+      <h1 class="fade d2">2027年の投資戦略<br><span class="hl2">強気・中立・弱気</span>で何を確認し、どう動くか</h1>
+      <p class="sub fade d3">利益見通し・金利・雇用の3指標で局面を読み、注目銘柄と下落時ルールを数字で決める（→ キーで図が動きます）</p>
+    </div>
+    <div class="brandbar"></div>
+  </div>
+</section>
+
+<!-- 02. 土台と3つの計器 -->
+<section class="slide" data-n="gauge" data-ch="1" data-steps="3">
+  <div class="hd"><div class="chap">全体像</div><h2>長期積立の上で、何を見てペースを変える？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="長期積立の土台と3つの計器（パソコン用）">
+      <!-- 土台ブロック（s0から常時表示） -->
+      <rect x="36" y="326" width="1096" height="74" rx="16" fill="#13293D"/>
+      <text x="584" y="372" font-size="26" fill="#FFFFFF" text-anchor="middle">土台：全世界株・TOPIX の長期積立（相場にかかわらず継続）</text>
+      <!-- 3つの計器（s1で点灯・針が振れる） -->
+      <g class="rev" data-s="1">
+        <rect x="44" y="26" width="212" height="240" rx="16" fill="#F4F8FB" stroke="#1B6B7A" stroke-width="3"/>
+        <text x="150" y="64" font-size="22" fill="#13293D" text-anchor="middle">① 企業利益見通し</text>
+        <path d="M86 184 A64 64 0 0 1 214 184" fill="none" stroke="#D4E0E8" stroke-width="14" stroke-linecap="round"/>
+        <path d="M150 120 A64 64 0 0 1 214 184" fill="none" stroke="#1F8A6C" stroke-width="14" stroke-linecap="round"/>
+        <line class="needle n1" x1="150" y1="184" x2="150" y2="128" stroke="#13293D" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="150" cy="184" r="9" fill="#13293D"/>
+        <text x="150" y="234" font-size="18" fill="#176951" text-anchor="middle">上方／下方修正</text>
+      </g>
+      <g class="rev" data-s="1">
+        <rect x="278" y="26" width="212" height="240" rx="16" fill="#F4F8FB" stroke="#1B6B7A" stroke-width="3"/>
+        <text x="384" y="64" font-size="22" fill="#13293D" text-anchor="middle">② 金利</text>
+        <path d="M320 184 A64 64 0 0 1 448 184" fill="none" stroke="#D4E0E8" stroke-width="14" stroke-linecap="round"/>
+        <path d="M352 128 A64 64 0 0 1 416 128" fill="none" stroke="#D49A45" stroke-width="14" stroke-linecap="round"/>
+        <line class="needle n2" x1="384" y1="184" x2="384" y2="128" stroke="#13293D" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="384" cy="184" r="9" fill="#13293D"/>
+        <text x="384" y="234" font-size="18" fill="#B34E12" text-anchor="middle">長期金利・利下げ</text>
+      </g>
+      <g class="rev" data-s="1">
+        <rect x="512" y="26" width="212" height="240" rx="16" fill="#F4F8FB" stroke="#1B6B7A" stroke-width="3"/>
+        <text x="618" y="64" font-size="22" fill="#13293D" text-anchor="middle">③ 雇用</text>
+        <path d="M554 184 A64 64 0 0 1 682 184" fill="none" stroke="#D4E0E8" stroke-width="14" stroke-linecap="round"/>
+        <path d="M618 120 A64 64 0 0 1 682 184" fill="none" stroke="#1B6B7A" stroke-width="14" stroke-linecap="round"/>
+        <line class="needle n3" x1="618" y1="184" x2="618" y2="128" stroke="#13293D" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="618" cy="184" r="9" fill="#13293D"/>
+        <text x="618" y="234" font-size="18" fill="#1B6B7A" text-anchor="middle">失業率・景気底堅さ</text>
+      </g>
+      <!-- 連動パイプ（s2で伸びる） -->
+      <path class="draw" data-s="2" pathLength="100" d="M726 146 H824" stroke="#1B6B7A" stroke-width="10"/>
+      <polygon class="pop" data-s="2" points="818,126 854,146 818,166" fill="#1B6B7A"/>
+      <text class="rev" data-s="2" x="782" y="114" font-size="19" fill="#1B6B7A" text-anchor="middle">照合</text>
+      <!-- 追加投資のペース調整パネル（s3でスライダーが動く） -->
+      <g class="rev" data-s="3">
+        <rect x="866" y="26" width="266" height="240" rx="16" fill="#EAF4F6" stroke="#1B6B7A" stroke-width="3"/>
+        <text x="999" y="64" font-size="22" fill="#13293D" text-anchor="middle">追加投資のペース</text>
+        <rect x="900" y="92" width="18" height="148" rx="9" fill="#CBD8E2"/>
+        <g class="knob pc-k">
+          <rect x="888" y="182" width="42" height="36" rx="8" fill="#1F8A6C"/>
+          <line x1="898" y1="200" x2="920" y2="200" stroke="#FFFFFF" stroke-width="3"/>
+        </g>
+        <text x="948" y="116" font-size="20" fill="#176951">強気：分割で前向き</text>
+        <text x="948" y="172" font-size="20" fill="#B34E12">中立：決算で選別</text>
+        <text x="948" y="228" font-size="20" fill="#C83E3B">弱気：個別を絞る</text>
+      </g>
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 450" aria-label="長期積立の土台と3つの計器（スマホ用）">
+      <rect x="14" y="382" width="332" height="56" rx="12" fill="#13293D"/>
+      <text x="180" y="407" font-size="15" fill="#FFFFFF" text-anchor="middle">土台：全世界株・TOPIXの長期積立</text>
+      <text x="180" y="427" font-size="13" fill="#8ED8E3" text-anchor="middle">相場にかかわらず継続</text>
+      <g class="rev" data-s="1">
+        <rect x="14" y="14" width="104" height="142" rx="12" fill="#F4F8FB" stroke="#1B6B7A" stroke-width="2"/>
+        <text x="66" y="38" font-size="14" fill="#13293D" text-anchor="middle">① 企業利益</text>
+        <path d="M32 108 A34 34 0 0 1 100 108" fill="none" stroke="#D4E0E8" stroke-width="9" stroke-linecap="round"/>
+        <line class="needle n1" x1="66" y1="108" x2="66" y2="76" stroke="#1F8A6C" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="66" cy="108" r="5" fill="#13293D"/>
+        <text x="66" y="140" font-size="13" fill="#176951" text-anchor="middle">上方/下方</text>
+      </g>
+      <g class="rev" data-s="1">
+        <rect x="128" y="14" width="104" height="142" rx="12" fill="#F4F8FB" stroke="#1B6B7A" stroke-width="2"/>
+        <text x="180" y="38" font-size="14" fill="#13293D" text-anchor="middle">② 金利</text>
+        <path d="M146 108 A34 34 0 0 1 214 108" fill="none" stroke="#D4E0E8" stroke-width="9" stroke-linecap="round"/>
+        <line class="needle n2" x1="180" y1="108" x2="180" y2="76" stroke="#D49A45" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="180" cy="108" r="5" fill="#13293D"/>
+        <text x="180" y="140" font-size="13" fill="#B34E12" text-anchor="middle">利下げ/長期</text>
+      </g>
+      <g class="rev" data-s="1">
+        <rect x="242" y="14" width="104" height="142" rx="12" fill="#F4F8FB" stroke="#1B6B7A" stroke-width="2"/>
+        <text x="294" y="38" font-size="14" fill="#13293D" text-anchor="middle">③ 雇用</text>
+        <path d="M260 108 A34 34 0 0 1 328 108" fill="none" stroke="#D4E0E8" stroke-width="9" stroke-linecap="round"/>
+        <line class="needle n3" x1="294" y1="108" x2="294" y2="76" stroke="#1B6B7A" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="294" cy="108" r="5" fill="#13293D"/>
+        <text x="294" y="140" font-size="13" fill="#1B6B7A" text-anchor="middle">失業率</text>
+      </g>
+      <path class="draw" data-s="2" pathLength="100" d="M180 162 V214" stroke="#1B6B7A" stroke-width="7"/>
+      <polygon class="pop" data-s="2" points="166,208 194,208 180,232" fill="#1B6B7A"/>
+      <text class="rev" data-s="2" x="236" y="200" font-size="14" fill="#1B6B7A">3つを照合</text>
+      <g class="rev" data-s="3">
+        <rect x="14" y="242" width="332" height="122" rx="14" fill="#EAF4F6" stroke="#1B6B7A" stroke-width="2.5"/>
+        <text x="180" y="270" font-size="16" fill="#13293D" text-anchor="middle">追加投資のペースを調整</text>
+        <rect x="40" y="294" width="280" height="14" rx="7" fill="#CBD8E2"/>
+        <g class="knob sp-k"><rect x="44" y="284" width="44" height="34" rx="8" fill="#1F8A6C"/></g>
+        <text x="66" y="346" font-size="14" fill="#C83E3B" text-anchor="middle">弱気：抑制</text>
+        <text x="180" y="346" font-size="14" fill="#B34E12" text-anchor="middle">中立：選別</text>
+        <text x="294" y="346" font-size="14" fill="#176951" text-anchor="middle">強気：分割増</text>
+      </g>
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">まずは全世界株・TOPIXの<span class="hl">長期積立</span>を揺るがない土台にする。</div>
+      <div class="cap" data-s="1">その上で<span class="hl">企業利益・金利・雇用</span>の3つの計器を観察する。</div>
+      <div class="cap" data-s="2">3つを単体ではなく<span class="hl">照らし合わせて</span>今の局面を判断する。</div>
+      <div class="cap" data-s="3">局面に応じて<span class="okt">個別株や下落時資金のペース</span>を切り替える。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 03. 2027年の基準線 -->
+<section class="slide" data-n="baseline" data-ch="1" data-from="2026年11月23日時点の公表資料" data-steps="3">
+  <div class="hd"><div class="chap">判断の基準</div><h2>2027年の成長率見通し、どう使う？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="2027年の世界・米国・日本成長率の基準線（パソコン用）">
+      <line x1="250" y1="30" x2="250" y2="350" stroke="#9AA8BA" stroke-width="3"/>
+      <text x="250" y="382" font-size="18" fill="#4D6373" text-anchor="middle">0.0％</text>
+      <!-- 世界 IMF 3.4% -->
+      <text x="230" y="92" font-size="24" fill="#13293D" text-anchor="end">世界（IMF 10月）</text>
+      <rect class="bar-x" x="252" y="56" width="544" height="54" rx="10" fill="#1B6B7A"/>
+      <text class="rev mono" data-s="1" x="814" y="92" font-size="28" fill="#13293D">3.4％</text>
+      <!-- 米国 FRB 2.4% -->
+      <text x="230" y="196" font-size="24" fill="#13293D" text-anchor="end">米国（FRB 9月）</text>
+      <rect class="bar-x" x="252" y="160" width="384" height="54" rx="10" fill="#2B7A9E"/>
+      <text class="rev mono" data-s="1" x="654" y="196" font-size="28" fill="#13293D">2.4％</text>
+      <!-- 日本 日銀 0.7% -->
+      <text x="230" y="300" font-size="24" fill="#13293D" text-anchor="end">日本（日銀 10月）</text>
+      <rect class="bar-x" x="252" y="264" width="112" height="54" rx="10" fill="#4CB5AB"/>
+      <text class="rev mono" data-s="1" x="382" y="300" font-size="28" fill="#13293D">0.7％</text>
+      <!-- 集計差の仕切り＋基準旗（s2） -->
+      <g class="rev" data-s="2">
+        <line x1="56" y1="136" x2="900" y2="136" stroke="#CBD8E2" stroke-width="2" stroke-dasharray="8 6"/>
+        <line x1="56" y1="240" x2="900" y2="240" stroke="#CBD8E2" stroke-width="2" stroke-dasharray="8 6"/>
+        <rect x="44" y="346" width="460" height="44" rx="10" fill="#FFF4E5" stroke="#E0702A" stroke-width="2"/>
+        <text x="274" y="375" font-size="18" fill="#B34E12" text-anchor="middle">対象期間・集計差あり → 横比較せず個別の基準点にする</text>
+      </g>
+      <!-- 上方・下方修正レーン（s3） -->
+      <g class="pop" data-s="3">
+        <rect x="916" y="42" width="224" height="128" rx="14" fill="#E7F6F1" stroke="#1F8A6C" stroke-width="3"/>
+        <text x="1028" y="88" font-size="24" fill="#176951" text-anchor="middle">▲ 上方修正</text>
+        <text x="1028" y="128" font-size="19" fill="#13293D" text-anchor="middle">強気シナリオへ傾く</text>
+        <rect x="916" y="198" width="224" height="128" rx="14" fill="#FDEEEE" stroke="#C83E3B" stroke-width="3"/>
+        <text x="1028" y="244" font-size="24" fill="#C83E3B" text-anchor="middle">▼ 下方修正</text>
+        <text x="1028" y="284" font-size="19" fill="#13293D" text-anchor="middle">弱気シナリオへ傾く</text>
+      </g>
+      <text x="1140" y="406" font-size="15" fill="#4D6373" text-anchor="end">2026年11月23日時点の公表資料（日本は2027年度実質GDP）</text>
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 450" aria-label="2027年の成長率基準線（スマホ用）">
+      <line x1="24" y1="30" x2="24" y2="236" stroke="#9AA8BA" stroke-width="2.5"/>
+      <text x="32" y="46" font-size="15" fill="#13293D">世界（IMF 10月見通し）</text>
+      <rect class="bar-x" x="26" y="54" width="240" height="32" rx="7" fill="#1B6B7A"/>
+      <text class="rev mono" data-s="1" x="276" y="77" font-size="18" fill="#13293D">3.4％</text>
+      <text x="32" y="114" font-size="15" fill="#13293D">米国（FRB 9月見通し）</text>
+      <rect class="bar-x" x="26" y="122" width="170" height="32" rx="7" fill="#2B7A9E"/>
+      <text class="rev mono" data-s="1" x="206" y="145" font-size="18" fill="#13293D">2.4％</text>
+      <text x="32" y="182" font-size="15" fill="#13293D">日本（日銀 10月・2027年度）</text>
+      <rect class="bar-x" x="26" y="190" width="54" height="32" rx="7" fill="#4CB5AB"/>
+      <text class="rev mono" data-s="1" x="90" y="213" font-size="18" fill="#13293D">0.7％</text>
+      <g class="rev" data-s="2">
+        <rect x="16" y="252" width="328" height="44" rx="10" fill="#FFF4E5" stroke="#E0702A" stroke-width="2"/>
+        <text x="180" y="279" font-size="14" fill="#B34E12" text-anchor="middle">集計差あり → 横比較せず各地域の基準点に</text>
+      </g>
+      <g class="pop" data-s="3">
+        <rect x="16" y="314" width="156" height="92" rx="12" fill="#E7F6F1" stroke="#1F8A6C" stroke-width="2.5"/>
+        <text x="94" y="352" font-size="18" fill="#176951" text-anchor="middle">▲ 上方修正</text>
+        <text x="94" y="382" font-size="14" fill="#13293D" text-anchor="middle">強気へ傾く</text>
+        <rect x="188" y="314" width="156" height="92" rx="12" fill="#FDEEEE" stroke="#C83E3B" stroke-width="2.5"/>
+        <text x="266" y="352" font-size="18" fill="#C83E3B" text-anchor="middle">▼ 下方修正</text>
+        <text x="266" y="382" font-size="14" fill="#13293D" text-anchor="middle">弱気へ傾く</text>
+      </g>
+      <text x="180" y="436" font-size="13" fill="#4D6373" text-anchor="middle">2026年11月23日時点の公表資料</text>
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">まず、世界・米国・日本の2027年見通しを<span class="hl">スタート地点</span>に置く。</div>
+      <div class="cap" data-s="1">世界<span class="hl">3.4％</span>・米国<span class="hl">2.4％</span>・日本<span class="hl">0.7％</span>が現在の基準値。</div>
+      <div class="cap" data-s="2">集計方法が違うため、国同士を比べるのではなく<span class="wt">各地域の基準点</span>にする。</div>
+      <div class="cap" data-s="3">今後の<span class="okt">上方・下方修正</span>を追い、3つのシナリオへつなげる。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 04. 強気シナリオ -->
+<section class="slide" data-n="bull" data-ch="2" data-steps="3">
+  <div class="hd"><div class="chap">1．シナリオ別対応（強気）</div><h2>強気シナリオでは、どう買ってどう抑える？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="強気シナリオのインフレ鈍化・分割購入・過熱ブレーキ（パソコン用）">
+      <!-- 左：インフレ温度計＋複数業種の利益バー（s1で動く） -->
+      <rect x="24" y="24" width="356" height="366" rx="16" fill="#F4FAF8" stroke="#1F8A6C" stroke-width="3"/>
+      <text x="202" y="60" font-size="22" fill="#176951" text-anchor="middle">① 確認ポイント</text>
+      <!-- 温度計 -->
+      <rect x="64" y="96" width="28" height="174" rx="14" fill="#E3ECEF" stroke="#4D6373" stroke-width="2"/>
+      <rect class="thermo-lv" x="68" y="114" width="20" height="156" rx="10" fill="#E0702A"/>
+      <circle cx="78" cy="276" r="22" fill="#E0702A"/>
+      <text x="78" y="328" font-size="18" fill="#13293D" text-anchor="middle">米インフレ</text>
+      <text class="rev" data-s="1" x="78" y="356" font-size="18" fill="#176951" text-anchor="middle">鈍化↓</text>
+      <!-- 複数業種の利益バー -->
+      <line x1="146" y1="274" x2="352" y2="274" stroke="#9AA8BA" stroke-width="2"/>
+      <rect class="bar-y" x="162" y="168" width="44" height="106" rx="6" fill="#1F8A6C"/>
+      <rect class="bar-y" x="226" y="138" width="44" height="136" rx="6" fill="#2A9D8F"/>
+      <rect class="bar-y" x="290" y="108" width="44" height="166" rx="6" fill="#1B6B7A"/>
+      <text x="248" y="308" font-size="18" fill="#13293D" text-anchor="middle">複数業種で上方修正</text>
+      <text class="rev" data-s="1" x="248" y="336" font-size="18" fill="#176951" text-anchor="middle">雇用維持・受注→利益率↑</text>
+
+      <!-- 中央：分割購入（s2でコインが3つ飛ぶ） -->
+      <rect x="406" y="24" width="346" height="366" rx="16" fill="#FFFFFF" stroke="#1B6B7A" stroke-width="3"/>
+      <text x="579" y="60" font-size="22" fill="#1B6B7A" text-anchor="middle">② 買い方：分割購入</text>
+      <rect x="436" y="286" width="286" height="72" rx="12" fill="#13293D"/>
+      <text x="579" y="328" font-size="20" fill="#FFFFFF" text-anchor="middle">積立継続＋業績裏付け銘柄</text>
+      <g class="coin c1"><circle cx="484" cy="182" r="34" fill="#1F8A6C"/><text x="484" y="190" font-size="20" fill="#FFFFFF" text-anchor="middle">1回目</text></g>
+      <g class="coin c2"><circle cx="579" cy="182" r="34" fill="#1F8A6C"/><text x="579" y="190" font-size="20" fill="#FFFFFF" text-anchor="middle">2回目</text></g>
+      <g class="coin c3"><circle cx="674" cy="182" r="34" fill="#1F8A6C"/><text x="674" y="190" font-size="20" fill="#FFFFFF" text-anchor="middle">3回目</text></g>
+      <path class="draw" data-s="2" pathLength="100" d="M484 222 V276 M579 222 V276 M674 222 V276" stroke="#1F8A6C" stroke-width="5"/>
+      <text class="rev" data-s="2" x="579" y="114" font-size="19" fill="#176951" text-anchor="middle">一度に買わず分けて入る</text>
+
+      <!-- 右：過熱ブレーキ＋上限リバランス（s3） -->
+      <rect x="778" y="24" width="366" height="366" rx="16" fill="#FFF8F3" stroke="#E0702A" stroke-width="3"/>
+      <text x="961" y="60" font-size="22" fill="#B34E12" text-anchor="middle">③ 過熱時のブレーキ</text>
+      <!-- 株価が利益を上回りすぎる図 -->
+      <path class="draw" data-s="3" pathLength="100" d="M810 218 L930 184 L1060 156" stroke="#1F8A6C" stroke-width="6"/>
+      <path class="draw" data-s="3" pathLength="100" d="M810 218 L920 152 L1060 92" stroke="#E0702A" stroke-width="6"/>
+      <text class="rev" data-s="3" x="1072" y="98" font-size="18" fill="#B34E12">株価</text>
+      <text class="rev" data-s="3" x="1072" y="164" font-size="18" fill="#176951">利益</text>
+      <g class="slide-d" data-s="3">
+        <rect x="810" y="232" width="302" height="44" rx="8" fill="#E0702A"/>
+        <text x="961" y="261" font-size="19" fill="#FFFFFF" text-anchor="middle">行き過ぎ → 次の決算まで待つ</text>
+      </g>
+      <!-- 保有上限オーバーを削るバー -->
+      <text x="810" y="314" font-size="18" fill="#13293D">1銘柄・1テーマの上限</text>
+      <rect x="810" y="326" width="210" height="34" rx="6" fill="#1B6B7A"/>
+      <rect class="trim-cap" x="1020" y="326" width="76" height="34" rx="6" fill="#C83E3B"/>
+      <line x1="1020" y1="318" x2="1020" y2="368" stroke="#13293D" stroke-width="4" stroke-dasharray="5 4"/>
+      <text class="rev" data-s="3" x="961" y="384" font-size="17" fill="#C83E3B" text-anchor="middle">上限超えは一部を減らす</text>
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 450" aria-label="強気シナリオの動き（スマホ用）">
+      <rect x="14" y="10" width="332" height="128" rx="12" fill="#F4FAF8" stroke="#1F8A6C" stroke-width="2.5"/>
+      <text x="180" y="34" font-size="15" fill="#176951" text-anchor="middle">① 米インフレ鈍化↓ × 複数業種で利益↑</text>
+      <rect x="38" y="48" width="18" height="68" rx="9" fill="#E3ECEF" stroke="#4D6373" stroke-width="1.5"/>
+      <rect class="thermo-lv" x="41" y="56" width="12" height="60" rx="6" fill="#E0702A"/>
+      <text x="47" y="132" font-size="13" fill="#176951" text-anchor="middle">物価↓</text>
+      <rect class="bar-y" x="106" y="76" width="34" height="48" rx="5" fill="#1F8A6C"/>
+      <rect class="bar-y" x="156" y="62" width="34" height="62" rx="5" fill="#2A9D8F"/>
+      <rect class="bar-y" x="206" y="48" width="34" height="76" rx="5" fill="#1B6B7A"/>
+      <text class="rev" data-s="1" x="292" y="92" font-size="14" fill="#176951" text-anchor="middle">雇用維持</text>
+      <text class="rev" data-s="1" x="292" y="114" font-size="14" fill="#176951" text-anchor="middle">受注→利益</text>
+
+      <rect x="14" y="152" width="332" height="124" rx="12" fill="#FFFFFF" stroke="#1B6B7A" stroke-width="2.5"/>
+      <text x="180" y="176" font-size="15" fill="#1B6B7A" text-anchor="middle">② 積立継続＋業績裏付け銘柄を分割購入</text>
+      <g class="coin c1"><circle cx="88" cy="224" r="26" fill="#1F8A6C"/><text x="88" y="230" font-size="14" fill="#FFFFFF" text-anchor="middle">1回目</text></g>
+      <g class="coin c2"><circle cx="180" cy="224" r="26" fill="#1F8A6C"/><text x="180" y="230" font-size="14" fill="#FFFFFF" text-anchor="middle">2回目</text></g>
+      <g class="coin c3"><circle cx="272" cy="224" r="26" fill="#1F8A6C"/><text x="272" y="230" font-size="14" fill="#FFFFFF" text-anchor="middle">3回目</text></g>
+
+      <rect x="14" y="290" width="332" height="148" rx="12" fill="#FFF8F3" stroke="#E0702A" stroke-width="2.5"/>
+      <text x="180" y="314" font-size="15" fill="#B34E12" text-anchor="middle">③ 過熱したら待ち・上限超えは減らす</text>
+      <g class="slide-d" data-s="3">
+        <rect x="30" y="328" width="300" height="36" rx="8" fill="#E0702A"/>
+        <text x="180" y="352" font-size="14" fill="#FFFFFF" text-anchor="middle">株価が利益を大きく先行 → 次の決算まで待つ</text>
+      </g>
+      <rect x="30" y="380" width="200" height="28" rx="6" fill="#1B6B7A"/>
+      <rect class="trim-cap" x="230" y="380" width="70" height="28" rx="6" fill="#C83E3B"/>
+      <line x1="230" y1="374" x2="230" y2="414" stroke="#13293D" stroke-width="3" stroke-dasharray="4 3"/>
+      <text class="rev" data-s="3" x="180" y="430" font-size="14" fill="#C83E3B" text-anchor="middle">上限超えの比率は一部を減らす</text>
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">強気局面でも「勢いで一括買い」はしない。</div>
+      <div class="cap" data-s="1">米インフレ鈍化と雇用維持のもと、<span class="okt">複数業種の上方修正</span>を確認する。</div>
+      <div class="cap" data-s="2">積立を続け、業績の裏付けがある銘柄から<span class="hl">分割購入</span>する。</div>
+      <div class="cap" data-s="3">株価が利益を大きく超えたら<span class="wt">次の決算まで待ち</span>、上限超えは一部減らす。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 05. 中立シナリオ -->
+<section class="slide" data-n="neutral" data-ch="2" data-from="| 中立 |" data-steps="3">
+  <div class="hd"><div class="chap">1．シナリオ別対応（中立）</div><h2>中立シナリオでは、なぜ資金を残すのか？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="中立シナリオの振り子・二極化・待機資金（パソコン用）">
+      <!-- 上：金利・為替の振り子（s1で傾く） -->
+      <line x1="200" y1="26" x2="200" y2="26" stroke="#13293D"/>
+      <circle cx="184" cy="40" r="8" fill="#13293D"/>
+      <g class="pendulum">
+        <line x1="184" y1="40" x2="184" y2="152" stroke="#D49A45" stroke-width="6"/>
+        <circle cx="184" cy="164" r="32" fill="#FFF4E5" stroke="#D49A45" stroke-width="4"/>
+        <text x="184" y="170" font-size="18" fill="#B34E12" text-anchor="middle">金利・為替</text>
+      </g>
+      <text x="184" y="236" font-size="20" fill="#13293D" text-anchor="middle">米長期金利・ドル円が振れる</text>
+
+      <!-- 中央：同業種内の二極化（s1で上下に分かれる） -->
+      <rect x="364" y="28" width="386" height="356" rx="16" fill="#F7FAFC" stroke="#CBD8E2" stroke-width="2.5"/>
+      <text x="557" y="64" font-size="22" fill="#13293D" text-anchor="middle">同じ業種でも明暗が分かれる</text>
+      <!-- 横ばい相場線（s3で伸びる） -->
+      <path class="draw" data-s="3" pathLength="100" d="M390 210 Q450 192 510 210 T630 210 T724 210" stroke="#9AA8BA" stroke-width="5" stroke-dasharray="8 6"/>
+      <text class="rev" data-s="3" x="557" y="236" font-size="17" fill="#4D6373" text-anchor="middle">相場全体は横ばい</text>
+      <g class="firm-up">
+        <rect x="412" y="132" width="290" height="64" rx="12" fill="#E7F6F1" stroke="#1F8A6C" stroke-width="3"/>
+        <text x="557" y="171" font-size="21" fill="#176951" text-anchor="middle">企業A：上方修正・計画進捗◎</text>
+      </g>
+      <g class="firm-dn">
+        <rect x="412" y="246" width="290" height="64" rx="12" fill="#FDEEEE" stroke="#C83E3B" stroke-width="3"/>
+        <text x="557" y="285" font-size="21" fill="#C83E3B" text-anchor="middle">企業B：下方修正・利益率低下</text>
+      </g>
+
+      <!-- 右：資金を数回に分けて待機（s2で1回分だけ移動） -->
+      <rect x="784" y="28" width="356" height="356" rx="16" fill="#FFFFFF" stroke="#1B6B7A" stroke-width="3"/>
+      <text x="962" y="64" font-size="22" fill="#1B6B7A" text-anchor="middle">購入予定額を数回に分ける</text>
+      <g class="fund-move">
+        <rect x="820" y="100" width="284" height="58" rx="12" fill="#1F8A6C"/>
+        <text x="962" y="136" font-size="21" fill="#FFFFFF" text-anchor="middle">1回分：好調銘柄へ追加検討</text>
+      </g>
+      <rect x="820" y="182" width="284" height="170" rx="12" fill="#EAF4F6" stroke="#1B6B7A" stroke-width="2" stroke-dasharray="7 5"/>
+      <text x="962" y="220" font-size="20" fill="#13293D" text-anchor="middle">残りの資金（待機ポケット）</text>
+      <rect x="844" y="242" width="72" height="44" rx="8" fill="#1B6B7A"/><text x="880" y="271" font-size="18" fill="#fff" text-anchor="middle">2回</text>
+      <rect x="926" y="242" width="72" height="44" rx="8" fill="#1B6B7A"/><text x="962" y="271" font-size="18" fill="#fff" text-anchor="middle">3回</text>
+      <rect x="1008" y="242" width="72" height="44" rx="8" fill="#1B6B7A"/><text x="1044" y="271" font-size="18" fill="#fff" text-anchor="middle">4回</text>
+      <text class="rev" data-s="2" x="962" y="330" font-size="16" fill="#1B6B7A" text-anchor="middle">次の受注・利益率を確認するまで残す</text>
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 450" aria-label="中立シナリオの動き（スマホ用）">
+      <rect x="14" y="10" width="332" height="104" rx="12" fill="#FFF9F0" stroke="#D49A45" stroke-width="2"/>
+      <circle cx="64" cy="24" r="5" fill="#13293D"/>
+      <g class="pendulum">
+        <line x1="64" y1="24" x2="64" y2="74" stroke="#D49A45" stroke-width="4"/>
+        <circle cx="64" cy="82" r="18" fill="#FFF4E5" stroke="#D49A45" stroke-width="3"/>
+      </g>
+      <text x="210" y="54" font-size="15" fill="#13293D" text-anchor="middle">米長期金利・ドル円が振れる</text>
+      <text class="rev" data-s="1" x="210" y="84" font-size="14" fill="#B34E12" text-anchor="middle">同業種でも上方・下方が混在</text>
+
+      <rect x="14" y="126" width="332" height="154" rx="12" fill="#F7FAFC" stroke="#CBD8E2" stroke-width="2"/>
+      <path class="draw" data-s="3" pathLength="100" d="M28 206 Q90 192 152 206 T276 206 T332 206" stroke="#9AA8BA" stroke-width="4" stroke-dasharray="6 5"/>
+      <g class="firm-up">
+        <rect x="34" y="150" width="292" height="44" rx="10" fill="#E7F6F1" stroke="#1F8A6C" stroke-width="2.5"/>
+        <text x="180" y="178" font-size="15" fill="#176951" text-anchor="middle">企業A：計画進捗◎ → 追加検討</text>
+      </g>
+      <g class="firm-dn">
+        <rect x="34" y="218" width="292" height="44" rx="10" fill="#FDEEEE" stroke="#C83E3B" stroke-width="2.5"/>
+        <text x="180" y="246" font-size="15" fill="#C83E3B" text-anchor="middle">企業B：下方修正 → 見送り</text>
+      </g>
+
+      <rect x="14" y="294" width="332" height="144" rx="12" fill="#EAF4F6" stroke="#1B6B7A" stroke-width="2.5"/>
+      <g class="fund-move-sp">
+        <rect x="30" y="308" width="300" height="40" rx="8" fill="#1F8A6C"/>
+        <text x="180" y="334" font-size="14" fill="#FFFFFF" text-anchor="middle">1回分だけ投入（積立は継続）</text>
+      </g>
+      <text x="180" y="376" font-size="14" fill="#13293D" text-anchor="middle">残りは次の受注・利益率まで待機</text>
+      <rect x="44" y="390" width="80" height="32" rx="6" fill="#1B6B7A"/><text x="84" y="411" font-size="14" fill="#fff" text-anchor="middle">2回目</text>
+      <rect x="140" y="390" width="80" height="32" rx="6" fill="#1B6B7A"/><text x="180" y="411" font-size="14" fill="#fff" text-anchor="middle">3回目</text>
+      <rect x="236" y="390" width="80" height="32" rx="6" fill="#1B6B7A"/><text x="276" y="411" font-size="14" fill="#fff" text-anchor="middle">4回目</text>
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">中立相場は「上がるか下がるか」ではなく<span class="hl">企業ごとの差</span>が出る局面。</div>
+      <div class="cap" data-s="1">金利やドル円が振れ、同じ業種でも<span class="okt">上方修正</span>と<span class="wt">下方修正</span>が混在する。</div>
+      <div class="cap" data-s="2">購入予定額を数回に分け、次の受注・利益率を確かめるまで<span class="hl">資金を残す</span>。</div>
+      <div class="cap" data-s="3">相場全体が横ばいでも、<span class="okt">会社計画の進捗が良い銘柄</span>は決算ごとに追加を検討する。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 06. 弱気シナリオ（2つの型） -->
+<section class="slide" data-n="bear" data-ch="2" data-from="| 弱気 |" data-steps="3">
+  <div class="hd"><div class="chap">1．シナリオ別対応（弱気）</div><h2>弱気シナリオ、2つの型で何を見直す？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="弱気シナリオの防御と2つの型（パソコン用）">
+      <!-- 上帯：共通の防御（s1で盾固定・バルブが絞られる） -->
+      <rect x="24" y="16" width="1120" height="92" rx="14" fill="#13293D"/>
+      <g class="rev" data-s="1">
+        <rect x="46" y="32" width="320" height="60" rx="10" fill="#1F8A6C"/>
+        <text x="206" y="70" font-size="21" fill="#FFFFFF" text-anchor="middle">🛡 当面の支出資金を確保</text>
+        <rect x="388" y="32" width="340" height="60" rx="10" fill="#1B6B7A"/>
+        <text x="558" y="70" font-size="21" fill="#FFFFFF" text-anchor="middle">長期積立は余裕資金で維持</text>
+        <!-- バルブ -->
+        <circle cx="806" cy="62" r="26" fill="none" stroke="#F4B942" stroke-width="5"/>
+        <g class="valve">
+          <line x1="784" y1="62" x2="828" y2="62" stroke="#F4B942" stroke-width="6"/>
+          <line x1="806" y1="40" x2="806" y2="84" stroke="#F4B942" stroke-width="6"/>
+        </g>
+        <text x="984" y="70" font-size="21" fill="#FEDA37" text-anchor="middle">新規の個別株投資は絞る</text>
+      </g>
+
+      <!-- 左：景気後退型（s2で柱が下へ沈む） -->
+      <rect x="24" y="128" width="546" height="224" rx="16" fill="#FDEEEE" stroke="#C83E3B" stroke-width="3"/>
+      <text x="297" y="164" font-size="23" fill="#C83E3B" text-anchor="middle">型A：景気後退型</text>
+      <line x1="60" y1="194" x2="270" y2="194" stroke="#9AA8BA" stroke-width="2"/>
+      <rect class="bar-y-down" x="78" y="196" width="46" height="94" rx="6" fill="#C83E3B"/>
+      <rect class="bar-y-down" x="142" y="196" width="46" height="114" rx="6" fill="#A62C29"/>
+      <rect class="bar-y-down" x="206" y="196" width="46" height="82" rx="6" fill="#D95D5A"/>
+      <text class="rev" data-s="2" x="165" y="336" font-size="18" fill="#13293D" text-anchor="middle">雇用悪化・信用拡大・下方修正</text>
+      <g class="pop" data-s="2">
+        <rect x="296" y="192" width="250" height="118" rx="12" fill="#FFFFFF" stroke="#C83E3B" stroke-width="2.5"/>
+        <text x="421" y="232" font-size="20" fill="#C83E3B" text-anchor="middle">見直すポイント</text>
+        <text x="421" y="268" font-size="19" fill="#13293D" text-anchor="middle">業績悪化・財務負担の</text>
+        <text x="421" y="294" font-size="19" fill="#13293D" text-anchor="middle">大きい保有銘柄</text>
+      </g>
+
+      <!-- 右：インフレ再燃型（s3で物価柱が伸び、高PER風船が膨らむ） -->
+      <rect x="598" y="128" width="546" height="224" rx="16" fill="#FFF6EC" stroke="#E0702A" stroke-width="3"/>
+      <text x="871" y="164" font-size="23" fill="#B34E12" text-anchor="middle">型B：インフレ再燃型</text>
+      <line x1="634" y1="306" x2="778" y2="306" stroke="#9AA8BA" stroke-width="2"/>
+      <rect class="bar-y" x="650" y="202" width="46" height="104" rx="6" fill="#E0702A"/>
+      <rect class="bar-y" x="714" y="186" width="46" height="120" rx="6" fill="#B34E12"/>
+      <text class="rev" data-s="3" x="706" y="336" font-size="18" fill="#13293D" text-anchor="middle">物価↑・長期金利↑</text>
+      <g class="balloon">
+        <circle cx="854" cy="242" r="46" fill="#FDE2C8" stroke="#E0702A" stroke-width="3"/>
+        <text x="854" y="238" font-size="19" fill="#B34E12" text-anchor="middle">高PER</text>
+        <text x="854" y="262" font-size="18" fill="#B34E12" text-anchor="middle">割高感</text>
+      </g>
+      <g class="pop" data-s="3">
+        <rect x="920" y="192" width="204" height="118" rx="12" fill="#FFFFFF" stroke="#E0702A" stroke-width="2.5"/>
+        <text x="1022" y="232" font-size="20" fill="#B34E12" text-anchor="middle">点検ポイント</text>
+        <text x="1022" y="268" font-size="19" fill="#13293D" text-anchor="middle">高PER銘柄への</text>
+        <text x="1022" y="294" font-size="19" fill="#13293D" text-anchor="middle">集中を点検</text>
+      </g>
+
+      <!-- 最下部：追加投資の出口（s3） -->
+      <g class="rev" data-s="3">
+        <rect x="24" y="366" width="1120" height="44" rx="10" fill="#EAF4F6" stroke="#1B6B7A" stroke-width="2"/>
+        <text x="584" y="395" font-size="20" fill="#1B6B7A" text-anchor="middle">弱気局面での追加投資は、個別株ではなく「幅広い指数」から段階的に検討する</text>
+      </g>
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 450" aria-label="弱気シナリオの2つの型（スマホ用）">
+      <rect x="14" y="10" width="332" height="86" rx="12" fill="#13293D"/>
+      <g class="rev" data-s="1">
+        <text x="180" y="38" font-size="15" fill="#8ED8E3" text-anchor="middle">① 共通：生活資金確保・積立維持</text>
+        <circle cx="58" cy="68" r="16" fill="none" stroke="#F4B942" stroke-width="3.5"/>
+        <g class="valve"><line x1="44" y1="68" x2="72" y2="68" stroke="#F4B942" stroke-width="4"/><line x1="58" y1="54" x2="58" y2="82" stroke="#F4B942" stroke-width="4"/></g>
+        <text x="206" y="74" font-size="15" fill="#FEDA37" text-anchor="middle">新規の個別株投資は絞る</text>
+      </g>
+
+      <rect x="14" y="108" width="332" height="132" rx="12" fill="#FDEEEE" stroke="#C83E3B" stroke-width="2.5"/>
+      <text x="180" y="132" font-size="16" fill="#C83E3B" text-anchor="middle">型A：景気後退型</text>
+      <rect class="bar-y-down" x="34" y="146" width="28" height="62" rx="5" fill="#C83E3B"/>
+      <rect class="bar-y-down" x="72" y="146" width="28" height="74" rx="5" fill="#A62C29"/>
+      <g class="pop" data-s="2">
+        <text x="226" y="168" font-size="14" fill="#13293D" text-anchor="middle">雇用悪化・信用拡大・下方修正</text>
+        <text x="226" y="198" font-size="15" fill="#C83E3B" text-anchor="middle">→ 業績悪化・財務負担の</text>
+        <text x="226" y="220" font-size="15" fill="#C83E3B" text-anchor="middle">大きい保有銘柄を見直す</text>
+      </g>
+
+      <rect x="14" y="252" width="332" height="132" rx="12" fill="#FFF6EC" stroke="#E0702A" stroke-width="2.5"/>
+      <text x="180" y="276" font-size="16" fill="#B34E12" text-anchor="middle">型B：インフレ再燃型</text>
+      <rect class="bar-y" x="34" y="294" width="28" height="74" rx="5" fill="#E0702A"/>
+      <g class="balloon"><circle cx="106" cy="332" r="28" fill="#FDE2C8" stroke="#E0702A" stroke-width="2.5"/><text x="106" y="337" font-size="13" fill="#B34E12" text-anchor="middle">高PER</text></g>
+      <g class="pop" data-s="3">
+        <text x="242" y="316" font-size="14" fill="#13293D" text-anchor="middle">物価↑・長期金利↑</text>
+        <text x="242" y="346" font-size="15" fill="#B34E12" text-anchor="middle">→ 高PER銘柄への</text>
+        <text x="242" y="368" font-size="15" fill="#B34E12" text-anchor="middle">集中を点検する</text>
+      </g>
+
+      <g class="rev" data-s="3">
+        <rect x="14" y="396" width="332" height="44" rx="10" fill="#EAF4F6" stroke="#1B6B7A" stroke-width="2"/>
+        <text x="180" y="423" font-size="14" fill="#1B6B7A" text-anchor="middle">追加投資は幅広い指数から段階検討</text>
+      </g>
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">弱気局面は「1種類」ではない。原因によって点検先が変わる。</div>
+      <div class="cap" data-s="1">まず<span class="okt">当面の支出資金と積立</span>を守り、新規の個別株は絞る。</div>
+      <div class="cap" data-s="2"><span class="wt">景気後退型</span>では、業績悪化や財務負担が大きい保有銘柄を見直す。</div>
+      <div class="cap" data-s="3"><span class="wt">インフレ再燃型</span>では高PER集中を点検し、追加は幅広い指数から段階検討する。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 07. 利下げの分岐 -->
+<section class="slide" data-n="ratecut" data-ch="2" data-from="判断が分かれやすいのは" data-steps="3">
+  <div class="hd"><div class="chap">1．判断の分岐点</div><h2>米国が利下げを始めたら、買いか売りか？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="米国利下げの2つの分岐（パソコン用）">
+      <!-- 左：金利レバー（s1で下に倒れる） -->
+      <rect x="34" y="100" width="230" height="214" rx="16" fill="#F4F8FB" stroke="#13293D" stroke-width="3"/>
+      <text x="149" y="138" font-size="22" fill="#13293D" text-anchor="middle">米国の金利</text>
+      <circle cx="96" cy="196" r="18" fill="#13293D"/>
+      <g class="lever">
+        <line x1="96" y1="196" x2="210" y2="196" stroke="#1B6B7A" stroke-width="12" stroke-linecap="round"/>
+        <circle cx="216" cy="196" r="18" fill="#E0702A"/>
+      </g>
+      <text class="rev" data-s="1" x="149" y="298" font-size="22" fill="#B34E12" text-anchor="middle">利下げ開始 ↓</text>
+
+      <!-- 中央分岐ノード（s1） -->
+      <path class="draw" data-s="1" pathLength="100" d="M266 210 H380" stroke="#13293D" stroke-width="10"/>
+      <circle class="pop" data-s="1" cx="412" cy="210" r="34" fill="#13293D"/>
+      <text class="pop" data-s="1" x="412" y="218" font-size="22" fill="#FFFFFF" text-anchor="middle">分岐</text>
+
+      <!-- 上ルート：強気寄り（s2） -->
+      <path class="draw" data-s="2" pathLength="100" d="M446 198 C500 120 530 100 600 100 H850" stroke="#1F8A6C" stroke-width="10"/>
+      <polygon class="pop" data-s="2" points="846,82 882,100 846,118" fill="#1F8A6C"/>
+      <g class="rev" data-s="2">
+        <rect x="520" y="34" width="310" height="52" rx="10" fill="#E7F6F1" stroke="#1F8A6C" stroke-width="2.5"/>
+        <text x="675" y="67" font-size="20" fill="#176951" text-anchor="middle">物価鎮静↓ ＋ 雇用・利益維持</text>
+        <rect x="894" y="42" width="242" height="114" rx="14" fill="#1F8A6C"/>
+        <text x="1015" y="92" font-size="26" fill="#FFFFFF" text-anchor="middle">強気寄り</text>
+        <text x="1015" y="128" font-size="18" fill="#E7F6F1" text-anchor="middle">良い利下げ</text>
+      </g>
+
+      <!-- 下ルート：弱気寄り（s3） -->
+      <path class="draw" data-s="3" pathLength="100" d="M446 222 C500 300 530 320 600 320 H850" stroke="#C83E3B" stroke-width="10"/>
+      <polygon class="pop" data-s="3" points="846,302 882,320 846,338" fill="#C83E3B"/>
+      <g class="rev" data-s="3">
+        <rect x="520" y="334" width="310" height="52" rx="10" fill="#FDEEEE" stroke="#C83E3B" stroke-width="2.5"/>
+        <text x="675" y="367" font-size="20" fill="#C83E3B" text-anchor="middle">失業率上昇↑ ＋ 下方修正増↓</text>
+        <rect x="894" y="264" width="242" height="114" rx="14" fill="#C83E3B"/>
+        <text x="1015" y="314" font-size="26" fill="#FFFFFF" text-anchor="middle">弱気寄り</text>
+        <text x="1015" y="350" font-size="18" fill="#FDEEEE" text-anchor="middle">景気悪化の利下げ</text>
+      </g>
+
+      <!-- 見分ける道具バッジ（s3） -->
+      <g class="pop" data-s="3">
+        <rect x="488" y="182" width="380" height="56" rx="28" fill="#FFF4E5" stroke="#E0702A" stroke-width="2.5"/>
+        <text x="678" y="217" font-size="18" fill="#B34E12" text-anchor="middle">月次（物価・雇用）× 四半期（会社計画）</text>
+      </g>
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 450" aria-label="米国利下げの2つの分岐（スマホ用）">
+      <rect x="64" y="12" width="232" height="104" rx="14" fill="#F4F8FB" stroke="#13293D" stroke-width="2.5"/>
+      <text x="180" y="38" font-size="15" fill="#13293D" text-anchor="middle">米国の金利レバー</text>
+      <circle cx="132" cy="74" r="10" fill="#13293D"/>
+      <g class="lever"><line x1="132" y1="74" x2="216" y2="74" stroke="#1B6B7A" stroke-width="8" stroke-linecap="round"/><circle cx="220" cy="74" r="12" fill="#E0702A"/></g>
+      <text class="rev" data-s="1" x="180" y="106" font-size="15" fill="#B34E12" text-anchor="middle">利下げ開始 ↓</text>
+
+      <path class="draw" data-s="2" pathLength="100" d="M140 120 L88 184" stroke="#1F8A6C" stroke-width="7"/>
+      <g class="rev" data-s="2">
+        <rect x="14" y="190" width="156" height="148" rx="12" fill="#E7F6F1" stroke="#1F8A6C" stroke-width="2.5"/>
+        <text x="92" y="222" font-size="18" fill="#176951" text-anchor="middle">強気寄り</text>
+        <text x="92" y="256" font-size="14" fill="#13293D" text-anchor="middle">物価が落ち着く</text>
+        <text x="92" y="282" font-size="14" fill="#13293D" text-anchor="middle">雇用・利益維持</text>
+        <text x="92" y="316" font-size="14" fill="#176951" text-anchor="middle">→ 良い利下げ</text>
+      </g>
+
+      <path class="draw" data-s="3" pathLength="100" d="M220 120 L272 184" stroke="#C83E3B" stroke-width="7"/>
+      <g class="rev" data-s="3">
+        <rect x="190" y="190" width="156" height="148" rx="12" fill="#FDEEEE" stroke="#C83E3B" stroke-width="2.5"/>
+        <text x="268" y="222" font-size="18" fill="#C83E3B" text-anchor="middle">弱気寄り</text>
+        <text x="268" y="256" font-size="14" fill="#13293D" text-anchor="middle">失業率が上昇</text>
+        <text x="268" y="282" font-size="14" fill="#13293D" text-anchor="middle">下方修正が増加</text>
+        <text x="268" y="316" font-size="14" fill="#C83E3B" text-anchor="middle">→ 悪化の利下げ</text>
+      </g>
+
+      <g class="pop" data-s="3">
+        <rect x="14" y="362" width="332" height="66" rx="12" fill="#FFF4E5" stroke="#E0702A" stroke-width="2.5"/>
+        <text x="180" y="390" font-size="14" fill="#B34E12" text-anchor="middle">月次（物価・雇用）× 四半期（会社計画）</text>
+        <text x="180" y="414" font-size="14" fill="#13293D" text-anchor="middle">を組み合わせて対応を変える</text>
+      </g>
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">最も判断が分かれやすいのが、<span class="hl">米国で利下げが始まったとき</span>。</div>
+      <div class="cap" data-s="1">同じ「利下げ」でも、背景によって意味が真逆になる。</div>
+      <div class="cap" data-s="2">物価が落ち着き雇用・利益が持ちこたえるなら<span class="okt">強気寄り</span>。</div>
+      <div class="cap" data-s="3">失業率上昇と下方修正が重なるなら<span class="wt">弱気寄り</span>。月次指標×決算で見分ける。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 08. 注目銘柄で確認すること -->
+<section class="slide" data-n="stocks" data-ch="3" data-steps="3">
+  <div class="hd"><div class="chap">2．未来塾の注目銘柄</div><h2>注目銘柄は、決算のどこを確認する？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="未来塾の注目銘柄4枠の決算チェック図（パソコン用）">
+      <!-- 左：三菱重工・日立（s1でパイプが繋がり液体が満ちる） -->
+      <rect x="20" y="22" width="360" height="376" rx="16" fill="#F4F8FB" stroke="#1B6B7A" stroke-width="3"/>
+      <text x="200" y="58" font-size="22" fill="#13293D" text-anchor="middle">三菱重工 ／ 日立</text>
+      <rect x="44" y="84" width="312" height="58" rx="10" fill="#13293D"/>
+      <text x="200" y="120" font-size="19" fill="#FFFFFF" text-anchor="middle">受注残 ・ デジタル／電力成長</text>
+      <path class="draw" data-s="1" pathLength="100" d="M200 144 V196" stroke="#1B6B7A" stroke-width="8"/>
+      <rect x="44" y="202" width="312" height="148" rx="12" fill="#FFFFFF" stroke="#1B6B7A" stroke-width="2"/>
+      <rect class="bar-y" x="68" y="236" width="76" height="94" rx="6" fill="#2B7A9E"/>
+      <rect class="bar-y" x="162" y="222" width="76" height="108" rx="6" fill="#1F8A6C"/>
+      <rect class="bar-y" x="256" y="216" width="76" height="114" rx="6" fill="#1B6B7A"/>
+      <text class="rev" data-s="1" x="106" y="346" font-size="16" fill="#13293D" text-anchor="middle">売上</text>
+      <text class="rev" data-s="1" x="200" y="346" font-size="16" fill="#176951" text-anchor="middle">利益率</text>
+      <text class="rev" data-s="1" x="294" y="346" font-size="16" fill="#1B6B7A" text-anchor="middle">営業CF</text>
+      <text class="rev" data-s="1" x="200" y="382" font-size="18" fill="#176951" text-anchor="middle">売上だけでなく利益率・CFまで改善か</text>
+
+      <!-- 中央：東京エレクトロン・ファナック（s2で虫眼鏡がスライドスキャン） -->
+      <rect x="404" y="22" width="360" height="376" rx="16" fill="#F4FAF8" stroke="#1F8A6C" stroke-width="3"/>
+      <text x="584" y="58" font-size="21" fill="#13293D" text-anchor="middle">東エレク ／ ファナック</text>
+      <rect x="428" y="84" width="312" height="58" rx="10" fill="#1F8A6C"/>
+      <text x="584" y="120" font-size="19" fill="#FFFFFF" text-anchor="middle">顧客の設備投資計画 → 実受注</text>
+      <path class="draw" data-s="2" pathLength="100" d="M584 144 L478 214 M584 144 V214 M584 144 L690 214" stroke="#1F8A6C" stroke-width="6"/>
+      <g class="rev" data-s="2">
+        <circle cx="478" cy="244" r="34" fill="#FFFFFF" stroke="#1F8A6C" stroke-width="3"/><text x="478" y="250" font-size="18" fill="#13293D" text-anchor="middle">地域A</text>
+        <circle cx="584" cy="244" r="34" fill="#FFFFFF" stroke="#1F8A6C" stroke-width="3"/><text x="584" y="250" font-size="18" fill="#13293D" text-anchor="middle">地域B</text>
+        <circle cx="690" cy="244" r="34" fill="#FFFFFF" stroke="#1F8A6C" stroke-width="3"/><text x="690" y="250" font-size="18" fill="#13293D" text-anchor="middle">地域C</text>
+      </g>
+      <g class="lens">
+        <circle cx="624" cy="244" r="46" fill="rgba(142,216,227,0.28)" stroke="#13293D" stroke-width="5"/>
+        <line x1="658" y1="278" x2="692" y2="312" stroke="#13293D" stroke-width="8" stroke-linecap="round"/>
+      </g>
+      <text class="rev" data-s="2" x="584" y="346" font-size="18" fill="#13293D" text-anchor="middle">一部の顧客・地域に偏らず</text>
+      <text class="rev" data-s="2" x="584" y="376" font-size="18" fill="#176951" text-anchor="middle">広がりある回復になっているか</text>
+
+      <!-- 右：三菱UFJ（s3で天秤が傾き合算利益を判定） -->
+      <rect x="788" y="22" width="360" height="376" rx="16" fill="#FFF8F3" stroke="#D49A45" stroke-width="3"/>
+      <text x="968" y="58" font-size="22" fill="#13293D" text-anchor="middle">三菱UFJ</text>
+      <line x1="968" y1="128" x2="968" y2="278" stroke="#13293D" stroke-width="6"/>
+      <rect x="920" y="278" width="96" height="14" rx="7" fill="#13293D"/>
+      <g class="beam">
+        <line x1="844" y1="158" x2="1092" y2="158" stroke="#13293D" stroke-width="7" stroke-linecap="round"/>
+        <rect x="810" y="176" width="122" height="62" rx="10" fill="#1F8A6C"/>
+        <text x="871" y="204" font-size="18" fill="#FFFFFF" text-anchor="middle">資金利益</text>
+        <text x="871" y="228" font-size="16" fill="#E7F6F1" text-anchor="middle">金利変化</text>
+        <rect x="1004" y="176" width="122" height="62" rx="10" fill="#C83E3B"/>
+        <text x="1065" y="204" font-size="18" fill="#FFFFFF" text-anchor="middle">与信費用</text>
+        <text x="1065" y="228" font-size="16" fill="#FDEEEE" text-anchor="middle">景気悪化時</text>
+      </g>
+      <g class="pop" data-s="3">
+        <rect x="814" y="314" width="308" height="62" rx="12" fill="#FFFFFF" stroke="#D49A45" stroke-width="2.5"/>
+        <text x="968" y="352" font-size="19" fill="#B34E12" text-anchor="middle">両方を合算して利益改善か</text>
+      </g>
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 450" aria-label="未来塾の注目銘柄チェック（スマホ用）">
+      <rect x="14" y="10" width="332" height="134" rx="12" fill="#F4F8FB" stroke="#1B6B7A" stroke-width="2.5"/>
+      <text x="180" y="34" font-size="15" fill="#13293D" text-anchor="middle">三菱重工 ／ 日立</text>
+      <rect class="bar-y" x="34" y="64" width="56" height="52" rx="5" fill="#2B7A9E"/>
+      <rect class="bar-y" x="100" y="54" width="56" height="62" rx="5" fill="#1F8A6C"/>
+      <rect class="bar-y" x="166" y="48" width="56" height="68" rx="5" fill="#1B6B7A"/>
+      <text x="62" y="132" font-size="13" fill="#13293D" text-anchor="middle">売上</text>
+      <text x="128" y="132" font-size="13" fill="#176951" text-anchor="middle">利益率</text>
+      <text x="194" y="132" font-size="13" fill="#1B6B7A" text-anchor="middle">営業CF</text>
+      <text class="rev" data-s="1" x="284" y="84" font-size="14" fill="#176951" text-anchor="middle">受注・成長が</text>
+      <text class="rev" data-s="1" x="284" y="106" font-size="14" fill="#176951" text-anchor="middle">CFまで表れるか</text>
+
+      <rect x="14" y="156" width="332" height="134" rx="12" fill="#F4FAF8" stroke="#1F8A6C" stroke-width="2.5"/>
+      <text x="180" y="180" font-size="15" fill="#13293D" text-anchor="middle">東京エレクトロン ／ ファナック</text>
+      <g class="rev" data-s="2">
+        <circle cx="56" cy="232" r="22" fill="#fff" stroke="#1F8A6C" stroke-width="2.5"/><text x="56" y="237" font-size="13" fill="#13293D" text-anchor="middle">地域A</text>
+        <circle cx="116" cy="232" r="22" fill="#fff" stroke="#1F8A6C" stroke-width="2.5"/><text x="116" y="237" font-size="13" fill="#13293D" text-anchor="middle">地域B</text>
+        <circle cx="176" cy="232" r="22" fill="#fff" stroke="#1F8A6C" stroke-width="2.5"/><text x="176" y="237" font-size="13" fill="#13293D" text-anchor="middle">地域C</text>
+      </g>
+      <g class="lens"><circle cx="146" cy="232" r="30" fill="rgba(142,216,227,0.28)" stroke="#13293D" stroke-width="3.5"/></g>
+      <text class="rev" data-s="2" x="274" y="226" font-size="14" fill="#176951" text-anchor="middle">実受注への反映</text>
+      <text class="rev" data-s="2" x="274" y="248" font-size="14" fill="#13293D" text-anchor="middle">偏りがないか</text>
+
+      <rect x="14" y="302" width="332" height="136" rx="12" fill="#FFF8F3" stroke="#D49A45" stroke-width="2.5"/>
+      <text x="180" y="326" font-size="15" fill="#13293D" text-anchor="middle">三菱UFJ：資金利益 vs 与信費用</text>
+      <g class="beam">
+        <line x1="66" y1="348" x2="294" y2="348" stroke="#13293D" stroke-width="5"/>
+        <rect x="44" y="356" width="110" height="34" rx="8" fill="#1F8A6C"/><text x="99" y="379" font-size="14" fill="#fff" text-anchor="middle">資金利益</text>
+        <rect x="206" y="356" width="110" height="34" rx="8" fill="#C83E3B"/><text x="261" y="379" font-size="14" fill="#fff" text-anchor="middle">与信費用</text>
+      </g>
+      <text class="rev" data-s="3" x="180" y="428" font-size="14" fill="#B34E12" text-anchor="middle">合算で利益見通しが改善しているか</text>
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">注目銘柄は「ニュースの勢い」ではなく<span class="hl">決算の数字</span>で確かめる。</div>
+      <div class="cap" data-s="1">三菱重工・日立は、受注や成長が<span class="okt">利益率と営業CF</span>に表れているかを見る。</div>
+      <div class="cap" data-s="2">東エレク・ファナックは、設備投資の実受注と<span class="hl">顧客・地域の偏り</span>を点検する。</div>
+      <div class="cap" data-s="3">三菱UFJは<span class="wt">資金利益と与信費用</span>を天秤にかけ、合算の改善を確かめる。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 09. フィジカルAIの6段階 -->
+<section class="slide" data-n="physicalai" data-ch="3" data-from="フィジカルAIは" data-steps="3">
+  <div class="hd"><div class="chap">2．テーマの追い方</div><h2>フィジカルAIは、どの順番で確かめる？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="フィジカルAIの6段階ステップ図（パソコン用）">
+      <!-- 6段の階段 -->
+      <g>
+        <rect x="24" y="320" width="174" height="72" rx="10" fill="#E8F1F5" stroke="#1B6B7A" stroke-width="2.5"/>
+        <text x="111" y="352" font-size="20" fill="#13293D" text-anchor="middle">1. 国家戦略</text>
+        <text class="rev" data-s="1" x="111" y="378" font-size="17" fill="#1B6B7A" text-anchor="middle">政策支援を確認</text>
+
+        <rect x="208" y="282" width="174" height="72" rx="10" fill="#E8F1F5" stroke="#1B6B7A" stroke-width="2.5"/>
+        <text x="295" y="314" font-size="20" fill="#13293D" text-anchor="middle">2. 世界情勢</text>
+        <text class="rev" data-s="1" x="295" y="340" font-size="17" fill="#1B6B7A" text-anchor="middle">世界設備投資</text>
+
+        <rect x="392" y="244" width="174" height="72" rx="10" fill="#E7F6F1" stroke="#1F8A6C" stroke-width="2.5"/>
+        <text x="479" y="276" font-size="20" fill="#13293D" text-anchor="middle">3. 産業</text>
+        <text class="rev" data-s="2" x="479" y="302" font-size="17" fill="#176951" text-anchor="middle">実証→量産</text>
+
+        <rect x="576" y="206" width="174" height="72" rx="10" fill="#E7F6F1" stroke="#1F8A6C" stroke-width="2.5"/>
+        <text x="663" y="238" font-size="20" fill="#13293D" text-anchor="middle">4. 企業</text>
+        <text class="rev" data-s="2" x="663" y="264" font-size="17" fill="#176951" text-anchor="middle">受注・利益反映</text>
+
+        <rect x="760" y="168" width="174" height="72" rx="10" fill="#FFF4E5" stroke="#E0702A" stroke-width="2.5"/>
+        <text x="847" y="200" font-size="20" fill="#13293D" text-anchor="middle">5. 株価</text>
+        <text class="rev" data-s="3" x="847" y="226" font-size="17" fill="#B34E12" text-anchor="middle">織り込み度</text>
+
+        <rect x="944" y="130" width="196" height="72" rx="10" fill="#13293D"/>
+        <text x="1042" y="162" font-size="20" fill="#FFFFFF" text-anchor="middle">6. 投資戦略</text>
+        <text class="rev" data-s="3" x="1042" y="188" font-size="17" fill="#FEDA37" text-anchor="middle">行動を決める</text>
+      </g>
+
+      <!-- 動くロボットアイコン（s1→s2→s3で階段を登る） -->
+      <g class="bot-pc">
+        <rect x="82" y="246" width="58" height="54" rx="12" fill="#1B6B7A"/>
+        <circle cx="98" cy="268" r="6" fill="#FEDA37"/>
+        <circle cx="124" cy="268" r="6" fill="#FEDA37"/>
+        <line x1="111" y1="232" x2="111" y2="246" stroke="#1B6B7A" stroke-width="4"/>
+        <circle cx="111" cy="228" r="5" fill="#E0702A"/>
+      </g>
+
+      <!-- 実証→量産スイッチ（s2で右へ切り替わる） -->
+      <g class="rev" data-s="2">
+        <rect x="392" y="50" width="358" height="74" rx="14" fill="#FFFFFF" stroke="#1F8A6C" stroke-width="2.5"/>
+        <text x="456" y="94" font-size="19" fill="#4D6373" text-anchor="middle">実証</text>
+        <rect x="506" y="70" width="64" height="34" rx="17" fill="#1F8A6C"/>
+        <circle class="sw-knob" cx="524" cy="87" r="13" fill="#FFFFFF"/>
+        <text x="658" y="94" font-size="19" fill="#176951" text-anchor="middle">量産・本導入</text>
+      </g>
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 450" aria-label="フィジカルAIの6段階（スマホ用）">
+      <g>
+        <rect x="76" y="14" width="266" height="58" rx="10" fill="#E8F1F5" stroke="#1B6B7A" stroke-width="2"/>
+        <text x="209" y="38" font-size="15" fill="#13293D" text-anchor="middle">1. 国家戦略（政策支援）</text>
+        <text class="rev" data-s="1" x="209" y="60" font-size="13" fill="#1B6B7A" text-anchor="middle">まず国の後押しを確認</text>
+
+        <rect x="76" y="82" width="266" height="58" rx="10" fill="#E8F1F5" stroke="#1B6B7A" stroke-width="2"/>
+        <text x="209" y="106" font-size="15" fill="#13293D" text-anchor="middle">2. 世界情勢（世界の設備投資）</text>
+        <text class="rev" data-s="1" x="209" y="128" font-size="13" fill="#1B6B7A" text-anchor="middle">投資計画の広がりを見る</text>
+
+        <rect x="76" y="150" width="266" height="58" rx="10" fill="#E7F6F1" stroke="#1F8A6C" stroke-width="2"/>
+        <text x="209" y="174" font-size="15" fill="#13293D" text-anchor="middle">3. 産業（実証 → 量産・本導入）</text>
+        <text class="rev" data-s="2" x="209" y="196" font-size="13" fill="#176951" text-anchor="middle">実験から本番導入へ進んだか</text>
+
+        <rect x="76" y="218" width="266" height="58" rx="10" fill="#E7F6F1" stroke="#1F8A6C" stroke-width="2"/>
+        <text x="209" y="242" font-size="15" fill="#13293D" text-anchor="middle">4. 企業（受注と利益への反映）</text>
+        <text class="rev" data-s="2" x="209" y="264" font-size="13" fill="#176951" text-anchor="middle">実際の業績に乗ったか</text>
+
+        <rect x="76" y="286" width="266" height="58" rx="10" fill="#FFF4E5" stroke="#E0702A" stroke-width="2"/>
+        <text x="209" y="310" font-size="15" fill="#13293D" text-anchor="middle">5. 株価（成長の織り込み度）</text>
+        <text class="rev" data-s="3" x="209" y="332" font-size="13" fill="#B34E12" text-anchor="middle">どこまで株価に反映済みか</text>
+
+        <rect x="76" y="354" width="266" height="58" rx="10" fill="#13293D"/>
+        <text x="209" y="378" font-size="15" fill="#FFFFFF" text-anchor="middle">6. 投資戦略</text>
+        <text class="rev" data-s="3" x="209" y="400" font-size="13" fill="#FEDA37" text-anchor="middle">確認の末に買い方を決める</text>
+      </g>
+      <g class="bot-sp">
+        <rect x="16" y="22" width="44" height="42" rx="10" fill="#1B6B7A"/>
+        <circle cx="30" cy="40" r="4" fill="#FEDA37"/>
+        <circle cx="46" cy="40" r="4" fill="#FEDA37"/>
+      </g>
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">フィジカルAIは未来塾の<span class="hl">6段階の枠組み</span>に沿って順番に追う。</div>
+      <div class="cap" data-s="1">まず<span class="hl">国家戦略（政策支援）</span>と<span class="hl">世界情勢（設備投資計画）</span>を確かめる。</div>
+      <div class="cap" data-s="2">次に<span class="okt">実証から量産・本導入</span>へ進み、企業の受注と利益に乗ったかを追う。</div>
+      <div class="cap" data-s="3">最後に<span class="wt">株価の織り込み度</span>を測り、具体的な投資戦略へ落とす。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. 下落時の前提と100万円の4分割 -->
+<section class="slide" data-n="dip_setup" data-ch="4" data-steps="3">
+  <div class="hd"><div class="chap">3．下落時のルール設計</div><h2>下落時の追加資金100万円、どう準備する？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="下落時追加資金100万円の隔離と起点固定（パソコン用）">
+      <!-- 左：別口座ロック（s1） -->
+      <g class="rev" data-s="1">
+        <rect x="28" y="34" width="320" height="150" rx="16" fill="#13293D"/>
+        <text x="188" y="88" font-size="23" fill="#FFFFFF" text-anchor="middle">🔒 生活費（別確保）</text>
+        <text x="188" y="132" font-size="21" fill="#8ED8E3" text-anchor="middle">🔒 通常の積立資金</text>
+        <text x="188" y="166" font-size="17" fill="#CBD8E2" text-anchor="middle">ここには絶対に手を付けない</text>
+      </g>
+
+      <!-- 上右：52週高値の起点ロック（s2で南京錠が閉まる） -->
+      <rect x="380" y="34" width="760" height="150" rx="16" fill="#F4F8FB" stroke="#1B6B7A" stroke-width="2.5"/>
+      <text x="410" y="68" font-size="20" fill="#13293D">TOPIX 直近52週の終値高値を起点にする</text>
+      <path class="draw" data-s="2" pathLength="100" d="M416 146 L520 112 L610 124 L710 86 L806 124 L874 148" stroke="#1B6B7A" stroke-width="6"/>
+      <circle class="pop" data-s="2" cx="710" cy="86" r="10" fill="#E0702A"/>
+      <g class="rev" data-s="2">
+        <!-- 南京錠 -->
+        <path class="shackle" d="M998 86 V70 A16 16 0 0 1 1030 70 V86" fill="none" stroke="#B34E12" stroke-width="5"/>
+        <rect x="990" y="86" width="48" height="38" rx="7" fill="#E0702A"/>
+        <text x="1014" y="154" font-size="18" fill="#B34E12" text-anchor="middle">初回買い到達で起点固定</text>
+      </g>
+
+      <!-- 下：余裕資金100万円タンクの4分割（s3） -->
+      <rect x="28" y="218" width="1112" height="176" rx="16" fill="#FFFFFF" stroke="#1B6B7A" stroke-width="3"/>
+      <text x="584" y="256" font-size="23" fill="#13293D" text-anchor="middle">TOPIX連動商品への余裕資金：100万円（勉強会用の例）</text>
+      <g class="pop" data-s="3">
+        <rect x="56" y="280" width="206" height="86" rx="12" fill="#2B7A9E"/>
+        <text x="159" y="318" font-size="22" fill="#FFFFFF" text-anchor="middle">−10％：20万円</text>
+        <text x="159" y="348" font-size="17" fill="#E8F6F8" text-anchor="middle">第1弾</text>
+
+        <rect x="276" y="280" width="308" height="86" rx="12" fill="#1B6B7A"/>
+        <text x="430" y="318" font-size="22" fill="#FFFFFF" text-anchor="middle">−20％：30万円</text>
+        <text x="430" y="348" font-size="17" fill="#E8F6F8" text-anchor="middle">第2弾</text>
+
+        <rect x="598" y="280" width="308" height="86" rx="12" fill="#1F8A6C"/>
+        <text x="752" y="318" font-size="22" fill="#FFFFFF" text-anchor="middle">−30％：30万円</text>
+        <text x="752" y="348" font-size="17" fill="#E7F6F1" text-anchor="middle">第3弾</text>
+
+        <rect x="920" y="280" width="194" height="86" rx="12" fill="#FFF4E5" stroke="#E0702A" stroke-width="3"/>
+        <text x="1017" y="318" font-size="22" fill="#B34E12" text-anchor="middle">残り：20万円</text>
+        <text x="1017" y="348" font-size="17" fill="#B34E12" text-anchor="middle">落ち着くまで確保</text>
+      </g>
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 450" aria-label="下落時100万円の準備（スマホ用）">
+      <g class="rev" data-s="1">
+        <rect x="14" y="12" width="332" height="74" rx="12" fill="#13293D"/>
+        <text x="180" y="42" font-size="15" fill="#FFFFFF" text-anchor="middle">🔒 生活費・通常積立は別に確保</text>
+        <text x="180" y="68" font-size="14" fill="#8ED8E3" text-anchor="middle">その上で余裕資金100万円を用意</text>
+      </g>
+
+      <rect x="14" y="100" width="332" height="122" rx="12" fill="#F4F8FB" stroke="#1B6B7A" stroke-width="2.5"/>
+      <text x="180" y="124" font-size="15" fill="#13293D" text-anchor="middle">TOPIX 52週終値高値を起点に</text>
+      <path class="draw" data-s="2" pathLength="100" d="M32 190 L98 158 L164 142 L234 184" stroke="#1B6B7A" stroke-width="5"/>
+      <circle class="pop" data-s="2" cx="164" cy="142" r="7" fill="#E0702A"/>
+      <g class="rev" data-s="2">
+        <path class="shackle" d="M278 164 V152 A12 12 0 0 1 302 152 V164" fill="none" stroke="#B34E12" stroke-width="4"/>
+        <rect x="272" y="164" width="36" height="28" rx="5" fill="#E0702A"/>
+        <text x="290" y="210" font-size="13" fill="#B34E12" text-anchor="middle">起点固定</text>
+      </g>
+
+      <rect x="14" y="236" width="332" height="202" rx="12" fill="#FFFFFF" stroke="#1B6B7A" stroke-width="2.5"/>
+      <text x="180" y="262" font-size="15" fill="#13293D" text-anchor="middle">余裕資金100万円の4分割（例）</text>
+      <g class="pop" data-s="3">
+        <rect x="28" y="276" width="144" height="68" rx="10" fill="#2B7A9E"/><text x="100" y="308" font-size="15" fill="#fff" text-anchor="middle">−10％：20万円</text><text x="100" y="330" font-size="13" fill="#E8F6F8" text-anchor="middle">第1弾</text>
+        <rect x="188" y="276" width="144" height="68" rx="10" fill="#1B6B7A"/><text x="260" y="308" font-size="15" fill="#fff" text-anchor="middle">−20％：30万円</text><text x="260" y="330" font-size="13" fill="#E8F6F8" text-anchor="middle">第2弾</text>
+        <rect x="28" y="356" width="144" height="68" rx="10" fill="#1F8A6C"/><text x="100" y="388" font-size="15" fill="#fff" text-anchor="middle">−30％：30万円</text><text x="100" y="410" font-size="13" fill="#E7F6F1" text-anchor="middle">第3弾</text>
+        <rect x="188" y="356" width="144" height="68" rx="10" fill="#FFF4E5" stroke="#E0702A" stroke-width="2.5"/><text x="260" y="388" font-size="15" fill="#B34E12" text-anchor="middle">残り：20万円</text><text x="260" y="410" font-size="13" fill="#B34E12" text-anchor="middle">待機確保</text>
+      </g>
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">下落時に迷わないコツは、下がる前に<span class="hl">ルールを数字で決めておく</span>こと。</div>
+      <div class="cap" data-s="1">まず<span class="okt">通常の積立と生活費</span>を別確保し、余裕資金100万円を分ける。</div>
+      <div class="cap" data-s="2">TOPIXの52週終値高値を起点にし、<span class="wt">最初の買い条件到達で起点を固定</span>する。</div>
+      <div class="cap" data-s="3">100万円を<span class="hl">20万・30万・30万・残り20万</span>の4つに配分して備える。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. 下落時の段階購入と条件 -->
+<section class="slide" data-n="dip_steps" data-ch="4" data-from="| −10％ |" data-steps="3">
+  <div class="hd"><div class="chap">3．下落時の実行ルール</div><h2>−10％・−20％・−30％、いついくら動かす？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="下落率ごとの段階投入と確認条件（パソコン用）">
+      <!-- 0%起点ラインと下落階段 -->
+      <line x1="40" y1="44" x2="1128" y2="44" stroke="#9AA8BA" stroke-width="2" stroke-dasharray="6 5"/>
+      <text x="52" y="34" font-size="18" fill="#4D6373">起点（52週高値 0％）</text>
+      <!-- 下落折れ線 -->
+      <path class="draw" data-s="1" pathLength="100" d="M60 44 L170 118 L270 118" stroke="#2B7A9E" stroke-width="7"/>
+      <path class="draw" data-s="2" pathLength="100" d="M270 118 L420 202 L560 202 L680 286 L820 286" stroke="#1F8A6C" stroke-width="7"/>
+      <path class="draw" data-s="3" pathLength="100" d="M820 286 L970 320 L1100 320" stroke="#E0702A" stroke-width="7" stroke-dasharray="10 6"/>
+
+      <!-- -10% 20万円（s1で落下投入） -->
+      <g class="drop1">
+        <rect x="64" y="130" width="236" height="114" rx="14" fill="#2B7A9E"/>
+        <text x="182" y="168" font-size="24" fill="#FFFFFF" text-anchor="middle">−10％：20万円</text>
+        <text x="182" y="202" font-size="17" fill="#E8F6F8" text-anchor="middle">✓ 予定積立・当面支出</text>
+        <text x="182" y="226" font-size="17" fill="#E8F6F8" text-anchor="middle">を確保できているか</text>
+      </g>
+
+      <!-- -20% 30万円（s2） -->
+      <g class="drop2">
+        <rect x="330" y="214" width="246" height="114" rx="14" fill="#1B6B7A"/>
+        <text x="453" y="252" font-size="24" fill="#FFFFFF" text-anchor="middle">−20％：30万円</text>
+        <text x="453" y="286" font-size="17" fill="#E8F6F8" text-anchor="middle">✓ 買い増し後の株式比率</text>
+        <text x="453" y="310" font-size="17" fill="#E8F6F8" text-anchor="middle">が上限内に収まるか</text>
+      </g>
+
+      <!-- -30% 30万円（s2） -->
+      <g class="drop3">
+        <rect x="606" y="298" width="246" height="110" rx="14" fill="#1F8A6C"/>
+        <text x="729" y="334" font-size="24" fill="#FFFFFF" text-anchor="middle">−30％：30万円</text>
+        <text x="729" y="366" font-size="17" fill="#E7F6F1" text-anchor="middle">✓ さらに下落しても保有</text>
+        <text x="729" y="390" font-size="17" fill="#E7F6F1" text-anchor="middle">できる資金余力があるか</text>
+      </g>
+
+      <!-- 残り20万円＋急落/個別株ルール（s3） -->
+      <g class="pop" data-s="3">
+        <rect x="880" y="64" width="260" height="148" rx="14" fill="#FFF4E5" stroke="#E0702A" stroke-width="3"/>
+        <text x="1010" y="102" font-size="22" fill="#B34E12" text-anchor="middle">🛡 残り20万円は待機</text>
+        <text x="1010" y="138" font-size="17" fill="#13293D" text-anchor="middle">下方修正・信用スプレッド</text>
+        <text x="1010" y="164" font-size="17" fill="#13293D" text-anchor="middle">拡大が落ち着くまで確保</text>
+        <text x="1010" y="194" font-size="16" fill="#B34E12" text-anchor="middle">※各水準1回／急落でもまず1回分</text>
+
+        <rect x="880" y="232" width="260" height="174" rx="14" fill="#13293D"/>
+        <text x="1010" y="270" font-size="20" fill="#FEDA37" text-anchor="middle">個別株を買い増す条件</text>
+        <text x="1010" y="308" font-size="18" fill="#FFFFFF" text-anchor="middle">① 受注　② 利益率</text>
+        <text x="1010" y="338" font-size="18" fill="#FFFFFF" text-anchor="middle">③ 財務を確認</text>
+        <text x="1010" y="378" font-size="17" fill="#8ED8E3" text-anchor="middle">当初の投資理由が今も有効</text>
+      </g>
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 450" aria-label="下落時の段階投入（スマホ用）">
+      <g class="drop1">
+        <rect x="14" y="12" width="332" height="78" rx="12" fill="#2B7A9E"/>
+        <text x="180" y="42" font-size="17" fill="#FFFFFF" text-anchor="middle">−10％：20万円（第1弾）</text>
+        <text x="180" y="70" font-size="14" fill="#E8F6F8" text-anchor="middle">✓ 予定積立・当面支出を確保できているか</text>
+      </g>
+      <g class="drop2">
+        <rect x="14" y="102" width="332" height="78" rx="12" fill="#1B6B7A"/>
+        <text x="180" y="132" font-size="17" fill="#FFFFFF" text-anchor="middle">−20％：30万円（第2弾）</text>
+        <text x="180" y="160" font-size="14" fill="#E8F6F8" text-anchor="middle">✓ 株式比率が自分で決めた上限内か</text>
+      </g>
+      <g class="drop3">
+        <rect x="14" y="192" width="332" height="78" rx="12" fill="#1F8A6C"/>
+        <text x="180" y="222" font-size="17" fill="#FFFFFF" text-anchor="middle">−30％：30万円（第3弾）</text>
+        <text x="180" y="250" font-size="14" fill="#E7F6F1" text-anchor="middle">✓ さらに下落しても保有できる余力があるか</text>
+      </g>
+      <g class="pop" data-s="3">
+        <rect x="14" y="282" width="332" height="76" rx="12" fill="#FFF4E5" stroke="#E0702A" stroke-width="2.5"/>
+        <text x="180" y="310" font-size="16" fill="#B34E12" text-anchor="middle">🛡 残り20万円：悪化が落ち着くまで確保</text>
+        <text x="180" y="338" font-size="13" fill="#13293D" text-anchor="middle">各水準1回ずつ・急落でもまず1回分を検討</text>
+
+        <rect x="14" y="370" width="332" height="68" rx="12" fill="#13293D"/>
+        <text x="180" y="398" font-size="15" fill="#FEDA37" text-anchor="middle">個別株の買い増し条件</text>
+        <text x="180" y="424" font-size="14" fill="#FFFFFF" text-anchor="middle">受注・利益率・財務を確認し当初理由が有効</text>
+      </g>
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">各水準での購入は同じ下落局面で<span class="hl">1回ずつ</span>、急落でもまず1回分。</div>
+      <div class="cap" data-s="1"><span class="hl">−10％で20万円</span>：予定していた積立と当面支出の確保を確かめて動く。</div>
+      <div class="cap" data-s="2"><span class="okt">−20％で30万円・−30％で30万円</span>：株式比率上限と資金余力を確認する。</div>
+      <div class="cap" data-s="3"><span class="wt">残り20万円は待機</span>。個別株買い増しは受注・利益率・財務と当初理由を条件にする。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. まとめ -->
+<section class="slide" data-n="summary" data-steps="3">
+  <div class="hd"><div class="chap">まとめ</div><h2>2027年を迷わず動く3つの実践ルール</h2></div>
+  <div class="body">
+    <div class="sum-grid">
+      <svg class="sum-svg" viewBox="0 0 400 400" aria-label="2027年実践サイクル図">
+        <circle cx="200" cy="200" r="142" fill="#F4F8FB" stroke="#D8DFE8" stroke-width="3"/>
+        <circle cx="200" cy="200" r="56" fill="#13293D"/>
+        <text x="200" y="196" font-size="18" fill="#FFFFFF" text-anchor="middle">長期積立</text>
+        <text x="200" y="218" font-size="15" fill="#8ED8E3" text-anchor="middle">土台</text>
+        <!-- 1→2→3のサイクル弧 -->
+        <path class="draw" data-s="1" pathLength="100" d="M200 58 A142 142 0 0 1 323 271" stroke="#1B6B7A" stroke-width="10"/>
+        <path class="draw" data-s="2" pathLength="100" d="M323 271 A142 142 0 0 1 77 271" stroke="#1F8A6C" stroke-width="10"/>
+        <path class="draw" data-s="3" pathLength="100" d="M77 271 A142 142 0 0 1 200 58" stroke="#E0702A" stroke-width="10"/>
+        <!-- 3ノード -->
+        <g class="pop" data-s="1">
+          <circle cx="200" cy="58" r="46" fill="#1B6B7A"/>
+          <text x="200" y="54" font-size="17" fill="#FFFFFF" text-anchor="middle">① 局面</text>
+          <text x="200" y="76" font-size="16" fill="#E8F6F8" text-anchor="middle">3指標</text>
+        </g>
+        <g class="pop" data-s="2">
+          <circle cx="323" cy="271" r="46" fill="#1F8A6C"/>
+          <text x="323" y="267" font-size="17" fill="#FFFFFF" text-anchor="middle">② 決算</text>
+          <text x="323" y="289" font-size="16" fill="#E7F6F1" text-anchor="middle">銘柄確認</text>
+        </g>
+        <g class="pop" data-s="3">
+          <circle cx="77" cy="271" r="46" fill="#E0702A"/>
+          <text x="77" y="267" font-size="17" fill="#FFFFFF" text-anchor="middle">③ 資金</text>
+          <text x="77" y="289" font-size="16" fill="#FFF4E5" text-anchor="middle">下落配分</text>
+        </g>
+      </svg>
+      <div class="sum">
+        <div class="card si rev" data-s="1"><span class="n">1</span><svg class="ico"><use href="#i-eye"/></svg><div><h4>3指標で局面を読む</h4><p>利益見通し・金利・雇用と、米国利下げの背景（月次×決算）で強気・中立・弱気を見極める</p></div></div>
+        <div class="card si rev" data-s="2"><span class="n">2</span><svg class="ico"><use href="#i-report"/></svg><div><h4>決算と6段階で銘柄を確かめる</h4><p>受注・利益率・営業CF・与信費用を確認し、フィジカルAIは国家戦略から投資戦略まで順を追う</p></div></div>
+        <div class="card si rev" data-s="3"><span class="n">3</span><svg class="ico"><use href="#i-shield"/></svg><div><h4>下落時の動きを数字で決める</h4><p>生活費と積立を守った余裕資金を−10/−20/−30％で段階配分し、残り20万円は落ち着くまで確保</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 【ここまで中身】 ============ -->
+</div></div>
+
+<div id="nav"><button id="bPrev" title="前へ（←）">◀</button><button id="bNext" title="次へ（→）">▶</button><button class="wide" id="bNotes" title="台本（N）">台本</button><button class="wide" id="bFull" title="全画面（F）">全画面</button></div>
+<div id="notes"><h4 id="notesHead">台本</h4><div id="notesBody"></div></div>
+<div id="help">← → でスライド移動・N で台本・F で全画面</div>
+
+<div class="notes-src" id="notes-gauge"><p># 2027年の投資戦略｜強気・中立・弱気で何を確認し、どう動くか</p>
+<p>2027年は、企業の利益見通し・金利・雇用の3つを照らし合わせて、追加投資のペースを変える方針が実践的です。未来塾の勉強会では、全世界株やTOPIXの長期積立を土台に、個別株への投資や下落時の追加資金をどう動かすかまで決めておくと、会員の皆さんが自分の運用に落とし込めます。</p></div>
+<div class="notes-src" id="notes-baseline"><p>2026年11月23日時点の公表資料では、IMFの10月見通しは2027年の世界成長率を3.4％、FRBの9月見通しは2027年の米国実質GDP成長率を2.4％、日銀の10月見通しは日本の2027年度実質GDP成長率を0.7％としています。対象期間や集計方法が異なるため、各地域の今後の上方・下方修正を追う基準として使います。以下は、その基準から考える3つの想定です。</p></div>
+<div class="notes-src" id="notes-bull"><p>## 1．シナリオ別の確認ポイントと対応策</p>
+<p>| シナリオ | 投資家が確認すべきポイント | 具体的な対応策 |<br>| :--- | :--- | :--- |<br>| 強気 | 米国のインフレが鈍化し、雇用も大きく崩れない。企業の利益見通しの上方修正が複数業種に広がる。日本の設備投資関連では受注増が売上・利益率の改善につながる。 | 積立を続け、個別株は業績の裏付けがある銘柄から分割購入。株価の上昇が利益見通しの改善を大きく上回る場合は、次の決算まで追加購入を待つ。上昇で一銘柄や一テーマの比率が自分で決めた上限を超えたら、保有比率の一部を減らす。 |</p></div>
+<div class="notes-src" id="notes-neutral"><p>| 中立 | 景気は持ちこたえる一方、企業ごとに上方修正と下方修正が混在する。米長期金利やドル円が振れ、同じ業種でも受注や利益率に差が出る。 | 積立を続け、個別株は決算ごとに買い増しを判断。購入予定額を数回に分け、次の受注・利益率を確認するまで資金を残す。相場全体が横ばいでも、会社計画の進捗が良い銘柄は追加購入を検討する。 |</p></div>
+<div class="notes-src" id="notes-bear"><p>| 弱気 | 景気後退型では雇用の悪化、社債の信用スプレッド拡大、企業の下方修正が重なる。インフレ再燃型では物価と長期金利が上がり、利益見通しが維持されても株価の割高感が意識される。 | 当面の支出資金を確保し、新規の個別株投資を絞る。余裕資金で続けられる長期積立は維持。景気後退型では業績悪化や財務負担が大きい保有銘柄を見直す。インフレ再燃型では高PER銘柄への集中を点検する。追加投資は幅広い指数から段階的に検討する。 |</p></div>
+<div class="notes-src" id="notes-ratecut"><p>判断が分かれやすいのは、米国で利下げが始まったときです。インフレが落ち着き、雇用と企業利益が持ちこたえるなら強気寄りです。失業率が上昇し、企業の下方修正も増えるなかでの利下げなら弱気寄りです。月次の物価・雇用と、四半期決算での会社計画を組み合わせると、同じ利下げでも対応を変えられます。</p></div>
+<div class="notes-src" id="notes-stocks"><p>## 2．未来塾の注目銘柄で確認すること</p>
+<p>| 対象 | 決算で確認するポイント |<br>| :--- | :--- |<br>| 三菱重工 | 受注残が売上に結びつき、案件の利益率や営業キャッシュフローが改善しているか。 |<br>| 日立 | デジタル・電力関連の成長が、売上だけでなく利益率とキャッシュフローにも表れているか。 |<br>| 東京エレクトロン・ファナック | 顧客の設備投資計画が実際の受注・売上に反映されているか。回復が一部の顧客や地域に偏っていないか。 |<br>| 三菱UFJ | 金利変化による資金利益の増減と、景気悪化時の与信費用を合わせて見たとき、利益見通しが改善しているか。 |</p></div>
+<div class="notes-src" id="notes-physicalai"><p>フィジカルAIは、未来塾の枠組みに沿って「国家戦略 → 世界情勢 → 産業 → 企業 → 株価 → 投資戦略」の順で確認します。政策支援と世界の設備投資計画を確認したら、次は実証から量産・本導入に進んだか、企業の受注と利益に反映されたか、その成長が株価にどこまで織り込まれたかを追います。</p></div>
+<div class="notes-src" id="notes-dip_setup"><p>## 3．下落時の追加投資を数字で決める</p>
+<p>たとえば、通常の積立と生活費を確保したうえで、TOPIX連動商品に追加投資できる余裕資金が100万円ある場合です。TOPIXの直近52週の終値ベースの高値を起点にし、最初の買い条件に達した時点でその起点を固定します。</p>
+<p>| 起点からの下落率 | 追加投資額 | 確認すること |<br>| :--- | :--- | :--- |</p></div>
+<div class="notes-src" id="notes-dip_steps"><p>| −10％ | 20万円 | 予定していた積立と当面の支出資金を確保できているか |<br>| −20％ | 30万円 | 買い増し後の株式比率が、自分で決めた上限内に収まるか |<br>| −30％ | 30万円 | さらに下落しても保有を続けられる資金余力があるか |<br>| 残り | 20万円 | 下方修正の広がりや信用スプレッドの拡大が落ち着くまで確保する |</p>
+<p>各水準での購入は同じ下落局面で1回ずつとします。急落で複数の水準を一度に割った場合も、まず1回分を検討し、次の購入は資金余力を確認してから判断します。この下落率と金額は勉強会用の例です。個別株を買い増すときは、下落率に加えて、受注・利益率・財務を確認し、当初の投資理由が今も成り立つことを条件にします。</p></div>
+
+<script>
+/* ===== 【骨組み】書き換えない。案件ごとの仕掛けは、下の「案件ごとの仕掛け」の script に書く ===== */
+(function(){
+  const stage=document.getElementById('stage');
+  const slides=[...document.querySelectorAll('.slide')];
+  const total=slides.length;
+  let cur=0;
+  const hooks={enter:[],step:[]};
+  function fire(ev,s,n){hooks[ev].forEach(f=>{try{f(s,n)}catch(e){console.error('deck hook error: '+e.message)}})}
+  const mq=matchMedia('(max-width: 820px) and (orientation: portrait)');
+  function fitWide(s){
+    s.querySelectorAll('.fitw').forEach(el=>{
+      el.style.zoom='';
+      if(!mq.matches)return;
+      const p=el.parentElement,cs=getComputedStyle(p);
+      const avail=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+      if(el.scrollWidth>avail+1)el.style.zoom=(avail/el.scrollWidth).toFixed(3);
+    });
+  }
+  function fit(){
+    document.documentElement.classList.toggle('mobile',mq.matches);
+    if(mq.matches){stage.style.transform=''}
+    else{const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform='scale('+s+')'}
+    if(slides[cur])fitWide(slides[cur]);
+  }
+  if(mq.addEventListener)mq.addEventListener('change',fit);
+  addEventListener('resize',fit);
+
+  // 足（表紙以外）。文字は body の data-foot
+  const foot=document.body.dataset.foot||'';
+  slides.forEach((s,i)=>{
+    if(i===0)return;
+    const f=document.createElement('div');f.className='ft';
+    const a=document.createElement('span');a.textContent=foot;
+    const b=document.createElement('span');b.className='no';b.textContent=String(i+1).padStart(2,'0')+' / '+total;
+    f.appendChild(a);f.appendChild(b);s.appendChild(f);
+  });
+
+  // 写真: 読めたものだけ写真とクレジットを出す。読めなければグラデーションのまま
+  document.querySelectorAll('[data-photo]').forEach(el=>{
+    const url=el.dataset.photo;if(!url)return;
+    const im=new Image();
+    im.onload=()=>{
+      el.style.backgroundImage='url("'+url+'")';el.classList.add('loaded');
+      if(el.dataset.credit){const c=document.createElement('span');c.className='credit';c.textContent=el.dataset.credit;el.parentNode.appendChild(c)}
+    };
+    im.onerror=()=>el.classList.add('nophoto');
+    im.src=url;
+  });
+
+  function setStep(s,n){
+    const max=+s.dataset.steps||0;
+    n=Math.max(0,Math.min(max,n));
+    s.dataset.cur=n;
+    s.querySelectorAll('[data-s]').forEach(el=>{el.classList.toggle('on',+el.dataset.s<=n);el.classList.toggle('now',+el.dataset.s===n)});
+    s.querySelectorAll('[data-until]').forEach(el=>el.classList.toggle('gone',n>=+el.dataset.until));
+    s.querySelectorAll('[data-dim]').forEach(el=>el.classList.toggle('dim',n>=+el.dataset.dim));
+    for(let k=1;k<=max;k++)s.classList.toggle('s'+k,k<=n);
+    fire('step',s,n);
+  }
+  function step(s){
+    const max=+s.dataset.steps||0,n=+s.dataset.cur||0;
+    if(n<max){setStep(s,n+1);return true}
+    return false;
+  }
+  function go(i){
+    i=Math.max(0,Math.min(total-1,i));
+    slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.toggle('prev',k<i)});
+    cur=i;
+    document.getElementById('progress').style.width=((i+1)/total*100)+'%';
+    const src=document.getElementById('notes-'+slides[i].dataset.n);
+    document.getElementById('notesBody').innerHTML=src?src.innerHTML:'';
+    document.getElementById('notesHead').textContent='台本　'+(i+1)+' / '+total;
+    setStep(slides[i],0);
+    onEnter(slides[i]);
+    fitWide(slides[i]);
+    if(mq.matches)window.scrollTo(0,0);
+    try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+  }
+  function next(){if(step(slides[cur]))return;go(cur+1)}
+  function prev(){go(cur-1)}
+  document.getElementById('bNext').onclick=next;
+  document.getElementById('bPrev').onclick=prev;
+  let tx=null,ty=null;
+  addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY},{passive:true});
+  addEventListener('touchend',e=>{if(tx===null)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;tx=null;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5&&!e.target.closest('input')){dx<0?go(cur+1):go(cur-1)}},{passive:true});
+  const notes=document.getElementById('notes');
+  document.getElementById('bNotes').onclick=()=>notes.classList.toggle('show');
+  function full(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+  document.getElementById('bFull').onclick=full;
+  addEventListener('keydown',e=>{
+    if(e.target.tagName==='INPUT'){if(e.key==='Escape')e.target.blur();if(!['PageDown','PageUp'].includes(e.key))return;}
+    if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+    else if(e.key==='n'||e.key==='N')notes.classList.toggle('show');
+    else if(e.key==='f'||e.key==='F')full();
+    else if(e.key==='Home')go(0);
+    else if(e.key==='End')go(total-1);
+  });
+  document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>step(b.closest('.slide')));
+  document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>setStep(b.closest('.slide'),0));
+  document.querySelectorAll('.fs').forEach(el=>el.onclick=()=>step(el.closest('.slide')));
+
+  function onEnter(s){
+    s.querySelectorAll('.count').forEach(el=>{
+      const to=parseFloat(el.dataset.to),dec=+el.dataset.dec||0,t0=performance.now(),d=1300;
+      (function tick(t){const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=(to*e).toFixed(dec);if(p<1)requestAnimationFrame(tick)})(t0);
+    });
+    fire('enter',s,0);
+  }
+
+  // 案件ごとの仕掛けと検査の道具が使う口
+  window.deck={
+    go:go,next:next,prev:prev,total:total,slides:slides,
+    setStep:n=>setStep(slides[cur],n),
+    get cur(){return cur},
+    on:(ev,f)=>{if(hooks[ev])hooks[ev].push(f)},
+    version:'skeleton v1.3'
+  };
+  setTimeout(()=>document.getElementById('help').classList.add('hide'),6000);
+  // 最初の表示は、下の「案件ごとの仕掛け」が読まれたあとに行う
+  addEventListener('DOMContentLoaded',()=>{fit();const h=parseInt(location.hash.slice(1));go(h>0?h-1:0)});
+})();
+</script>
+<script>
+/* ===== 案件ごとの仕掛け（シミュレーター・切り替えボタンなど）はここに書く =====
+   決まり: 要素を取ったら、必ず「あるときだけ動かす」形にする（無い要素で止めない）。
+   例:
+   deck.on('enter',function(s){            // ページを開いたとき
+     const bar=s.querySelector('#myBar'); if(!bar)return;
+     bar.style.width='60%';
+   });
+   deck.on('step',function(s,n){           // 段階が変わったとき（n は今の段階）
+     const btn=s.querySelector('#myBtn'); if(btn)btn.textContent=n>=2?'戻す':'進める';
+   });
+*/
+</script>
+</body>
+</html>
