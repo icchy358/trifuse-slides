@@ -1,0 +1,2324 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="kit-version" content="live_slides_kit skeleton v1.3">
+<title>2027年の投資戦略と新時代の資産形成（SVG＋写真版）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!--
+  動く資料の骨組み（skeleton v1.3）
+  ・この1ファイルを案件のフォルダへ deck.html の名前で写し、【ここから中身】〜【ここまで中身】の section を書き換えて作る。
+  ・【骨組み】と書いた CSS と JS は書き換えない（台紙・操作・段階・スマホ・台本欄・足・写真）。
+  ・図は【型】の見本を写して使う。型に無い図は「案件ごとの図」の欄へ CSS を足す。
+  ・学ぶための資料・発信用の資料は【型8】図が主役 を基本にする（図を画面いっぱいに置き、説明は図の中と下の1文だけ）。
+    左右に並べる型（型2・型4・型6）は社内報告向け。型8 は、パソコン用の横長の図とスマホ用の縦長の図の2つを必ず描く。
+  ・build_deck.py が、二重の波かっこで囲んだ6つの印（版・題・足の文字・使わない語・案件の色・台本欄）を差し込む。印は消さない。
+  ・できたら必ず node check.js <できたファイル> を打ち、合格（終了コード 0）になるまで直す。
+-->
+<style>
+/* ===== 【骨組み】色の変数。既定は TriFuse の色。別の案件は brand.css で上書きする ===== */
+:root{
+  --navy:#0F1B2D; --ink:#16233A; --ink2:#5A6B82; --paper:#F7F9FC; --white:#FFFFFF;
+  --sky:#65CCFE; --muted:#6B7C93; --rule:#D8DFE8;
+  --warn:#F88039; --warnT:#B5500F; --safe:#2B5FA8; --ok:#2E9A7F; --okT:#1F7A63;
+  --brand:linear-gradient(90deg,#2B5FA8,#65CCFE,#40B69A,#82D548,#FEDA37,#F88039);
+  --coverbg:linear-gradient(90deg,#EAF4FF,#FFF3E3);
+  --font:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --mono:"Roboto Mono",ui-monospace,monospace;
+  --bg:var(--paper); --card:#FFFFFF; --cardline:var(--rule);
+}
+.theme-photo{--bg:#FFFFFF; --card:#F7F9FC}
+.theme-photo{
+  --navy:#13293D;
+  --safe:#1B6B7A;
+  --sky:#8ED8E3;
+  --ink:#162A3A;
+  --ink2:#4D6373;
+  --muted:#4D6373;
+  --ok:#1F8A6C;
+  --okT:#176951;
+  --warn:#E0702A;
+  --warnT:#B34E12;
+  --danger:#C83E3B;
+  --brand:linear-gradient(90deg,#1B6B7A,#4CB5AB,#D49A45);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#E9EDF3;color:var(--ink);font-family:var(--font);overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+.theme-trifuse .only-b{display:none!important}
+.theme-photo .only-a{display:none!important}
+
+/* ===== 【骨組み】台紙 1280×720 ===== */
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center;background:var(--bg);overflow:hidden;box-shadow:0 10px 50px rgba(15,27,45,.18)}
+.slide{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease;transform:translateX(26px)}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+.slide.prev{transform:translateX(-26px)}
+
+/* 見出しの帯（タイトルは2行まで） */
+.hd{position:absolute;left:0;top:0;right:0;height:104px;background:var(--navy);color:#fff;padding:0 56px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;isolation:isolate}
+.hd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--brand)}
+.hd .chap{font-size:15px;font-weight:700;color:var(--sky);letter-spacing:.12em;margin-bottom:4px}
+.hd h2{font-size:31px;font-weight:900;line-height:1.25;letter-spacing:.01em}
+.theme-photo .hd{background:linear-gradient(100deg,var(--navy),var(--safe))}
+/* 写真: data-photo と data-credit を付けた要素。読めたときだけ写真とクレジットが出る */
+.pbg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:-2}
+.pbg.mono{filter:grayscale(1) contrast(1.1)}
+.theme-trifuse .pbg,.theme-trifuse .credit{display:none}
+.hd .pbg.loaded+.shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,27,45,.92) 0%,rgba(15,27,45,.78) 45%,rgba(15,27,45,.35) 100%)}
+.credit{position:absolute;right:14px;bottom:10px;font-size:12px;color:rgba(255,255,255,.8);letter-spacing:.02em;z-index:3}
+.body{position:absolute;left:56px;right:56px;top:128px;bottom:58px}
+.ft{position:absolute;left:0;right:0;bottom:0;height:44px;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding:0 56px;font-size:12px;color:var(--muted);background:var(--bg)}
+.ft .no{font-family:var(--mono)}
+
+/* ===== 【骨組み】共通の部品 ===== */
+.card{background:var(--card);border:1px solid var(--cardline);border-radius:14px;padding:18px 20px}
+.theme-trifuse .card{box-shadow:0 2px 10px rgba(15,27,45,.05)}
+.lead{font-size:17px;color:var(--ink2);line-height:1.75}
+.hl{color:var(--safe);font-weight:900}
+.wt{color:var(--warnT);font-weight:900}
+.okt{color:var(--okT);font-weight:900}
+.mono{font-family:var(--mono)}
+.t3{font-size:19px;font-weight:900;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:30px;background:#EAF4FF;color:var(--safe)}
+.tag.w{background:#FFF1E6;color:var(--warnT)}
+.tag.g{background:#E7F6F1;color:var(--okT)}
+.row{display:flex;gap:18px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fade{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.slide.active .fade{opacity:1;transform:none}
+.slide.active .d1{transition-delay:.1s}.slide.active .d2{transition-delay:.25s}.slide.active .d3{transition-delay:.4s}
+.slide.active .d4{transition-delay:.55s}.slide.active .d5{transition-delay:.7s}.slide.active .d6{transition-delay:.85s}
+.ico{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible;flex:none}
+.btn{background:#fff;color:var(--ink);border:1.5px solid var(--rule);border-radius:8px;padding:7px 14px;font-size:14px;font-weight:700}
+.btn:hover{border-color:var(--safe)}
+.btn.pr{background:var(--safe);color:#fff;border-color:var(--safe)}
+.hint{font-size:12px;color:var(--muted)}
+.quote{border-left:5px solid var(--safe);background:var(--card);border-radius:0 12px 12px 0;padding:14px 20px;font-size:18px;font-weight:700;line-height:1.7}
+.theme-trifuse .quote{background:#fff}
+.stepbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.src{font-size:12px;color:var(--muted);margin-top:8px}
+
+/* ===== 【型】段階で出る要素: data-s="k" を付けると k 段階目で .on が付く ===== */
+.rev{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.rev.on{opacity:1;transform:none}
+
+/* ===== 【型1】表紙 ===== */
+.cover{position:absolute;inset:0}
+.theme-trifuse .cover{background:var(--coverbg)}
+.cover .brandbar{position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--brand)}
+.cover .kicker{font-size:16px;color:var(--ink2);font-weight:700;letter-spacing:.06em}
+.cover h1{font-size:50px;font-weight:900;line-height:1.22;color:var(--ink);letter-spacing:.01em}
+.cover h1 .hl2{color:var(--safe)}
+.cover .sub{font-size:19px;color:var(--ink2);line-height:1.7;font-weight:500}
+.theme-trifuse .cover-text{position:absolute;left:72px;top:170px;width:1000px;display:flex;flex-direction:column;gap:22px}
+.theme-photo .cover-text{position:absolute;left:64px;right:64px;top:392px;display:flex;flex-direction:column;gap:12px}
+.theme-photo .cover h1{font-size:46px}
+.theme-photo .cover .sub{font-size:17px}
+.cover-photo{position:absolute;left:0;right:0;top:0;height:360px;overflow:hidden;background:linear-gradient(135deg,var(--ink),var(--safe));isolation:isolate}
+.cover-photo .pbg{z-index:0}
+
+/* ===== 【型2】問いと要点（要点が1つずつ出る） ===== */
+.ask{font-size:30px;font-weight:900;line-height:1.5}
+.points{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.pt{display:grid;grid-template-columns:54px 1fr;align-items:center;gap:16px;padding:14px 20px}
+.pt .ico{width:40px;height:40px;color:var(--safe)}
+.pt h4{font-size:20px;font-weight:900}
+.pt p{font-size:15.5px;color:var(--ink2);margin-top:2px;line-height:1.55}
+
+/* ===== 【型3】流れ図（→ で1つずつ点く。最後の箱が結論） ===== */
+.flow{display:flex;align-items:stretch}
+.fs{flex:1;background:var(--card);border:1.5px solid var(--cardline);border-radius:12px;padding:12px 10px;text-align:center;font-size:16px;font-weight:700;line-height:1.5;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:.32;transform:scale(.96);transition:all .45s ease;min-height:132px}
+.fs .n{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:4px}
+.fs .ico{width:34px;height:34px;color:var(--muted);margin-bottom:6px;transition:color .4s}
+.fs.on{opacity:1;transform:none;border-color:var(--c,var(--safe));box-shadow:0 8px 24px -12px var(--c,var(--safe))}
+.fs.on .ico,.fs.on .n{color:var(--c,var(--safe))}
+.fs.last.on{background:color-mix(in srgb,var(--c,var(--safe)) 12%,#fff)}
+.fa{width:28px;display:flex;align-items:center;justify-content:center;color:var(--rule);font-size:20px;transition:color .4s}
+.fa.on{color:var(--c,var(--safe))}
+/* 流れ図がそのページの主役のときは .tall を付けて大きくする（下を空けない） */
+.flow.tall .fs{min-height:250px;font-size:20px;padding:18px 12px}
+.flow.tall .fs .ico{width:60px;height:60px;margin-bottom:12px}
+.flow.tall .fs .n{font-size:14px;margin-bottom:8px}
+
+/* ===== 【型4】2つを比べる（左→右の順に出る。最後に差が出る） ===== */
+.vs h4{font-size:21px;font-weight:900;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.vs .ico{width:36px;height:36px}
+.vs ul{margin-left:1.2em;font-size:16px;line-height:1.9;color:var(--ink)}
+.vs.a{border-top:5px solid var(--safe)} .vs.a .ico{color:var(--safe)}
+.vs.b{border-top:5px solid var(--warn)} .vs.b .ico{color:var(--warnT)}
+
+/* ===== 【型5】折れ線グラフ（段階ごとに線が伸びる。スライドの .sK で動かす） ===== */
+.chart{width:100%;height:auto;display:block}
+.chart .ln{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.4s ease}
+.slide.s1 .chart .l1{stroke-dashoffset:0}
+.slide.s2 .chart .l2{stroke-dashoffset:0}
+.chart .mk{opacity:0;transition:opacity .5s ease .9s}
+.slide.s1 .chart .m1,.slide.s2 .chart .m2{opacity:1}
+
+/* ===== 【型6】大きな数字（開いたときに数え上がる） ===== */
+.big{display:flex;align-items:baseline;gap:10px;font-family:var(--mono);font-weight:700;color:var(--safe)}
+.big .count{font-size:96px;line-height:1}
+.big .unit{font-size:28px;color:var(--ink)}
+
+/* ===== 【型7】まとめ ===== */
+.sum{display:flex;flex-direction:column;gap:10px}
+.si{display:grid;grid-template-columns:54px 50px 1fr;align-items:center;gap:16px;padding:16px 22px}
+.si .n{font-family:var(--mono);font-size:30px;font-weight:700;color:var(--safe)}
+.si .ico{width:46px;height:46px;color:var(--safe)}
+.si h4{font-size:21px;font-weight:900}
+.si p{font-size:15.5px;color:var(--ink2);margin-top:3px;line-height:1.5}
+
+/* ===== 【型8】図が主役（学ぶための資料・発信用の資料の基本） =====
+   ・.body に hero を付け、中に図を2つ置く: <svg class="fig pc">（横長）と <svg class="fig sp">（縦長・スマホ用）
+   ・説明の文は横に並べない。図の中の、動いた所のそばに <text> で出す。下には .capbox の1文だけ
+   ・図の中の要素に付ける印（pc と sp で同じ印を使う）:
+       data-s="k"            … k 段階目から出る（.rev ふわっと出る／.pop 弾んで出る／.draw 線が伸びる）
+       class="focus"         … いまの段階だけ濃く、次の段階へ進むと薄くなる（目を新しい所へ送る）
+       data-until="k"        … k 段階目で消える
+       data-dim="k"          … k 段階目で薄くなる
+   ・.draw の線には pathLength="100" を書く（長さを数えなくてよい）
+   ・字の大きさ: pc の図は 18 以上、sp の図は 13 以上（スマホで 12px を切らないため）
+   ・段階の変化は、止まる動き（transition）で作る。回り続ける動き（animation の infinite）は飾りにだけ使う。
+     検査は回り続ける動きを止めた絵で比べるので、それだけでは「何も変わらない」になる */
+.body.hero{display:flex;flex-direction:column;gap:10px}
+.fig{display:block;width:100%;flex:1 1 0;min-height:0}
+.fig.sp{display:none}
+/* 字の色は fill 属性で書く（CSS で fill を決めると、属性の色が効かなくなる） */
+.fig text{font-family:var(--font);font-weight:700}
+.fig .draw{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100 120;stroke-dashoffset:110;transition:stroke-dashoffset .9s ease,opacity .5s ease}
+.fig .draw.on{stroke-dashoffset:0}
+.fig .pop{opacity:0;transform:scale(.6);transform-box:fill-box;transform-origin:center;transition:opacity .4s ease,transform .5s cubic-bezier(.2,1.4,.4,1)}
+.fig .pop.on{opacity:1;transform:none}
+.focus{transition:opacity .5s ease,transform .5s ease,stroke-dashoffset .9s ease}
+/* 済んだ所は薄くするが、字は読める濃さに残す（2026-11-14 の作り比べで、薄すぎて読めない字が出たため） */
+/* まとまり（g）ごと薄くしたときに、中の字が二重に薄くならないよう、字だけの決まりは字そのものに付けた印にだけ効かせる */
+.focus.on:not(.now){opacity:.6}
+.fig text.focus.on:not(.now){opacity:.72}
+[data-until],[data-dim]{transition:opacity .5s ease,transform .5s ease}
+.gone{opacity:0!important}
+.dim{opacity:.6!important}
+.fig text.dim{opacity:.72!important}
+.capbox{display:grid;align-items:center;min-height:68px;flex:none}
+.cap{grid-area:1/1;text-align:center;font-size:24px;font-weight:900;line-height:1.5;color:var(--ink);opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
+.cap.now{opacity:1;transform:none}
+
+/* ===== 案件ごとの図（型に無い図の CSS はここへ足す。.slide.sK で段階ごとに動かす） ===== */
+
+/* ===== 未来塾 2026-11-23 案件ごとの動く図アニメーション ===== */
+.fig .mv{transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .55s ease}
+.fig .grow-x{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .5s ease}
+.fig .grow-x.on{transform:scaleX(1)}
+.fig .grow-y{transform-box:fill-box;transform-origin:center bottom;transform:scaleY(0);transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .5s ease}
+.fig .grow-y.on{transform:scaleY(1)}
+.fig .drop-y{opacity:0;transform:translateY(-36px);transition:transform .75s cubic-bezier(.22,1.2,.36,1),opacity .5s ease}
+.fig .drop-y.on{opacity:1;transform:translateY(0)}
+.fig .rise-y{opacity:0;transform:translateY(28px);transition:transform .75s cubic-bezier(.22,1,.36,1),opacity .5s ease}
+.fig .rise-y.on{opacity:1;transform:translateY(0)}
+.fig.pc .pop{transform:scale(.85)}
+.fig.pc .pop.on{transform:none}
+
+/* 01 Cover custom layout */
+.cover-art{position:absolute;left:0;right:0;top:0;height:360px;background:linear-gradient(125deg,#0E2133 0%,#1B6B7A 68%,#2C8E8A 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cover-art svg{width:100%;height:100%;max-width:1200px}
+.cover-art .cov-sp{display:none}
+.mobile .cover-art{position:relative;height:220px}
+.mobile .cover-art .cov-pc{display:none}
+.mobile .cover-art .cov-sp{display:block;width:100%;height:100%}
+.cover-text .meta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.cover-text .pill{display:inline-block;padding:4px 12px;border-radius:99px;background:#EAF4F6;color:#1B6B7A;font-size:14px;font-weight:700}
+
+/* 02 天秤アニメーション */
+.s-scale .beam{transform-box:fill-box;transform-origin:center center;transition:transform .9s cubic-bezier(.22,1.3,.36,1)}
+.s-scale.s2 .beam{transform:rotate(-7deg)}
+.s-scale.s3 .beam{transform:rotate(14deg)}
+.s-scale .pan-l,.s-scale .pan-r{transition:transform .9s cubic-bezier(.22,1.3,.36,1)}
+.s-scale.s2 .pan-l{transform:translateY(24px)}
+.s-scale.s2 .pan-r{transform:translateY(-24px)}
+.s-scale.s3 .pan-l{transform:translateY(-44px)}
+.s-scale.s3 .pan-r{transform:translateY(48px)}
+
+/* 03 5つの計器の針 */
+.s-gauge .needle{transform-box:fill-box;transform-origin:center bottom;transform:rotate(-55deg);transition:transform .95s cubic-bezier(.22,1.35,.36,1)}
+.s-gauge.s1 .n1{transform:rotate(38deg)}
+.s-gauge.s1 .n2{transform:rotate(18deg)}
+.s-gauge.s1 .n3{transform:rotate(-12deg)}
+.s-gauge.s1 .n4{transform:rotate(44deg)}
+.s-gauge.s1 .n5{transform:rotate(52deg)}
+
+/* 06 ドミノ連鎖 */
+.s-domino .dom{transform-box:fill-box;transform-origin:center bottom;transition:transform .7s cubic-bezier(.22,1.2,.36,1)}
+.s-domino.s1 .d-1{transform:rotate(14deg)}
+.s-domino.s1 .d-2{transform:rotate(14deg);transition-delay:.14s}
+.s-domino.s1 .d-3{transform:rotate(14deg);transition-delay:.28s}
+.s-domino.s2 .d-4{transform:rotate(14deg)}
+.s-domino.s2 .d-5{transform:rotate(14deg);transition-delay:.16s}
+
+/* 07 フィジカルAI（ロボットアーム回転＋AGV移動） */
+.s-phys .arm{transform-box:fill-box;transform-origin:left bottom;transform:rotate(-26deg);transition:transform .9s cubic-bezier(.22,1.25,.36,1)}
+.s-phys.s2 .arm{transform:rotate(0deg)}
+.s-phys .agv{transform:translateX(-34px);transition:transform .95s cubic-bezier(.22,1,.36,1)}
+.s-phys.s2 .agv{transform:translateX(0px)}
+
+/* 09 遮断ゲート */
+.s-staged .gate-arm{transform-box:fill-box;transform-origin:left center;transform:rotate(-68deg);transition:transform .75s cubic-bezier(.22,1.25,.36,1)}
+.s-staged.s3 .gate-arm{transform:rotate(0deg)}
+
+/* 11 南京錠の閉鎖・ドアの開放 */
+.s-cmp .shackle{transform:translateY(-18px);transition:transform .65s cubic-bezier(.22,1.2,.36,1)}
+.s-cmp.s3 .shackle{transform:translateY(0)}
+.s-cmp .door-open{transform-box:fill-box;transform-origin:left center;transform:scaleX(1);transition:transform .7s ease}
+.s-cmp.s1 .door-open{transform:scaleX(.25)}
+
+/* 12 バーの拡張 */
+.s-ref .bar-after{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.s-ref.s2 .bar-after{transform:scaleX(1)}
+
+/* 15 扉が開く */
+.s-knisa .gate12{transform-box:fill-box;transform-origin:left center;transform:scaleX(1);transition:transform .7s ease}
+.s-knisa.s2 .gate12{transform:scaleX(.18)}
+
+
+/* ===== 【骨組み】操作まわり ===== */
+#progress{position:absolute;left:0;top:0;height:4px;background:var(--sky);transition:width .4s ease;z-index:20}
+#nav{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;z-index:50;opacity:.3;transition:opacity .3s}
+#nav:hover{opacity:1}
+#nav button{background:#fff;color:var(--ink);border:1px solid var(--rule);border-radius:8px;width:40px;height:34px;font-size:14px}
+#nav button.wide{width:auto;padding:0 12px;font-size:13px}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:rgba(255,255,255,.98);border-top:4px solid var(--sky);padding:16px 32px 60px;font-size:16px;line-height:1.95;color:var(--ink);transform:translateY(100%);visibility:hidden;transition:transform .35s ease,visibility 0s linear .35s;z-index:40;box-shadow:0 -10px 30px rgba(15,27,45,.12)}
+#notes.show{transform:none;visibility:visible;transition:transform .35s ease}
+#notes h4{font-size:13px;color:var(--safe);letter-spacing:.12em;margin-bottom:6px}
+#notes p{margin-bottom:8px}
+#notes .dir{display:block;color:var(--warnT);font-size:14px;background:#FFF5EC;border-radius:6px;padding:2px 10px;margin:6px 0}
+#notes ul,#notes ol{margin:4px 0 10px 1.6em}
+#help{position:fixed;left:16px;bottom:14px;font-size:12px;color:var(--ink2);z-index:50;transition:opacity .6s;background:rgba(255,255,255,.9);padding:4px 10px;border-radius:6px}
+#help.hide{opacity:0;pointer-events:none}
+.notes-src{display:none}
+
+/* ===== 【骨組み】スマホ（縦）: 1枚ずつ縦スクロールで読む ===== */
+.mobile,.mobile body{height:auto;overflow:auto}
+.mobile #viewport{position:static;display:block}
+.mobile #stage{width:100%;height:auto;min-height:100vh;transform:none!important;box-shadow:none;overflow:visible}
+.mobile .slide{position:relative;inset:auto;display:none;transform:none;transition:none;opacity:1;padding-bottom:92px}
+.mobile .slide.active{display:block}
+.mobile .hd{position:relative;height:auto;padding:16px 16px 18px}
+.mobile .hd h2{font-size:21px}
+.mobile .hd .chap{font-size:12px}
+.mobile .body{position:relative;left:auto;right:auto;top:auto;bottom:auto;padding:16px 14px 8px;display:flex!important;flex-direction:column;gap:14px!important}
+.mobile .body>*{margin-top:0!important;margin-bottom:0!important}
+.mobile .ft{position:relative;height:auto;padding:12px 14px;font-size:12px;gap:8px}
+.mobile .g2,.mobile .g3{grid-template-columns:1fr!important}
+.mobile .g4{grid-template-columns:1fr 1fr}
+.mobile .row{flex-direction:column}
+.mobile .card{padding:14px}
+.mobile .lead,.mobile p{font-size:15px!important}
+.mobile .quote{font-size:16px!important}
+.mobile .t3{font-size:17px}
+.mobile .ask{font-size:22px}
+.mobile svg:not(.ico){max-width:100%;height:auto!important}
+.mobile .flow{flex-direction:column;gap:2px}
+.mobile .fs{min-height:0;flex-direction:row;gap:10px;text-align:left;justify-content:flex-start;padding:10px 12px;font-size:15px}
+.mobile .flow.tall .fs{min-height:0;font-size:15px;padding:10px 12px}
+.mobile .flow.tall .fs .ico{width:30px;height:30px;margin:0}
+.mobile .flow.tall .fs .n{font-size:12px;margin:0}
+.mobile .fs br{display:none}
+.mobile .fs .ico{margin:0;width:30px;height:30px}
+.mobile .fs .n{margin:0;min-width:48px}
+.mobile .fa{width:auto;height:16px;transform:rotate(90deg);font-size:14px}
+.mobile .stepbar{flex-wrap:wrap}
+.mobile .cover{position:relative;inset:auto;padding-bottom:30px}
+.mobile .cover-photo{position:relative;height:200px}
+.mobile .cover-text{position:relative!important;left:auto!important;right:auto!important;top:auto!important;width:auto!important;padding:20px 16px}
+.mobile .cover h1{font-size:28px!important}
+.mobile .cover .sub{font-size:15px!important}
+/* SVG の中の字はスマホで図ごと縮む。縮んでも 12px を切らない大きさを CSS で指定し直す */
+.mobile .chart text{font-size:40px}
+.mobile .big .count{font-size:64px}
+.mobile .si{grid-template-columns:36px 1fr;padding:12px 14px}
+.mobile .si .ico{display:none}
+.mobile .si .n{font-size:22px}
+.mobile .pt{grid-template-columns:40px 1fr;padding:12px 14px}
+/* 【型8】図が主役: スマホでは縦長の図（.fig.sp）に切り替える。図をやめて文字のカードに置き換えない */
+.mobile .body.hero{gap:8px!important}
+.mobile .fig.pc{display:none}
+.mobile .fig.sp{display:block;flex:none}
+.mobile .capbox{min-height:60px}
+.mobile .cap{font-size:17px}
+/* 幅の広い図は class="fitw" を付ける。スマホでは骨組みが zoom で自動で縮める（transform:scale は使わない） */
+.mobile .fitw{transform-origin:left top}
+.mobile #nav{left:0;right:0;bottom:0;opacity:1;background:rgba(255,255,255,.97);border-top:1px solid var(--rule);padding:8px 12px;justify-content:center;gap:10px}
+.mobile #nav button{width:64px;height:40px;font-size:16px}
+.mobile #nav button.wide{width:auto;padding:0 16px;font-size:14px}
+.mobile #bFull,.mobile #help{display:none}
+.mobile #notes{bottom:57px;max-height:55vh;padding:14px 16px 24px;font-size:15px;transform:translateY(calc(100% + 70px))}
+.mobile #notes.show{transform:none}
+.mobile #progress{position:fixed}
+</style>
+</head>
+<body class="theme-photo" data-foot="未来塾2.0 定期ZOOM勉強会｜2026.11.23" data-ban="">
+<!-- アイコン集。使うときは <svg class="ico"><use href="#i-名前"/></svg>。足りない形は symbol を足す -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-chart-down" viewBox="0 0 64 64"><path d="M8 6v50h50"/><path d="M14 16l10 10 8-6 10 14 10 10"/><path d="M42 44h10V34"/></symbol>
+<symbol id="i-chart-up" viewBox="0 0 64 64"><path d="M8 6v50h50"/><path d="M14 44l10-10 8 6 10-14 10-10"/><path d="M42 16h10v10"/></symbol>
+<symbol id="i-user" viewBox="0 0 64 64"><circle cx="32" cy="18" r="9"/><path d="M14 58c0-13 8-22 18-22s18 9 18 22"/></symbol>
+<symbol id="i-users" viewBox="0 0 64 64"><circle cx="22" cy="20" r="8"/><circle cx="44" cy="22" r="7"/><path d="M6 56c0-11 7-19 16-19s16 8 16 19"/><path d="M36 40c2-2 5-3 8-3 8 0 14 7 14 17"/></symbol>
+<symbol id="i-report" viewBox="0 0 64 64"><path d="M12 6h28l10 10v42H12z"/><path d="M40 6v10h10"/><path d="M18 26l8 8 6-5 12 14"/><path d="M36 43h8v-8"/></symbol>
+<symbol id="i-yen" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26"/><path d="M20 16l12 16 12-16M32 32v18M22 34h20M22 42h20"/></symbol>
+<symbol id="i-pc" viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="34" rx="3"/><path d="M24 56h16M32 44v12"/><path d="M14 34l10-8 8 6 8-12 10 4"/></symbol>
+<symbol id="i-shield" viewBox="0 0 64 64"><path d="M32 4 54 12v16c0 14-9 25-22 32C19 53 10 42 10 28V12z"/><path d="M22 32l7 7 14-14"/></symbol>
+<symbol id="i-eye" viewBox="0 0 64 64"><path d="M4 32s10-18 28-18 28 18 28 18-10 18-28 18S4 32 4 32z"/><circle cx="32" cy="32" r="8"/></symbol>
+<symbol id="i-search" viewBox="0 0 64 64"><circle cx="27" cy="27" r="17"/><path d="M40 40l18 18"/></symbol>
+<symbol id="i-warning" viewBox="0 0 64 64"><path d="M32 6 60 56H4z"/><path d="M32 24v14"/><circle cx="32" cy="47" r="1.5" fill="currentColor"/></symbol>
+<symbol id="i-link" viewBox="0 0 64 64"><path d="M26 38l12-12"/><path d="M22 30l-6 6a9 9 0 0 0 12 12l6-6"/><path d="M42 34l6-6a9 9 0 0 0-12-12l-6 6"/></symbol>
+<symbol id="i-scale" viewBox="0 0 64 64"><path d="M32 8v48M18 56h28M10 18h44"/><path d="M10 18l-7 16h14zM54 18l-7 16h14z"/></symbol>
+<symbol id="i-flag" viewBox="0 0 64 64"><path d="M14 58V6"/><path d="M14 8h34l-8 10 8 10H14"/></symbol>
+<symbol id="i-pen" viewBox="0 0 64 64"><path d="M10 54l4-14L44 10l10 10-30 30z"/><path d="M38 16l10 10"/></symbol>
+<symbol id="i-camera" viewBox="0 0 64 64"><rect x="6" y="18" width="52" height="36" rx="5"/><path d="M22 18l4-8h12l4 8"/><circle cx="32" cy="36" r="10"/></symbol>
+<symbol id="i-check" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26"/><path d="M20 33l9 9 16-18"/></symbol>
+</defs></svg>
+
+<div id="viewport"><div id="stage">
+<div id="progress"></div>
+
+<!-- ============ 【ここから中身】 ============ -->
+
+<section class="slide" data-n="cover" data-ch="1" data-steps="2">
+  <div class="cover">
+    <div class="cover-art">
+      <svg class="cov-pc" viewBox="0 0 1168 320" aria-label="未来塾の投資フレームワーク（PC）">
+        <defs>
+          <linearGradient id="covGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#8ED8E3"/>
+            <stop offset="60%" stop-color="#4CB5AB"/>
+            <stop offset="100%" stop-color="#F2B84B"/>
+          </linearGradient>
+        </defs>
+        <text x="584" y="48" font-size="21" text-anchor="middle" fill="#B9E6ED" font-weight="700" letter-spacing="2">未来塾の思考パイプライン（→キーで順に点灯）</text>
+        <!-- 接続線 -->
+        <path class="draw" data-s="1" pathLength="100" d="M126 168 H520" stroke="#8ED8E3" stroke-width="10"/>
+        <path class="draw" data-s="2" pathLength="100" d="M520 168 H1042" stroke="url(#covGrad)" stroke-width="10"/>
+        <!-- 6ノード -->
+        <g class="pop" data-s="1">
+          <circle cx="126" cy="168" r="56" fill="#13293D" stroke="#8ED8E3" stroke-width="4"/>
+          <text x="126" y="162" font-size="21" text-anchor="middle" fill="#fff">国家</text>
+          <text x="126" y="188" font-size="21" text-anchor="middle" fill="#8ED8E3">戦略</text>
+        </g>
+        <g class="pop" data-s="1">
+          <circle cx="310" cy="168" r="56" fill="#13293D" stroke="#8ED8E3" stroke-width="4"/>
+          <text x="310" y="162" font-size="21" text-anchor="middle" fill="#fff">世界</text>
+          <text x="310" y="188" font-size="21" text-anchor="middle" fill="#8ED8E3">情勢</text>
+        </g>
+        <g class="pop" data-s="1">
+          <circle cx="494" cy="168" r="56" fill="#13293D" stroke="#4CB5AB" stroke-width="4"/>
+          <text x="494" y="175" font-size="22" text-anchor="middle" fill="#fff">産業</text>
+        </g>
+        <g class="pop" data-s="2">
+          <circle cx="678" cy="168" r="56" fill="#13293D" stroke="#4CB5AB" stroke-width="4"/>
+          <text x="678" y="175" font-size="22" text-anchor="middle" fill="#fff">企業</text>
+        </g>
+        <g class="pop" data-s="2">
+          <circle cx="862" cy="168" r="56" fill="#13293D" stroke="#F2B84B" stroke-width="4"/>
+          <text x="862" y="175" font-size="22" text-anchor="middle" fill="#fff">株価</text>
+        </g>
+        <g class="pop" data-s="2">
+          <circle cx="1042" cy="168" r="64" fill="#D49A45" stroke="#FFF4D9" stroke-width="5"/>
+          <text x="1042" y="162" font-size="22" text-anchor="middle" fill="#13293D">投資</text>
+          <text x="1042" y="188" font-size="22" text-anchor="middle" fill="#13293D">戦略</text>
+        </g>
+        <text class="rev" data-s="1" x="310" y="266" font-size="21" text-anchor="middle" fill="#E3F6F9">前半（第1〜3章）：世界経済・AI相場・暴落への備え</text>
+        <text class="rev" data-s="2" x="862" y="266" font-size="21" text-anchor="middle" fill="#FFE6B3">後半（第4〜6章）：新NISA・iDeCo・こどもNISA活用</text>
+      </svg>
+      <svg class="cov-sp" viewBox="0 0 360 220" aria-label="未来塾の投資フレームワーク（スマホ）">
+        <text x="180" y="28" font-size="14" text-anchor="middle" fill="#B9E6ED" font-weight="700">未来塾の思考パイプライン</text>
+        <g class="rev" data-s="1">
+          <rect x="16" y="44" width="102" height="54" rx="12" fill="#13293D" stroke="#8ED8E3" stroke-width="2"/>
+          <text x="67" y="77" font-size="15" text-anchor="middle" fill="#FFFFFF">国家戦略</text>
+          <rect x="129" y="44" width="102" height="54" rx="12" fill="#13293D" stroke="#8ED8E3" stroke-width="2"/>
+          <text x="180" y="77" font-size="15" text-anchor="middle" fill="#FFFFFF">世界情勢</text>
+          <rect x="242" y="44" width="102" height="54" rx="12" fill="#13293D" stroke="#4CB5AB" stroke-width="2"/>
+          <text x="293" y="77" font-size="15" text-anchor="middle" fill="#FFFFFF">産業</text>
+        </g>
+        <g class="rev" data-s="2">
+          <rect x="16" y="116" width="102" height="54" rx="12" fill="#13293D" stroke="#4CB5AB" stroke-width="2"/>
+          <text x="67" y="149" font-size="15" text-anchor="middle" fill="#FFFFFF">企業</text>
+          <rect x="129" y="116" width="102" height="54" rx="12" fill="#13293D" stroke="#F2B84B" stroke-width="2"/>
+          <text x="180" y="149" font-size="15" text-anchor="middle" fill="#FFFFFF">株価</text>
+          <rect x="242" y="116" width="102" height="54" rx="12" fill="#D49A45" stroke="#FFF4D9" stroke-width="2"/>
+          <text x="293" y="149" font-size="15" text-anchor="middle" fill="#13293D">投資戦略</text>
+        </g>
+        <text class="rev" data-s="2" x="180" y="200" font-size="14" text-anchor="middle" fill="#FFE6B3">前半：相場と暴落 ／ 後半：3つの非課税制度</text>
+      </svg>
+    </div>
+    <div class="cover-text">
+      <div class="kicker fade d1">未来塾2.0 定期ZOOM勉強会 ｜ 2026年11月23日（月・祝）｜ 120分</div>
+      <h1 class="fade d2">2027年の<span class="hl2">投資戦略</span>と新時代の資産形成</h1>
+      <p class="sub fade d3">〜AI相場の行方、株価暴落への備え、新NISA・iDeCo・こどもNISAの徹底活用〜</p>
+      <div class="meta-row fade d4"><span class="pill">全6章・実践講義</span><span class="pill">→ キーで図が段階的に動きます</span></div>
+    </div>
+    <div class="brandbar"></div>
+  </div>
+</section>
+
+
+<section class="slide s-scale" data-n="ch1-factors" data-ch="2" data-steps="3">
+  <div class="hd"><div class="chap">第1章：世界経済と株式市場の現状（1-1）</div><h2>なぜ、好決算の企業でも株価が下がるのか？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="なぜ、好決算の企業でも株価が下がるのか？（パソコン用）">
+
+      <!-- 上部3要因バッジ -->
+      <g class="pop" data-s="1">
+        <rect x="84" y="14" width="280" height="58" rx="29" fill="#E7F6F1" stroke="#1F8A6C" stroke-width="3"/>
+        <text x="224" y="50" font-size="22" text-anchor="middle" fill="#176951">① 企業業績（将来の利益）</text>
+        <rect x="444" y="14" width="280" height="58" rx="29" fill="#EAF4F6" stroke="#1B6B7A" stroke-width="3"/>
+        <text x="584" y="50" font-size="22" text-anchor="middle" fill="#13293D">② 金利（現在価値への影響）</text>
+        <rect x="804" y="14" width="280" height="58" rx="29" fill="#FFF1E6" stroke="#E0702A" stroke-width="3"/>
+        <text x="944" y="50" font-size="22" text-anchor="middle" fill="#B34E12">③ 投資家の期待（事前予想）</text>
+      </g>
+      <!-- 支点（常に表示） -->
+      <polygon points="584,230 536,360 632,360" fill="#13293D"/>
+      <rect x="464" y="360" width="240" height="36" rx="14" fill="#13293D"/>
+      <text x="584" y="385" font-size="20" text-anchor="middle" fill="#8ED8E3">株価の天秤</text>
+      <!-- 動く梁 -->
+      <g class="beam">
+        <rect x="234" y="218" width="700" height="18" rx="9" fill="#1B6B7A"/>
+        <circle cx="584" cy="227" r="16" fill="#D49A45" stroke="#13293D" stroke-width="4"/>
+      </g>
+      <!-- 左皿（業績 +20%） -->
+      <g class="pan-l">
+        <line x1="274" y1="228" x2="274" y2="282" stroke="#4D6373" stroke-width="4"/>
+        <path d="M180 282 H368 L348 306 H200 Z" fill="#1B6B7A"/>
+        <g class="drop-y" data-s="2">
+          <rect x="188" y="182" width="172" height="96" rx="14" fill="#1F8A6C"/>
+          <text x="274" y="220" font-size="20" text-anchor="middle" fill="#E7F6F1">実際の業績</text>
+          <text x="274" y="258" font-size="28" text-anchor="middle" fill="#FFFFFF">利益 +20%</text>
+        </g>
+      </g>
+      <!-- 右皿（期待 +30%） -->
+      <g class="pan-r">
+        <line x1="894" y1="228" x2="894" y2="282" stroke="#4D6373" stroke-width="4"/>
+        <path d="M804 282 H984 L964 306 H824 Z" fill="#B34E12"/>
+        <g class="drop-y" data-s="3">
+          <rect x="808" y="146" width="172" height="132" rx="16" fill="#E0702A"/>
+          <text x="894" y="192" font-size="20" text-anchor="middle" fill="#FFF3E6">市場の期待</text>
+          <text x="894" y="236" font-size="34" text-anchor="middle" fill="#FFFFFF">期待 +30%</text>
+          <text x="894" y="266" font-size="18" text-anchor="middle" fill="#FFF3E6">ハードルが高すぎ！</text>
+        </g>
+      </g>
+      <!-- 結果の急落矢印 -->
+      <g class="pop" data-s="3">
+        <path d="M1018 190 L1082 260 L1060 260 L1098 330 L1132 260 L1110 260 L1046 190 Z" fill="#C83E3B"/>
+        <text x="1082" y="366" font-size="22" text-anchor="middle" fill="#C83E3B">決算後に下落</text>
+      </g>
+    
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 460" aria-label="なぜ、好決算の企業でも株価が下がるのか？（スマホ用）">
+
+      <g class="pop" data-s="1">
+        <rect x="14" y="10" width="106" height="44" rx="22" fill="#E7F6F1" stroke="#1F8A6C" stroke-width="2"/>
+        <text x="67" y="37" font-size="14" text-anchor="middle" fill="#176951">①業績</text>
+        <rect x="127" y="10" width="106" height="44" rx="22" fill="#EAF4F6" stroke="#1B6B7A" stroke-width="2"/>
+        <text x="180" y="37" font-size="14" text-anchor="middle" fill="#13293D">②金利</text>
+        <rect x="240" y="10" width="106" height="44" rx="22" fill="#FFF1E6" stroke="#E0702A" stroke-width="2"/>
+        <text x="293" y="37" font-size="14" text-anchor="middle" fill="#B34E12">③期待</text>
+      </g>
+      <polygon points="180,248 152,350 208,350" fill="#13293D"/>
+      <rect x="116" y="350" width="128" height="16" rx="8" fill="#13293D"/>
+      <g class="beam">
+        <rect x="34" y="240" width="292" height="12" rx="6" fill="#1B6B7A"/>
+        <circle cx="180" cy="246" r="11" fill="#D49A45" stroke="#13293D" stroke-width="3"/>
+      </g>
+      <g class="pan-l">
+        <line x1="68" y1="248" x2="68" y2="286" stroke="#4D6373" stroke-width="3"/>
+        <path d="M22 286 H114 L104 302 H32 Z" fill="#1B6B7A"/>
+        <g class="drop-y" data-s="2">
+          <rect x="22" y="204" width="92" height="78" rx="10" fill="#1F8A6C"/>
+          <text x="68" y="234" font-size="14" text-anchor="middle" fill="#E7F6F1">実際</text>
+          <text x="68" y="264" font-size="18" text-anchor="middle" fill="#FFFFFF">+20%</text>
+        </g>
+      </g>
+      <g class="pan-r">
+        <line x1="292" y1="248" x2="292" y2="286" stroke="#4D6373" stroke-width="3"/>
+        <path d="M246 286 H338 L328 302 H256 Z" fill="#B34E12"/>
+        <g class="drop-y" data-s="3">
+          <rect x="242" y="182" width="100" height="100" rx="12" fill="#E0702A"/>
+          <text x="292" y="216" font-size="14" text-anchor="middle" fill="#FFF3E6">市場期待</text>
+          <text x="292" y="250" font-size="22" text-anchor="middle" fill="#FFFFFF">+30%</text>
+        </g>
+      </g>
+      <g class="pop" data-s="3">
+        <rect x="46" y="384" width="268" height="58" rx="12" fill="#FDECEC" stroke="#C83E3B" stroke-width="3"/>
+        <text x="180" y="420" font-size="18" text-anchor="middle" fill="#C83E3B">期待に届かず株価は下落 ↓</text>
+      </g>
+    
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">株価を動かす要因はひとつではない。</div>
+      <div class="cap" data-s="1">主因は<span class='hl'>「企業業績」「金利」「投資家の期待」</span>の3つ。</div>
+      <div class="cap" data-s="2">たとえば利益が<span class='okt'>前年比＋20%</span>と好調でも…</div>
+      <div class="cap" data-s="3">事前の期待が<span class='wt'>＋30%</span>なら株価は下落。「良い企業＝株価上昇」とは限らない。</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide s-gauge" data-n="ch1-indicators" data-ch="2" data-from="### 1-2. 2027年に向けて注目する経済指標" data-steps="2">
+  <div class="hd"><div class="chap">第1章：世界経済と株式市場の現状（1-2）</div><h2>2027年に向けて、どの経済指標を見るか？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="2027年に向けて、どの経済指標を見るか？（パソコン用）">
+
+      <!-- 5つの計器（上段3つ・下段2つ）と中央コア -->
+      <!-- 矢印（s2で伸びる） -->
+      <path class="draw" data-s="2" pathLength="100" d="M220 156 L468 232" stroke="#1B6B7A" stroke-width="5"/>
+      <path class="draw" data-s="2" pathLength="100" d="M584 156 V206" stroke="#1B6B7A" stroke-width="5"/>
+      <path class="draw" data-s="2" pathLength="100" d="M948 156 L700 232" stroke="#1B6B7A" stroke-width="5"/>
+      <path class="draw" data-s="2" pathLength="100" d="M266 320 L452 276" stroke="#E0702A" stroke-width="5"/>
+      <path class="draw" data-s="2" pathLength="100" d="M902 320 L716 276" stroke="#1F8A6C" stroke-width="5"/>
+
+      <!-- 計器1: 米国の政策金利 -->
+      <g transform="translate(80,14)">
+        <rect width="280" height="142" rx="16" fill="#F7F9FC" stroke="#1B6B7A" stroke-width="3"/>
+        <path d="M96 74 A44 44 0 0 1 184 74" fill="none" stroke="#D8DFE8" stroke-width="10"/>
+        <path d="M140 74 L140 36" class="needle n1" stroke="#E0702A" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="140" cy="74" r="6" fill="#13293D"/>
+        <text x="140" y="102" font-size="20" text-anchor="middle" fill="#13293D">米国の政策金利</text>
+        <text class="rev" data-s="1" x="140" y="128" font-size="18" text-anchor="middle" fill="#4D6373">評価・調達コストに影響</text>
+      </g>
+      <!-- 計器2: 米国CPI・PCE -->
+      <g transform="translate(444,14)">
+        <rect width="280" height="142" rx="16" fill="#F7F9FC" stroke="#1B6B7A" stroke-width="3"/>
+        <path d="M96 74 A44 44 0 0 1 184 74" fill="none" stroke="#D8DFE8" stroke-width="10"/>
+        <path d="M140 74 L140 36" class="needle n2" stroke="#1B6B7A" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="140" cy="74" r="6" fill="#13293D"/>
+        <text x="140" y="102" font-size="20" text-anchor="middle" fill="#13293D">米国 CPI・PCE</text>
+        <text class="rev" data-s="1" x="140" y="128" font-size="18" text-anchor="middle" fill="#4D6373">インフレと利下げ余地</text>
+      </g>
+      <!-- 計器3: 米国雇用統計 -->
+      <g transform="translate(808,14)">
+        <rect width="280" height="142" rx="16" fill="#F7F9FC" stroke="#1B6B7A" stroke-width="3"/>
+        <path d="M96 74 A44 44 0 0 1 184 74" fill="none" stroke="#D8DFE8" stroke-width="10"/>
+        <path d="M140 74 L140 36" class="needle n3" stroke="#1F8A6C" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="140" cy="74" r="6" fill="#13293D"/>
+        <text x="140" y="102" font-size="20" text-anchor="middle" fill="#13293D">米国 雇用統計</text>
+        <text class="rev" data-s="1" x="140" y="128" font-size="18" text-anchor="middle" fill="#4D6373">景気後退リスク・消費</text>
+      </g>
+      <!-- 計器4: 日本銀行の金融政策 -->
+      <g transform="translate(80,254)">
+        <rect width="290" height="142" rx="16" fill="#FFF8F1" stroke="#E0702A" stroke-width="3"/>
+        <path d="M101 74 A44 44 0 0 1 189 74" fill="none" stroke="#F0D8C2" stroke-width="10"/>
+        <path d="M145 74 L145 36" class="needle n4" stroke="#E0702A" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="145" cy="74" r="6" fill="#13293D"/>
+        <text x="145" y="102" font-size="20" text-anchor="middle" fill="#13293D">日銀の金融政策</text>
+        <text class="rev" data-s="1" x="145" y="128" font-size="18" text-anchor="middle" fill="#B34E12">円相場・企業利益・金融株</text>
+      </g>
+      <!-- 計器5: 米国・日本企業の決算 -->
+      <g transform="translate(798,254)">
+        <rect width="290" height="142" rx="16" fill="#E7F6F1" stroke="#1F8A6C" stroke-width="3"/>
+        <path d="M101 74 A44 44 0 0 1 189 74" fill="none" stroke="#C0E5D9" stroke-width="10"/>
+        <path d="M145 74 L145 36" class="needle n5" stroke="#1F8A6C" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="145" cy="74" r="6" fill="#13293D"/>
+        <text x="145" y="102" font-size="20" text-anchor="middle" fill="#13293D">日米企業の決算</text>
+        <text class="rev" data-s="1" x="145" y="128" font-size="18" text-anchor="middle" fill="#176951">利益成長の持続性を検証</text>
+      </g>
+
+      <!-- 中央コア（s2で点灯） -->
+      <g class="pop" data-s="2">
+        <rect x="424" y="206" width="320" height="122" rx="22" fill="#13293D" stroke="#D49A45" stroke-width="5"/>
+        <text x="584" y="248" font-size="20" text-anchor="middle" fill="#8ED8E3">2027年の核心</text>
+        <text x="584" y="282" font-size="24" text-anchor="middle" fill="#FFFFFF">利益成長が市場の期待に</text>
+        <text x="584" y="312" font-size="24" text-anchor="middle" fill="#F2B84B">追いつけるか？</text>
+      </g>
+    
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 460" aria-label="2027年に向けて、どの経済指標を見るか？（スマホ用）">
+
+      <g transform="translate(12,10)">
+        <rect width="164" height="84" rx="12" fill="#F7F9FC" stroke="#1B6B7A" stroke-width="2"/>
+        <path d="M56 36 A26 26 0 0 1 108 36" fill="none" stroke="#D8DFE8" stroke-width="6"/>
+        <path d="M82 36 L82 14" class="needle n1" stroke="#E0702A" stroke-width="4" stroke-linecap="round"/>
+        <text x="82" y="58" font-size="15" text-anchor="middle" fill="#13293D">米政策金利</text>
+        <text class="rev" data-s="1" x="82" y="76" font-size="14" text-anchor="middle" fill="#4D6373">評価・調達</text>
+      </g>
+      <g transform="translate(184,10)">
+        <rect width="164" height="84" rx="12" fill="#F7F9FC" stroke="#1B6B7A" stroke-width="2"/>
+        <path d="M56 36 A26 26 0 0 1 108 36" fill="none" stroke="#D8DFE8" stroke-width="6"/>
+        <path d="M82 36 L82 14" class="needle n2" stroke="#1B6B7A" stroke-width="4" stroke-linecap="round"/>
+        <text x="82" y="58" font-size="15" text-anchor="middle" fill="#13293D">米CPI・PCE</text>
+        <text class="rev" data-s="1" x="82" y="76" font-size="14" text-anchor="middle" fill="#4D6373">利下げ余地</text>
+      </g>
+      <g transform="translate(12,106)">
+        <rect width="164" height="84" rx="12" fill="#F7F9FC" stroke="#1B6B7A" stroke-width="2"/>
+        <path d="M56 36 A26 26 0 0 1 108 36" fill="none" stroke="#D8DFE8" stroke-width="6"/>
+        <path d="M82 36 L82 14" class="needle n3" stroke="#1F8A6C" stroke-width="4" stroke-linecap="round"/>
+        <text x="82" y="58" font-size="15" text-anchor="middle" fill="#13293D">米雇用統計</text>
+        <text class="rev" data-s="1" x="82" y="76" font-size="14" text-anchor="middle" fill="#4D6373">景気・消費</text>
+      </g>
+      <g transform="translate(184,106)">
+        <rect width="164" height="84" rx="12" fill="#FFF8F1" stroke="#E0702A" stroke-width="2"/>
+        <path d="M56 36 A26 26 0 0 1 108 36" fill="none" stroke="#F0D8C2" stroke-width="6"/>
+        <path d="M82 36 L82 14" class="needle n4" stroke="#E0702A" stroke-width="4" stroke-linecap="round"/>
+        <text x="82" y="58" font-size="15" text-anchor="middle" fill="#13293D">日銀金融政策</text>
+        <text class="rev" data-s="1" x="82" y="76" font-size="14" text-anchor="middle" fill="#B34E12">円・金融株</text>
+      </g>
+      <g transform="translate(56,202)">
+        <rect width="248" height="84" rx="12" fill="#E7F6F1" stroke="#1F8A6C" stroke-width="2"/>
+        <path d="M98 36 A26 26 0 0 1 150 36" fill="none" stroke="#C0E5D9" stroke-width="6"/>
+        <path d="M124 36 L124 14" class="needle n5" stroke="#1F8A6C" stroke-width="4" stroke-linecap="round"/>
+        <text x="124" y="58" font-size="15" text-anchor="middle" fill="#13293D">日米企業の決算</text>
+        <text class="rev" data-s="1" x="124" y="76" font-size="14" text-anchor="middle" fill="#176951">利益成長の持続を検証</text>
+      </g>
+      <path class="draw" data-s="2" pathLength="100" d="M180 288 V324" stroke="#D49A45" stroke-width="6"/>
+      <g class="pop" data-s="2">
+        <rect x="20" y="330" width="320" height="108" rx="18" fill="#13293D" stroke="#D49A45" stroke-width="4"/>
+        <text x="180" y="366" font-size="15" text-anchor="middle" fill="#8ED8E3">2027年の核心</text>
+        <text x="180" y="396" font-size="18" text-anchor="middle" fill="#FFFFFF">利益成長が市場の期待に</text>
+        <text x="180" y="422" font-size="18" text-anchor="middle" fill="#F2B84B">追いつけるか？</text>
+      </g>
+    
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">相場の現在地を測る5つの計器盤を並べてみる。</div>
+      <div class="cap" data-s="1">米金利・インフレ・雇用・日銀・日米決算の<span class='hl'>5つの針</span>が連動して動く。</div>
+      <div class="cap" data-s="2">2027年は金利の向きに加え、<span class='wt'>企業利益が期待に追いつけるか</span>が最重要。</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" data-n="ch1-scenarios" data-ch="2" data-from="### 1-3. 2027年の3つのシナリオ" data-steps="3">
+  <div class="hd"><div class="chap">第1章：世界経済と株式市場の現状（1-3）</div><h2>2027年の相場は、どの分岐路へ進むか？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="2027年の相場は、どの分岐路へ進むか？（パソコン用）">
+
+      <!-- 現在地 -->
+      <rect x="24" y="162" width="164" height="96" rx="18" fill="#13293D"/>
+      <text x="106" y="204" font-size="22" text-anchor="middle" fill="#8ED8E3">現在地</text>
+      <text x="106" y="236" font-size="24" text-anchor="middle" fill="#FFFFFF">2027年へ</text>
+      <!-- 分岐の3本の道 -->
+      <path class="draw" data-s="1" pathLength="100" d="M188 210 C290 210 310 74 440 74 H560" stroke="#1F8A6C" stroke-width="12"/>
+      <path class="draw" data-s="2" pathLength="100" d="M188 210 H560" stroke="#1B6B7A" stroke-width="12"/>
+      <path class="draw" data-s="3" pathLength="100" d="M188 210 C290 210 310 346 440 346 H560" stroke="#C83E3B" stroke-width="12"/>
+      <!-- 強気シナリオ -->
+      <g class="pop" data-s="1">
+        <rect x="572" y="18" width="568" height="112" rx="16" fill="#E7F6F1" stroke="#1F8A6C" stroke-width="3"/>
+        <text x="602" y="58" font-size="24" fill="#176951">▲ 強気シナリオ</text>
+        <text x="602" y="92" font-size="19" fill="#162A3A">インフレ鎮静 × AI投資が実利益へ → 市場予想を上回る</text>
+        <path d="M1050 96 L1082 70 L1100 80 L1124 44" fill="none" stroke="#1F8A6C" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <!-- 中立シナリオ -->
+      <g class="pop" data-s="2">
+        <rect x="572" y="154" width="568" height="112" rx="16" fill="#EAF4F6" stroke="#1B6B7A" stroke-width="3"/>
+        <text x="602" y="194" font-size="24" fill="#13293D">▶ 中立シナリオ</text>
+        <text x="602" y="228" font-size="19" fill="#162A3A">AI投資拡大も収益化に格差 → 銘柄選別が勝負</text>
+        <polygon points="1058,184 1118,184 1096,216 1096,242 1080,242 1080,216" fill="#1B6B7A"/>
+      </g>
+      <!-- 弱気シナリオ -->
+      <g class="pop" data-s="3">
+        <rect x="572" y="290" width="568" height="112" rx="16" fill="#FDECEC" stroke="#C83E3B" stroke-width="3"/>
+        <text x="602" y="330" font-size="24" fill="#C83E3B">▼ 弱気シナリオ</text>
+        <text x="602" y="364" font-size="19" fill="#162A3A">インフレ再燃・景気後退・投資減速 → 利益と評価が同時低下</text>
+        <path d="M1050 326 L1082 350 L1100 340 L1124 378" fill="none" stroke="#C83E3B" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <!-- 分岐点の羅針盤 -->
+      <g class="pop" data-s="3">
+        <circle cx="312" cy="210" r="56" fill="#D49A45" stroke="#13293D" stroke-width="4"/>
+        <text x="312" y="204" font-size="19" text-anchor="middle" fill="#13293D">予想せず</text>
+        <text x="312" y="228" font-size="19" text-anchor="middle" fill="#13293D">対応準備</text>
+      </g>
+    
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 460" aria-label="2027年の相場は、どの分岐路へ進むか？（スマホ用）">
+
+      <rect x="90" y="10" width="180" height="50" rx="25" fill="#13293D"/>
+      <text x="180" y="42" font-size="18" text-anchor="middle" fill="#FFFFFF">2027年 3分岐</text>
+      <path class="draw" data-s="1" pathLength="100" d="M180 60 V94" stroke="#1F8A6C" stroke-width="6"/>
+      <g class="pop" data-s="1">
+        <rect x="16" y="96" width="328" height="94" rx="14" fill="#E7F6F1" stroke="#1F8A6C" stroke-width="3"/>
+        <text x="32" y="128" font-size="18" fill="#176951">▲ 強気シナリオ</text>
+        <text x="32" y="156" font-size="15" fill="#162A3A">インフレ鎮静×AI実利益成長</text>
+        <text x="32" y="178" font-size="15" fill="#176951">→ 企業業績が市場予想を上回る</text>
+      </g>
+      <path class="draw" data-s="2" pathLength="100" d="M180 190 V218" stroke="#1B6B7A" stroke-width="6"/>
+      <g class="pop" data-s="2">
+        <rect x="16" y="220" width="328" height="94" rx="14" fill="#EAF4F6" stroke="#1B6B7A" stroke-width="3"/>
+        <text x="32" y="252" font-size="18" fill="#13293D">▶ 中立シナリオ</text>
+        <text x="32" y="280" font-size="15" fill="#162A3A">AI投資拡大も収益化に差</text>
+        <text x="32" y="302" font-size="15" fill="#1B6B7A">→ 銘柄選別がより重要に</text>
+      </g>
+      <path class="draw" data-s="3" pathLength="100" d="M180 314 V342" stroke="#C83E3B" stroke-width="6"/>
+      <g class="pop" data-s="3">
+        <rect x="16" y="344" width="328" height="104" rx="14" fill="#FDECEC" stroke="#C83E3B" stroke-width="3"/>
+        <text x="32" y="376" font-size="18" fill="#C83E3B">▼ 弱気シナリオ</text>
+        <text x="32" y="404" font-size="15" fill="#162A3A">インフレ再燃・景気後退・投資減速</text>
+        <text x="32" y="428" font-size="15" fill="#C83E3B">→ 利益と株価評価が同時下方修正</text>
+      </g>
+    
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">2027年の市場には3つの分岐路が考えられる。</div>
+      <div class="cap" data-s="1"><span class='okt'>強気</span>：インフレ鎮静とAIの実利益化で予想を上回る展開。</div>
+      <div class="cap" data-s="2"><span class='hl'>中立</span>：収益化に企業間格差が生まれ、銘柄選別が勝負になる。</div>
+      <div class="cap" data-s="3"><span class='wt'>弱気</span>：同時下方修正に備え、予想ではなく「各場合の対応」を持つ。</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" data-n="ch2-ai-bubble" data-ch="3" data-steps="3">
+  <div class="hd"><div class="chap">第2章：AIバブルの行方と2027年の成長産業（2-1）</div><h2>AIバブルは本当に崩壊するのか？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="AIバブルは本当に崩壊するのか？（パソコン用）">
+
+      <!-- 左：11/20急落ショック（s1） -->
+      <g class="pop" data-s="1">
+        <rect x="16" y="18" width="330" height="384" rx="16" fill="#FFF5F5" stroke="#C83E3B" stroke-width="3"/>
+        <text x="181" y="54" font-size="20" text-anchor="middle" fill="#C83E3B">2026年11月20日の急落</text>
+        <path class="draw" data-s="1" pathLength="100" d="M44 106 L112 96 L154 114 L224 196 L310 228" stroke="#C83E3B" stroke-width="7"/>
+        <circle cx="310" cy="228" r="9" fill="#C83E3B"/>
+        <rect x="34" y="254" width="294" height="58" rx="10" fill="#FFFFFF" stroke="#EBC3C2" stroke-width="2"/>
+        <text x="181" y="290" font-size="21" text-anchor="middle" fill="#C83E3B">日経平均 -3,007.56円</text>
+        <rect x="34" y="324" width="294" height="58" rx="10" fill="#FFFFFF" stroke="#EBC3C2" stroke-width="2"/>
+        <text x="181" y="360" font-size="21" text-anchor="middle" fill="#C83E3B">NASDAQ 約 -5.3%</text>
+      </g>
+      <!-- 中央：ITバブル vs 現在AI（s2で柱が伸びる） -->
+      <rect x="366" y="18" width="390" height="384" rx="16" fill="#F7F9FC" stroke="#D8DFE8" stroke-width="2"/>
+      <text x="561" y="54" font-size="21" text-anchor="middle" fill="#13293D">企業の稼ぐ力（土台の違い）</text>
+      <line x1="396" y1="306" x2="726" y2="306" stroke="#13293D" stroke-width="3"/>
+      <rect class="grow-y" data-s="2" x="424" y="206" width="110" height="100" rx="8" fill="#9AA8BA"/>
+      <text class="rev" data-s="2" x="479" y="192" font-size="19" text-anchor="middle" fill="#4D6373">赤字新興が多い</text>
+      <text x="479" y="336" font-size="19" text-anchor="middle" fill="#4D6373">2000年</text>
+      <text x="479" y="362" font-size="19" text-anchor="middle" fill="#4D6373">ITバブル</text>
+      <rect class="grow-y" data-s="2" x="588" y="106" width="110" height="200" rx="8" fill="#1B6B7A"/>
+      <text class="rev" data-s="2" x="643" y="92" font-size="19" text-anchor="middle" fill="#1B6B7A">巨額利益の大企業</text>
+      <text x="643" y="336" font-size="19" text-anchor="middle" fill="#13293D">現在の</text>
+      <text x="643" y="362" font-size="19" text-anchor="middle" fill="#13293D">AI投資</text>
+      <!-- 右：技術の普及線と株価の波が分離（s3） -->
+      <rect x="776" y="18" width="376" height="384" rx="16" fill="#FFFFFF" stroke="#13293D" stroke-width="3"/>
+      <text x="964" y="54" font-size="21" text-anchor="middle" fill="#13293D">技術と株価は別々に動く</text>
+      <path class="draw" data-s="3" pathLength="100" d="M808 310 C876 286 968 202 1120 116" stroke="#1F8A6C" stroke-width="8"/>
+      <text class="rev" data-s="3" x="1032" y="108" font-size="20" text-anchor="middle" fill="#176951">AI技術の普及（長期上昇）</text>
+      <path class="draw" data-s="3" pathLength="100" d="M808 308 Q868 140 924 238 T1034 198 T1120 264" stroke="#E0702A" stroke-width="6" stroke-dasharray="10 6"/>
+      <text class="rev" data-s="3" x="980" y="294" font-size="20" text-anchor="middle" fill="#B34E12">株価の波（過剰期待・回収遅延）</text>
+      <g class="pop" data-s="3">
+        <rect x="798" y="332" width="332" height="54" rx="10" fill="#FFF1E6"/>
+        <text x="964" y="366" font-size="20" text-anchor="middle" fill="#B34E12">どんな価格でも買うのはNG</text>
+      </g>
+    
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 460" aria-label="AIバブルは本当に崩壊するのか？（スマホ用）">
+
+      <g class="pop" data-s="1">
+        <rect x="14" y="10" width="332" height="106" rx="12" fill="#FFF5F5" stroke="#C83E3B" stroke-width="2"/>
+        <text x="180" y="36" font-size="16" text-anchor="middle" fill="#C83E3B">2026/11/20 の急落</text>
+        <text x="180" y="66" font-size="17" text-anchor="middle" fill="#13293D">日経平均 -3,007.56円</text>
+        <text x="180" y="94" font-size="16" text-anchor="middle" fill="#C83E3B">NASDAQ 約 -5.3%</text>
+      </g>
+      <rect x="14" y="130" width="332" height="142" rx="12" fill="#F7F9FC" stroke="#D8DFE8" stroke-width="2"/>
+      <text x="180" y="156" font-size="16" text-anchor="middle" fill="#13293D">ITバブル vs 現在のAI投資</text>
+      <rect class="grow-x" data-s="2" x="116" y="172" width="90" height="32" rx="6" fill="#9AA8BA"/>
+      <text x="24" y="194" font-size="14" fill="#4D6373">ITバブル</text>
+      <text class="rev" data-s="2" x="216" y="194" font-size="14" fill="#4D6373">赤字新興</text>
+      <rect class="grow-x" data-s="2" x="116" y="218" width="160" height="36" rx="6" fill="#1B6B7A"/>
+      <text x="24" y="242" font-size="14" fill="#13293D">現在AI</text>
+      <text class="rev" data-s="2" x="282" y="242" font-size="14" fill="#1B6B7A">大企業</text>
+      <rect x="14" y="286" width="332" height="162" rx="12" fill="#FFFFFF" stroke="#13293D" stroke-width="2"/>
+      <text x="180" y="312" font-size="16" text-anchor="middle" fill="#13293D">技術と株価は別々に動く</text>
+      <path class="draw" data-s="3" pathLength="100" d="M36 410 C110 390 200 350 322 328" stroke="#1F8A6C" stroke-width="6"/>
+      <path class="draw" data-s="3" pathLength="100" d="M36 410 Q100 320 164 380 T322 396" stroke="#E0702A" stroke-width="5" stroke-dasharray="8 5"/>
+      <text class="rev" data-s="3" x="180" y="438" font-size="15" text-anchor="middle" fill="#B34E12">未来を信じる ≠ どんな価格でも買う</text>
+    
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">AI関連株の急落をどう見るべきか。2000年のITバブルと比べてみよう。</div>
+      <div class="cap" data-s="1">2026年11月20日、日経平均は<span class='wt'>3,007.56円安</span>、NASDAQも約5.3%下落。</div>
+      <div class="cap" data-s="2">今回は赤字新興ではなく、<span class='hl'>巨額の利益を上げる大企業</span>が投資の中心。</div>
+      <div class="cap" data-s="3">ただし投資回収の遅延リスクあり。<span class='wt'>「AIを信じる」と「高値で買う」は全く別</span>。</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide s-domino" data-n="ch2-ripple" data-ch="3" data-from="### 2-2. AIの成長は次の産業へ波及する" data-steps="3">
+  <div class="hd"><div class="chap">第2章：AIバブルの行方と2027年の成長産業（2-2）</div><h2>AI投資の波は、どの産業へどう波及するか？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="AI投資の波は、どの産業へどう波及するか？（パソコン用）">
+
+      <!-- 地面 -->
+      <line x1="36" y1="316" x2="1132" y2="316" stroke="#13293D" stroke-width="4"/>
+      <!-- 5枚のドミノ -->
+      <g class="dom d-1">
+        <rect x="64" y="96" width="168" height="218" rx="16" fill="#13293D"/>
+        <text x="148" y="138" font-size="20" text-anchor="middle" fill="#8ED8E3">STEP 1</text>
+        <text x="148" y="182" font-size="24" text-anchor="middle" fill="#FFFFFF">生成AI</text>
+        <text x="148" y="214" font-size="18" text-anchor="middle" fill="#D2ECEF">大規模モデル</text>
+        <text x="148" y="268" font-size="18" text-anchor="middle" fill="#8ED8E3">計算需要</text>
+      </g>
+      <g class="dom d-2">
+        <rect x="282" y="96" width="168" height="218" rx="16" fill="#1B6B7A"/>
+        <text x="366" y="138" font-size="20" text-anchor="middle" fill="#CFEFF4">STEP 2</text>
+        <text x="366" y="182" font-size="24" text-anchor="middle" fill="#FFFFFF">半導体</text>
+        <text x="366" y="214" font-size="18" text-anchor="middle" fill="#E3F6F9">GPU・装置</text>
+        <text x="366" y="268" font-size="18" text-anchor="middle" fill="#CFEFF4">素材</text>
+      </g>
+      <g class="dom d-3">
+        <rect x="500" y="96" width="168" height="218" rx="16" fill="#2A8588"/>
+        <text x="584" y="138" font-size="20" text-anchor="middle" fill="#E3F6F9">STEP 3</text>
+        <text x="584" y="178" font-size="22" text-anchor="middle" fill="#FFFFFF">データ</text>
+        <text x="584" y="206" font-size="22" text-anchor="middle" fill="#FFFFFF">センター</text>
+        <text x="584" y="268" font-size="18" text-anchor="middle" fill="#E3F6F9">通信・冷却</text>
+      </g>
+      <g class="dom d-4">
+        <rect x="718" y="96" width="168" height="218" rx="16" fill="#1F8A6C"/>
+        <text x="802" y="138" font-size="20" text-anchor="middle" fill="#DFF5EE">STEP 4</text>
+        <text x="802" y="178" font-size="22" text-anchor="middle" fill="#FFFFFF">電力</text>
+        <text x="802" y="206" font-size="22" text-anchor="middle" fill="#FFFFFF">インフラ</text>
+        <text x="802" y="268" font-size="18" text-anchor="middle" fill="#DFF5EE">発電・蓄電</text>
+      </g>
+      <g class="dom d-5">
+        <rect x="936" y="96" width="168" height="218" rx="16" fill="#D49A45"/>
+        <text x="1020" y="138" font-size="20" text-anchor="middle" fill="#13293D">STEP 5</text>
+        <text x="1020" y="178" font-size="22" text-anchor="middle" fill="#13293D">フィジカル</text>
+        <text x="1020" y="206" font-size="22" text-anchor="middle" fill="#13293D">AI</text>
+        <text x="1020" y="268" font-size="18" text-anchor="middle" fill="#13293D">ロボット</text>
+      </g>
+      <!-- 波及矢印 -->
+      <path class="draw" data-s="1" pathLength="100" d="M148 54 H584" stroke="#1B6B7A" stroke-width="8"/>
+      <path class="draw" data-s="2" pathLength="100" d="M584 54 H1020" stroke="#D49A45" stroke-width="8"/>
+      <polygon class="pop" data-s="2" points="1016,38 1044,54 1016,70" fill="#D49A45"/>
+      <!-- 時間差の時計バッジ（s3） -->
+      <g class="pop" data-s="3">
+        <rect x="240" y="340" width="688" height="64" rx="32" fill="#FFF1E6" stroke="#E0702A" stroke-width="3"/>
+        <text x="584" y="380" font-size="22" text-anchor="middle" fill="#B34E12">⏱ 注意：設備投資が売上・利益に結びつくまで「時間差」がある</text>
+      </g>
+    
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 460" aria-label="AI投資の波は、どの産業へどう波及するか？（スマホ用）">
+
+      <g class="pop" data-s="1">
+        <rect x="16" y="10" width="328" height="62" rx="12" fill="#13293D"/>
+        <text x="28" y="47" font-size="15" fill="#FFFFFF">① 生成AI・大規模モデル（計算需要）</text>
+        <rect x="16" y="84" width="328" height="62" rx="12" fill="#1B6B7A"/>
+        <text x="28" y="121" font-size="15" fill="#FFFFFF">② 半導体（GPU・製造装置・素材）</text>
+        <rect x="16" y="158" width="328" height="62" rx="12" fill="#2A8588"/>
+        <text x="28" y="195" font-size="15" fill="#FFFFFF">③ データセンター（通信・冷却・電源）</text>
+      </g>
+      <g class="pop" data-s="2">
+        <rect x="16" y="232" width="328" height="62" rx="12" fill="#1F8A6C"/>
+        <text x="28" y="269" font-size="15" fill="#FFFFFF">④ 電力インフラ（発電・送配電・蓄電）</text>
+        <rect x="16" y="306" width="328" height="62" rx="12" fill="#D49A45"/>
+        <text x="28" y="343" font-size="15" fill="#13293D">⑤ フィジカルAI（ロボット・工場自動化）</text>
+      </g>
+      <g class="pop" data-s="3">
+        <rect x="16" y="384" width="328" height="62" rx="12" fill="#FFF1E6" stroke="#E0702A" stroke-width="2"/>
+        <text x="180" y="421" font-size="15" text-anchor="middle" fill="#B34E12">⏱ 利益化には産業ごとの時間差あり</text>
+      </g>
+    
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">AIの成長はソフトウェアだけで終わらず、実体経済へ広がる。</div>
+      <div class="cap" data-s="1">まず<span class='hl'>生成AI → 半導体 → データセンター</span>へと投資が連鎖し…</div>
+      <div class="cap" data-s="2">さらに<span class='okt'>電力インフラ → フィジカルAI</span>へと波が押し寄せる。</div>
+      <div class="cap" data-s="3">すべての産業が同時ではなく、<span class='wt'>売上・利益化まで時間差</span>がある点を見極める。</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide s-phys" data-n="ch2-physical-ai" data-ch="3" data-from="### 2-3. フィジカルAIが重要な理由" data-steps="3">
+  <div class="hd"><div class="chap">第2章：AIバブルの行方と2027年の成長産業（2-3）</div><h2>画面の中のAIが現実世界へ出てくると？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="画面の中のAIが現実世界へ出てくると？（パソコン用）">
+
+      <!-- 左：デジタル空間（画面の中） -->
+      <rect x="28" y="84" width="254" height="210" rx="18" fill="#13293D"/>
+      <rect x="46" y="102" width="218" height="140" rx="10" fill="#1D3F59"/>
+      <text x="155" y="156" font-size="22" text-anchor="middle" fill="#8ED8E3">従来のAI</text>
+      <text x="155" y="190" font-size="19" text-anchor="middle" fill="#FFFFFF">文章・画像・分析</text>
+      <text x="155" y="220" font-size="18" text-anchor="middle" fill="#B9E6ED">（デジタル空間）</text>
+      <rect x="115" y="294" width="80" height="22" fill="#4D6373"/>
+      <rect x="85" y="316" width="140" height="12" rx="6" fill="#4D6373"/>
+
+      <!-- 飛び出す光線（s1） -->
+      <path class="draw" data-s="1" pathLength="100" d="M282 188 H420" stroke="#E0702A" stroke-width="12"/>
+      <polygon class="pop" data-s="1" points="414,166 454,188 414,210" fill="#E0702A"/>
+      <text class="rev" data-s="1" x="358" y="152" font-size="20" text-anchor="middle" fill="#B34E12">現実世界へ！</text>
+
+      <!-- 中央：現実世界（ロボットアーム＋物流AGV・s2で動く） -->
+      <rect x="464" y="26" width="376" height="368" rx="20" fill="#F7F9FC" stroke="#1B6B7A" stroke-width="3"/>
+      <text x="652" y="64" font-size="22" text-anchor="middle" fill="#13293D">フィジカルAI（認識→動作）</text>
+      <!-- 製造業：ロボットアーム -->
+      <rect x="490" y="86" width="324" height="136" rx="14" fill="#FFFFFF" stroke="#D8DFE8" stroke-width="2"/>
+      <text x="716" y="128" font-size="21" text-anchor="middle" fill="#1B6B7A">製造業</text>
+      <text x="716" y="160" font-size="18" text-anchor="middle" fill="#162A3A">自動化・品質検査</text>
+      <text x="716" y="188" font-size="18" text-anchor="middle" fill="#162A3A">生産効率の改善</text>
+      <rect x="506" y="184" width="56" height="22" rx="4" fill="#13293D"/>
+      <g class="arm">
+        <path d="M534 184 L562 132 L598 144" fill="none" stroke="#E0702A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="562" cy="132" r="8" fill="#13293D"/>
+      </g>
+      <!-- 物流業：AGV搬送車 -->
+      <rect x="490" y="238" width="324" height="136" rx="14" fill="#FFFFFF" stroke="#D8DFE8" stroke-width="2"/>
+      <text x="716" y="280" font-size="21" text-anchor="middle" fill="#1F8A6C">物流業</text>
+      <text x="716" y="312" font-size="18" text-anchor="middle" fill="#162A3A">自律搬送・仕分け</text>
+      <text x="716" y="340" font-size="18" text-anchor="middle" fill="#162A3A">在庫管理</text>
+      <g class="agv">
+        <rect x="520" y="302" width="72" height="38" rx="8" fill="#1F8A6C"/>
+        <rect x="532" y="274" width="48" height="28" rx="4" fill="#D49A45"/>
+        <circle cx="538" cy="346" r="10" fill="#13293D"/>
+        <circle cx="574" cy="346" r="10" fill="#13293D"/>
+      </g>
+
+      <!-- 右：日本の特選銘柄例（s3） -->
+      <g class="pop" data-s="3">
+        <rect x="866" y="26" width="280" height="368" rx="20" fill="#13293D"/>
+        <text x="1006" y="68" font-size="21" text-anchor="middle" fill="#8ED8E3">日本の強み・役割の違い</text>
+        <rect x="888" y="92" width="236" height="72" rx="12" fill="#1D3F59"/>
+        <text x="1006" y="124" font-size="20" text-anchor="middle" fill="#FFFFFF">ファナック</text>
+        <text x="1006" y="150" font-size="18" text-anchor="middle" fill="#8ED8E3">産業用ロボット・制御</text>
+        <rect x="888" y="178" width="236" height="72" rx="12" fill="#1D3F59"/>
+        <text x="1006" y="210" font-size="20" text-anchor="middle" fill="#FFFFFF">日立製作所</text>
+        <text x="1006" y="236" font-size="18" text-anchor="middle" fill="#8ED8E3">インフラ・制御統合</text>
+        <rect x="888" y="264" width="236" height="72" rx="12" fill="#1D3F59"/>
+        <text x="1006" y="296" font-size="20" text-anchor="middle" fill="#FFFFFF">東京エレクトロン</text>
+        <text x="1006" y="322" font-size="18" text-anchor="middle" fill="#8ED8E3">半導体製造装置</text>
+        <text x="1006" y="374" font-size="18" text-anchor="middle" fill="#F2B84B">技術力・販売力・収益性を確認</text>
+      </g>
+    
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 460" aria-label="画面の中のAIが現実世界へ出てくると？（スマホ用）">
+
+      <rect x="20" y="10" width="320" height="74" rx="12" fill="#13293D"/>
+      <text x="180" y="42" font-size="17" text-anchor="middle" fill="#8ED8E3">従来のAI（デジタル空間）</text>
+      <text x="180" y="66" font-size="15" text-anchor="middle" fill="#FFFFFF">文章・画像・データ分析</text>
+      <path class="draw" data-s="1" pathLength="100" d="M180 84 V120" stroke="#E0702A" stroke-width="8"/>
+      <polygon class="pop" data-s="1" points="166,114 180,136 194,114" fill="#E0702A"/>
+      <g class="pop" data-s="2">
+        <rect x="20" y="142" width="320" height="128" rx="14" fill="#F7F9FC" stroke="#1B6B7A" stroke-width="3"/>
+        <text x="180" y="172" font-size="17" text-anchor="middle" fill="#13293D">フィジカルAI（現実世界を動かす）</text>
+        <rect x="34" y="186" width="140" height="70" rx="10" fill="#FFFFFF" stroke="#1B6B7A" stroke-width="2"/>
+        <text x="104" y="216" font-size="16" text-anchor="middle" fill="#1B6B7A">製造業</text>
+        <text x="104" y="242" font-size="14" text-anchor="middle" fill="#162A3A">自動化・検査</text>
+        <rect x="186" y="186" width="140" height="70" rx="10" fill="#FFFFFF" stroke="#1F8A6C" stroke-width="2"/>
+        <text x="256" y="216" font-size="16" text-anchor="middle" fill="#1F8A6C">物流業</text>
+        <text x="256" y="242" font-size="14" text-anchor="middle" fill="#162A3A">自律搬送・在庫</text>
+      </g>
+      <g class="pop" data-s="3">
+        <rect x="20" y="286" width="320" height="162" rx="14" fill="#13293D"/>
+        <text x="180" y="316" font-size="16" text-anchor="middle" fill="#8ED8E3">日本の特選銘柄例（役割が違う）</text>
+        <text x="180" y="348" font-size="16" text-anchor="middle" fill="#FFFFFF">ファナック ／ 日立製作所</text>
+        <text x="180" y="378" font-size="16" text-anchor="middle" fill="#FFFFFF">東京エレクトロン</text>
+        <text x="180" y="424" font-size="15" text-anchor="middle" fill="#F2B84B">技術力・販売力・収益性を個別確認</text>
+      </g>
+    
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">これまでのAIはデジタル空間での文章・画像処理が中心だった。</div>
+      <div class="cap" data-s="1">次の主戦場は、AIが画面を飛び出して現実を認識する<span class='wt'>フィジカルAI</span>。</div>
+      <div class="cap" data-s="2"><span class='hl'>製造業のロボット</span>や<span class='okt'>物流の自律搬送</span>を実際に動かす。</div>
+      <div class="cap" data-s="3">日本企業に強みはあるが、ファナック・日立・東京エレクトロンなど<span class='hl'>役割と収益性</span>を見極める。</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" data-n="ch3-crash-math" data-ch="4" data-steps="3">
+  <div class="hd"><div class="chap">第3章：株価暴落への備えと投資戦略（3-1）</div><h2>株価が下落したあと、元に戻るのに何%必要か？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="株価が下落したあと、元に戻るのに何%必要か？（パソコン用）">
+
+      <!-- 基準線（元本100万円） -->
+      <line x1="76" y1="196" x2="1120" y2="196" stroke="#13293D" stroke-width="3" stroke-dasharray="8 6"/>
+      <text x="76" y="64" font-size="20" fill="#13293D">基準線：元の評価額（100万円）</text>
+      <text x="76" y="96" font-size="18" fill="#4D6373">上＝元本回復に必要な上昇率 ／ 下＝下落率</text>
+      <!-- 下落バー（s1で下へ伸びる） -->
+      <g class="rev" data-s="1">
+        <rect x="132" y="196" width="118" height="32" rx="6" fill="#4D6373"/>
+        <text x="191" y="254" font-size="20" text-anchor="middle" fill="#13293D">-10%</text>
+        <rect x="332" y="196" width="118" height="64" rx="6" fill="#4D6373"/>
+        <text x="391" y="286" font-size="20" text-anchor="middle" fill="#13293D">-20%</text>
+        <rect x="532" y="196" width="118" height="96" rx="6" fill="#E0702A"/>
+        <text x="591" y="318" font-size="22" text-anchor="middle" fill="#B34E12">-30%（70万）</text>
+        <rect x="732" y="196" width="118" height="128" rx="6" fill="#C83E3B"/>
+        <text x="791" y="350" font-size="20" text-anchor="middle" fill="#C83E3B">-40%</text>
+        <rect x="932" y="196" width="118" height="160" rx="6" fill="#9E1F1D"/>
+        <text x="991" y="382" font-size="22" text-anchor="middle" fill="#9E1F1D">-50%（50万）</text>
+      </g>
+      <!-- 回復に必要な上昇バー（s2で上へ伸び上がる！） -->
+      <rect class="grow-y" data-s="2" x="150" y="164" width="82" height="32" rx="6" fill="#1B6B7A"/>
+      <text class="rev" data-s="2" x="191" y="152" font-size="20" text-anchor="middle" fill="#1B6B7A">+11.1%</text>
+      <rect class="grow-y" data-s="2" x="350" y="140" width="82" height="56" rx="6" fill="#1B6B7A"/>
+      <text class="rev" data-s="2" x="391" y="128" font-size="20" text-anchor="middle" fill="#1B6B7A">+25.0%</text>
+      <rect class="grow-y" data-s="2" x="550" y="108" width="82" height="88" rx="6" fill="#E0702A"/>
+      <text class="rev" data-s="2" x="591" y="96" font-size="24" text-anchor="middle" fill="#B34E12">+42.9%</text>
+      <rect class="grow-y" data-s="2" x="750" y="70" width="82" height="126" rx="6" fill="#C83E3B"/>
+      <text class="rev" data-s="2" x="791" y="58" font-size="22" text-anchor="middle" fill="#C83E3B">+66.7%</text>
+      <rect class="grow-y" data-s="2" x="950" y="24" width="82" height="172" rx="6" fill="#9E1F1D"/>
+      <text class="rev" data-s="2" x="991" y="18" font-size="24" text-anchor="middle" fill="#9E1F1D">+100%</text>
+      <!-- 結論バッジ（s3） -->
+      <g class="pop" data-s="3">
+        <rect x="76" y="344" width="484" height="62" rx="14" fill="#13293D"/>
+        <text x="318" y="382" font-size="21" text-anchor="middle" fill="#FFFFFF">備え：余裕資金を残す × 1銘柄に集中しない</text>
+      </g>
+    
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 460" aria-label="株価が下落したあと、元に戻るのに何%必要か？（スマホ用）">
+
+      <text x="180" y="26" font-size="16" text-anchor="middle" fill="#13293D">下落率（左）と元本回復の上昇率（右）</text>
+      <line x1="150" y1="42" x2="150" y2="340" stroke="#13293D" stroke-width="3"/>
+      <g class="rev" data-s="1">
+        <rect x="118" y="56" width="32" height="36" rx="4" fill="#4D6373"/><text x="64" y="80" font-size="15" fill="#13293D">-10%</text>
+        <rect x="98" y="112" width="52" height="36" rx="4" fill="#4D6373"/><text x="44" y="136" font-size="15" fill="#13293D">-20%</text>
+        <rect x="76" y="168" width="74" height="36" rx="4" fill="#E0702A"/><text x="22" y="192" font-size="15" fill="#B34E12">-30%</text>
+        <rect x="56" y="224" width="94" height="36" rx="4" fill="#C83E3B"/><text x="10" y="248" font-size="15" fill="#C83E3B">-40%</text>
+        <rect x="38" y="280" width="112" height="36" rx="4" fill="#9E1F1D"/><text x="10" y="304" font-size="14" fill="#9E1F1D">-50%</text>
+      </g>
+      <rect class="grow-x" data-s="2" x="150" y="56" width="24" height="36" rx="4" fill="#1B6B7A"/>
+      <text class="rev" data-s="2" x="182" y="80" font-size="15" fill="#1B6B7A">+11.1%</text>
+      <rect class="grow-x" data-s="2" x="150" y="112" width="50" height="36" rx="4" fill="#1B6B7A"/>
+      <text class="rev" data-s="2" x="208" y="136" font-size="15" fill="#1B6B7A">+25.0%</text>
+      <rect class="grow-x" data-s="2" x="150" y="168" width="84" height="36" rx="4" fill="#E0702A"/>
+      <text class="rev" data-s="2" x="242" y="192" font-size="16" fill="#B34E12">+42.9%</text>
+      <rect class="grow-x" data-s="2" x="150" y="224" width="122" height="36" rx="4" fill="#C83E3B"/>
+      <text class="rev" data-s="2" x="280" y="248" font-size="16" fill="#C83E3B">+66.7%</text>
+      <rect class="grow-x" data-s="2" x="150" y="280" width="150" height="36" rx="4" fill="#9E1F1D"/>
+      <text class="rev" data-s="2" x="304" y="304" font-size="15" fill="#9E1F1D">+100%</text>
+      <g class="pop" data-s="3">
+        <rect x="16" y="366" width="328" height="74" rx="14" fill="#13293D"/>
+        <text x="180" y="398" font-size="16" text-anchor="middle" fill="#FFFFFF">余裕資金を残す × 集中投資を避ける</text>
+        <text x="180" y="424" font-size="14" text-anchor="middle" fill="#8ED8E3">※手数料等を除く元本回復上昇率</text>
+      </g>
+    
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">暴落時に最も危険なのは、方針なく株価の値動きだけで判断すること。</div>
+      <div class="cap" data-s="1">100万円が<span class='wt'>−30%（70万円）</span>や<span class='wt'>−50%（50万円）</span>まで沈むと…</div>
+      <div class="cap" data-s="2">元本回復には<span class='wt'>＋42.9%</span>や<span class='wt'>＋100%</span>という急勾配の上昇が必要になる。</div>
+      <div class="cap" data-s="3">だからこそ、<span class='hl'>追加投資できる余裕資金</span>と<span class='hl'>銘柄分散</span>が欠かせない。</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide s-staged" data-n="ch3-staged-buy" data-ch="4" data-from="### 3-2. 段階買いをどう考えるか" data-steps="3">
+  <div class="hd"><div class="chap">第3章：株価暴落への備えと投資戦略（3-2）</div><h2>暴落時に資金をどう分けて動くか？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="暴落時に資金をどう分けて動くか？（パソコン用）">
+
+      <!-- 下落スロープ（s1） -->
+      <path class="draw" data-s="1" pathLength="100" d="M56 76 L210 132 L380 194 L550 256 L720 318" stroke="#1B6B7A" stroke-width="8"/>
+      <g class="rev" data-s="1">
+        <circle cx="210" cy="132" r="10" fill="#13293D"/><text x="166" y="162" font-size="20" fill="#13293D">-10%</text>
+        <circle cx="380" cy="194" r="10" fill="#13293D"/><text x="336" y="224" font-size="20" fill="#13293D">-20%</text>
+        <circle cx="550" cy="256" r="10" fill="#13293D"/><text x="506" y="286" font-size="20" fill="#13293D">-30%</text>
+        <circle cx="720" cy="318" r="10" fill="#13293D"/><text x="676" y="348" font-size="20" fill="#13293D">-40%</text>
+        <text x="56" y="54" font-size="20" fill="#4D6373">直近高値から下落</text>
+      </g>
+      <!-- 降下する資金ブロック（s2） -->
+      <g class="drop-y" data-s="2">
+        <rect x="150" y="34" width="120" height="74" rx="12" fill="#1F8A6C"/>
+        <text x="210" y="78" font-size="24" text-anchor="middle" fill="#FFFFFF">20万円</text>
+        <rect x="320" y="96" width="120" height="74" rx="12" fill="#1B6B7A"/>
+        <text x="380" y="140" font-size="24" text-anchor="middle" fill="#FFFFFF">30万円</text>
+        <rect x="490" y="158" width="120" height="74" rx="12" fill="#1B6B7A"/>
+        <text x="550" y="202" font-size="24" text-anchor="middle" fill="#FFFFFF">30万円</text>
+        <rect x="660" y="220" width="120" height="74" rx="12" fill="#1F8A6C"/>
+        <text x="720" y="264" font-size="24" text-anchor="middle" fill="#FFFFFF">20万円</text>
+        <rect x="64" y="344" width="290" height="54" rx="10" fill="#EAF4F6"/>
+        <text x="209" y="378" font-size="21" text-anchor="middle" fill="#13293D">投資予定資金 合計100万円</text>
+      </g>
+      <!-- 右側：遮断ゲート（s3でガシャンと降りる） -->
+      <rect x="814" y="24" width="330" height="372" rx="18" fill="#FFF5F5" stroke="#C83E3B" stroke-width="3"/>
+      <text x="979" y="64" font-size="22" text-anchor="middle" fill="#C83E3B">購入前のストップ確認</text>
+      <rect x="844" y="128" width="24" height="120" rx="6" fill="#13293D"/>
+      <g class="gate-arm">
+        <rect x="856" y="144" width="248" height="22" rx="6" fill="#C83E3B"/>
+        <rect x="896" y="144" width="26" height="22" fill="#FFFFFF"/>
+        <rect x="956" y="144" width="26" height="22" fill="#FFFFFF"/>
+        <rect x="1016" y="144" width="26" height="22" fill="#FFFFFF"/>
+      </g>
+      <g class="rev" data-s="3">
+        <text x="979" y="216" font-size="21" text-anchor="middle" fill="#C83E3B">業績が構造的に悪化</text>
+        <text x="979" y="246" font-size="21" text-anchor="middle" fill="#C83E3B">しているなら買わない！</text>
+        <rect x="836" y="274" width="286" height="98" rx="12" fill="#FFFFFF" stroke="#EBC3C2" stroke-width="2"/>
+        <text x="979" y="308" font-size="19" text-anchor="middle" fill="#13293D">再確認する3点</text>
+        <text x="979" y="344" font-size="19" text-anchor="middle" fill="#1B6B7A">利益見通し・財務・株価評価</text>
+      </g>
+    
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 460" aria-label="暴落時に資金をどう分けて動くか？（スマホ用）">
+
+      <text x="180" y="26" font-size="16" text-anchor="middle" fill="#13293D">100万円の段階買い配分例</text>
+      <path class="draw" data-s="1" pathLength="100" d="M36 52 L114 96 L192 140 L270 184 L334 220" stroke="#1B6B7A" stroke-width="5"/>
+      <g class="drop-y" data-s="2">
+        <rect x="20" y="96" width="76" height="54" rx="10" fill="#1F8A6C"/>
+        <text x="58" y="120" font-size="14" text-anchor="middle" fill="#E7F6F1">-10%</text>
+        <text x="58" y="142" font-size="16" text-anchor="middle" fill="#FFFFFF">20万</text>
+        <rect x="104" y="138" width="76" height="54" rx="10" fill="#1B6B7A"/>
+        <text x="142" y="162" font-size="14" text-anchor="middle" fill="#E3F6F9">-20%</text>
+        <text x="142" y="184" font-size="16" text-anchor="middle" fill="#FFFFFF">30万</text>
+        <rect x="188" y="180" width="76" height="54" rx="10" fill="#1B6B7A"/>
+        <text x="226" y="204" font-size="14" text-anchor="middle" fill="#E3F6F9">-30%</text>
+        <text x="226" y="226" font-size="16" text-anchor="middle" fill="#FFFFFF">30万</text>
+        <rect x="272" y="222" width="76" height="54" rx="10" fill="#1F8A6C"/>
+        <text x="310" y="246" font-size="14" text-anchor="middle" fill="#E7F6F1">-40%</text>
+        <text x="310" y="268" font-size="16" text-anchor="middle" fill="#FFFFFF">20万</text>
+      </g>
+      <g class="pop" data-s="3">
+        <rect x="16" y="300" width="328" height="146" rx="14" fill="#FFF5F5" stroke="#C83E3B" stroke-width="3"/>
+        <text x="180" y="334" font-size="18" text-anchor="middle" fill="#C83E3B">⛔ 構造的な業績悪化ならSTOP</text>
+        <text x="180" y="368" font-size="15" text-anchor="middle" fill="#162A3A">下がった理由を必ず点検する</text>
+        <text x="180" y="408" font-size="16" text-anchor="middle" fill="#1B6B7A">利益見通し ／ 財務状態 ／ 株価評価</text>
+      </g>
+    
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">一度に全額を入れず、下落幅に応じて資金を分ける「段階買い」の例。</div>
+      <div class="cap" data-s="1">直近高値から<span class='hl'>−10%・−20%・−30%・−40%</span>の節目を設定し…</div>
+      <div class="cap" data-s="2">予定資金100万円を<span class='okt'>20万・30万・30万・20万</span>と段階的に投入する。</div>
+      <div class="cap" data-s="3">ただし<span class='wt'>業績が構造的に悪化しているなら追加購入は危険</span>。3点を必ず再確認。</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" data-n="ch3-core-satellite" data-ch="4" data-from="### 3-3. 長期積立と個別株投資を分ける" data-steps="3">
+  <div class="hd"><div class="chap">第3章：株価暴落への備えと投資戦略（3-3）</div><h2>長期積立と個別株はどう役割分担するか？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="長期積立と個別株はどう役割分担するか？（パソコン用）">
+
+      <!-- 最下段：生活防衛資金（s1） -->
+      <g class="rise-y" data-s="1">
+        <rect x="114" y="302" width="940" height="96" rx="16" fill="#13293D"/>
+        <text x="584" y="344" font-size="25" text-anchor="middle" fill="#8ED8E3">① 生活防衛資金（まず確保する岩盤）</text>
+        <text x="584" y="378" font-size="19" text-anchor="middle" fill="#FFFFFF">生活に支障が出ない現金クッションを用意したうえで配分を決める</text>
+      </g>
+      <!-- 中段：長期・分散積立（s2） -->
+      <g class="rise-y" data-s="2">
+        <rect x="194" y="168" width="780" height="118" rx="18" fill="#1B6B7A"/>
+        <text x="584" y="216" font-size="26" text-anchor="middle" fill="#FFFFFF">② 資産形成の土台（長期・分散積立）</text>
+        <text x="584" y="256" font-size="20" text-anchor="middle" fill="#E3F6F9">全世界株式・TOPIXなど幅広い指数へコツコツ積立</text>
+      </g>
+      <!-- 上段：個別株投資（s3） -->
+      <g class="rise-y" data-s="3">
+        <rect x="314" y="26" width="540" height="124" rx="20" fill="#D49A45" stroke="#13293D" stroke-width="4"/>
+        <text x="584" y="76" font-size="26" text-anchor="middle" fill="#13293D">③ 成長機会を狙う部分（個別株）</text>
+        <text x="584" y="114" font-size="20" text-anchor="middle" fill="#13293D">未来塾で学んだ企業分析を活用して厳選</text>
+      </g>
+      <!-- 横の注釈 -->
+      <g class="pop" data-s="3">
+        <rect x="896" y="48" width="244" height="84" rx="12" fill="#FFF8F1" stroke="#E0702A" stroke-width="2"/>
+        <text x="1018" y="84" font-size="19" text-anchor="middle" fill="#B34E12">年齢・収入・資産で</text>
+        <text x="1018" y="112" font-size="19" text-anchor="middle" fill="#B34E12">適切な比率は異なる</text>
+      </g>
+    
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 460" aria-label="長期積立と個別株はどう役割分担するか？（スマホ用）">
+
+      <g class="rise-y" data-s="3">
+        <rect x="46" y="20" width="268" height="116" rx="16" fill="#D49A45" stroke="#13293D" stroke-width="3"/>
+        <text x="180" y="60" font-size="18" text-anchor="middle" fill="#13293D">③ 成長機会を狙う</text>
+        <text x="180" y="88" font-size="16" text-anchor="middle" fill="#13293D">個別株投資</text>
+        <text x="180" y="114" font-size="14" text-anchor="middle" fill="#13293D">企業分析を活用</text>
+      </g>
+      <g class="rise-y" data-s="2">
+        <rect x="26" y="152" width="308" height="122" rx="16" fill="#1B6B7A"/>
+        <text x="180" y="194" font-size="18" text-anchor="middle" fill="#FFFFFF">② 資産形成の土台</text>
+        <text x="180" y="224" font-size="16" text-anchor="middle" fill="#E3F6F9">長期・分散積立</text>
+        <text x="180" y="252" font-size="14" text-anchor="middle" fill="#CFEFF4">全世界株式・TOPIX等</text>
+      </g>
+      <g class="rise-y" data-s="1">
+        <rect x="12" y="290" width="336" height="106" rx="16" fill="#13293D"/>
+        <text x="180" y="332" font-size="18" text-anchor="middle" fill="#8ED8E3">① 生活防衛資金（岩盤）</text>
+        <text x="180" y="366" font-size="15" text-anchor="middle" fill="#FFFFFF">まず確保したうえで配分を決める</text>
+      </g>
+      <text class="rev" data-s="3" x="180" y="434" font-size="15" text-anchor="middle" fill="#B34E12">※年齢・収入・資産で比率を調整</text>
+    
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">相場が荒れても続けられる資産形成の3層構造。</div>
+      <div class="cap" data-s="1">まず最下段に<span class='hl'>生活防衛資金</span>の岩盤をしっかり確保する。</div>
+      <div class="cap" data-s="2">その上に全世界株式やTOPIXなどの<span class='hl'>長期・分散積立</span>を土台として据え…</div>
+      <div class="cap" data-s="3">上段で<span class='wt'>企業分析を活かした個別株</span>を狙う。前半50分はここまで！</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide s-cmp" data-n="ch4-compare" data-ch="5" data-steps="3">
+  <div class="hd"><div class="chap">第4章：新NISAとiDeCoの徹底比較（4-1）</div><h2>毎月5万円、新NISAとiDeCoの決定的な違いは？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="毎月5万円、新NISAとiDeCoの決定的な違いは？（パソコン用）">
+
+      <!-- 上部コイン -->
+      <rect x="374" y="10" width="420" height="52" rx="26" fill="#13293D"/>
+      <text x="584" y="44" font-size="21" text-anchor="middle" fill="#F2B84B">毎月5万円投資できるなら、どっちを選ぶ？</text>
+      <!-- 左：新NISA -->
+      <rect x="48" y="84" width="484" height="318" rx="20" fill="#EAF4F6" stroke="#1B6B7A" stroke-width="4"/>
+      <text x="290" y="128" font-size="28" text-anchor="middle" fill="#13293D">新NISA（幅広い資産形成）</text>
+      <!-- 開く扉 -->
+      <g class="rev" data-s="1">
+        <rect x="92" y="156" width="110" height="130" rx="10" fill="#FFFFFF" stroke="#1B6B7A" stroke-width="3"/>
+        <rect class="door-open" x="92" y="156" width="110" height="130" rx="10" fill="#1B6B7A"/>
+        <text x="147" y="230" font-size="22" text-anchor="middle" fill="#1B6B7A">自由</text>
+        <text x="366" y="192" font-size="22" text-anchor="middle" fill="#176951">✔ 運用益・受取とも非課税</text>
+        <text x="366" y="232" font-size="22" text-anchor="middle" fill="#1B6B7A">✔ 原則いつでも引出OK</text>
+        <text x="366" y="272" font-size="20" text-anchor="middle" fill="#4D6373">× 掛金の所得控除なし</text>
+        <text x="290" y="346" font-size="20" text-anchor="middle" fill="#13293D">対象：株式・一定の投資信託等</text>
+      </g>
+      <!-- 右：iDeCo -->
+      <rect x="636" y="84" width="484" height="318" rx="20" fill="#FFF8F1" stroke="#E0702A" stroke-width="4"/>
+      <text x="878" y="128" font-size="28" text-anchor="middle" fill="#B34E12">iDeCo（老後資金形成）</text>
+      <!-- 所得控除の盾（s2） -->
+      <g class="pop" data-s="2">
+        <path d="M726 154 L782 170 V214 C782 248 756 270 726 284 C696 270 670 248 670 214 V170 Z" fill="#1F8A6C"/>
+        <text x="726" y="216" font-size="19" text-anchor="middle" fill="#FFFFFF">所得</text>
+        <text x="726" y="242" font-size="19" text-anchor="middle" fill="#FFFFFF">控除</text>
+        <text x="954" y="192" font-size="22" text-anchor="middle" fill="#176951">✔ 掛金が所得控除！</text>
+        <text x="954" y="230" font-size="22" text-anchor="middle" fill="#176951">✔ 運用益は非課税</text>
+      </g>
+      <!-- 60歳ロックの南京錠（s3でガチャンと閉まる） -->
+      <g class="pop" data-s="3">
+        <path class="shackle" d="M704 328 V308 A22 22 0 0 1 748 308 V328" fill="none" stroke="#C83E3B" stroke-width="8"/>
+        <rect x="692" y="324" width="68" height="54" rx="10" fill="#C83E3B"/>
+        <text x="726" y="358" font-size="19" text-anchor="middle" fill="#FFFFFF">60歳</text>
+        <text x="954" y="328" font-size="22" text-anchor="middle" fill="#C83E3B">🔒 原則60歳まで引出不可</text>
+        <text x="954" y="366" font-size="19" text-anchor="middle" fill="#B34E12">受取時は課税対象（控除あり）</text>
+      </g>
+    
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 460" aria-label="毎月5万円、新NISAとiDeCoの決定的な違いは？（スマホ用）">
+
+      <rect x="18" y="8" width="324" height="40" rx="20" fill="#13293D"/>
+      <text x="180" y="34" font-size="15" text-anchor="middle" fill="#F2B84B">毎月5万円、新NISAとiDeCoの違い</text>
+      <g class="pop" data-s="1">
+        <rect x="16" y="60" width="328" height="148" rx="14" fill="#EAF4F6" stroke="#1B6B7A" stroke-width="3"/>
+        <text x="180" y="90" font-size="19" text-anchor="middle" fill="#13293D">新NISA（幅広い資産形成）</text>
+        <text x="34" y="124" font-size="16" fill="#1B6B7A">✔ 原則いつでも引出しOK</text>
+        <text x="34" y="152" font-size="16" fill="#176951">✔ 運用益・受取とも非課税</text>
+        <text x="34" y="180" font-size="15" fill="#4D6373">× 掛金の所得控除なし</text>
+      </g>
+      <rect x="16" y="222" width="328" height="226" rx="14" fill="#FFF8F1" stroke="#E0702A" stroke-width="3"/>
+      <text x="180" y="252" font-size="19" text-anchor="middle" fill="#B34E12">iDeCo（老後資金形成）</text>
+      <g class="pop" data-s="2">
+        <rect x="30" y="268" width="300" height="68" rx="10" fill="#E7F6F1"/>
+        <text x="180" y="296" font-size="16" text-anchor="middle" fill="#176951">🛡 掛金の所得控除あり</text>
+        <text x="180" y="322" font-size="15" text-anchor="middle" fill="#176951">✔ 運用益は非課税</text>
+      </g>
+      <g class="pop" data-s="3">
+        <rect x="30" y="350" width="300" height="82" rx="10" fill="#FDECEC"/>
+        <text x="180" y="382" font-size="16" text-anchor="middle" fill="#C83E3B">🔒 原則60歳まで引出不可</text>
+        <text x="180" y="412" font-size="14" text-anchor="middle" fill="#B34E12">受取時は課税対象（控除あり）</text>
+      </g>
+    
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">どちらを選ぶかは、年齢・所得・職業・資金を使う時期で変わる。</div>
+      <div class="cap" data-s="1"><span class='hl'>新NISA</span>は扉が開いており、原則いつでも引き出せて受取も非課税。</div>
+      <div class="cap" data-s="2"><span class='okt'>iDeCo</span>は掛金が所得控除になる強力な節税の盾を持つ一方…</div>
+      <div class="cap" data-s="3"><span class='wt'>原則60歳まで引き出せないロック</span>がある点が決定的な違い。</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide s-ref" data-n="ch4-ideco-reform" data-ch="5" data-from="### 4-2. iDeCoは2026年12月1日に大きく変わる" data-steps="3">
+  <div class="hd"><div class="chap">第4章：新NISAとiDeCoの徹底比較（4-2）</div><h2>2026年12月、iDeCoの上限と年齢はどう広がる？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="2026年12月、iDeCoの上限と年齢はどう広がる？（パソコン用）">
+
+      <text x="64" y="34" font-size="20" fill="#4D6373">2026年12月1日施行（厚生労働省）｜掛金上限のビフォー／アフター</text>
+      <!-- 4区分の横棒グラフ -->
+      <!-- 自営業 -->
+      <text x="56" y="96" font-size="20" fill="#13293D">自営業者等（国民年金基金等合算）</text>
+      <rect class="rev" data-s="1" x="404" y="68" width="440" height="36" rx="8" fill="#B7C6D4"/>
+      <text class="rev" data-s="1" data-until="2" x="856" y="94" font-size="19" fill="#4D6373">6.8万円</text>
+      <rect class="bar-after" data-s="2" x="404" y="68" width="486" height="36" rx="8" fill="#1B6B7A" opacity="0.9"/>
+      <text class="rev" data-s="2" x="904" y="94" font-size="21" fill="#1B6B7A">6.8→月7.5万円</text>
+
+      <!-- 企業年金なし会社員（最大の伸び！） -->
+      <text x="56" y="164" font-size="20" fill="#B34E12">企業年金なしの会社員</text>
+      <rect class="rev" data-s="1" x="404" y="136" width="150" height="40" rx="8" fill="#B7C6D4"/>
+      <text class="rev" data-s="1" data-until="2" x="564" y="164" font-size="19" fill="#4D6373">2.3万円</text>
+      <rect class="bar-after" data-s="2" x="404" y="136" width="402" height="40" rx="8" fill="#E0702A"/>
+      <text class="rev" data-s="2" x="820" y="164" font-size="23" fill="#B34E12">2.3→月6.2万円（大幅増！）</text>
+
+      <!-- 企業年金あり会社員 -->
+      <text x="56" y="230" font-size="20" fill="#13293D">企業年金ありの会社員</text>
+      <rect class="rev" data-s="1" x="404" y="202" width="130" height="36" rx="8" fill="#B7C6D4"/>
+      <text class="rev" data-s="1" data-until="2" x="544" y="228" font-size="19" fill="#4D6373">原則2万円</text>
+      <rect class="bar-after" data-s="2" x="404" y="202" width="402" height="36" rx="8" fill="#1F8A6C" opacity="0.92"/>
+      <text class="rev" data-s="2" x="820" y="228" font-size="20" fill="#176951">→ 企業年金等と合算 月6.2万円</text>
+
+      <!-- 専業主婦・主夫 -->
+      <text x="56" y="292" font-size="20" fill="#13293D">専業主婦・主夫等</text>
+      <rect class="rev" data-s="1" x="404" y="264" width="150" height="36" rx="8" fill="#9AA8BA"/>
+      <text class="rev" data-s="1" x="566" y="290" font-size="19" fill="#4D6373">月2.3万円 → 原則月2.3万円（維持）</text>
+
+      <!-- 下部：年齢ゲージの拡張（s3） -->
+      <g class="pop" data-s="3">
+        <rect x="56" y="330" width="1056" height="72" rx="16" fill="#13293D"/>
+        <text x="86" y="374" font-size="21" fill="#8ED8E3">加入可能年齢の拡大</text>
+        <rect x="330" y="350" width="220" height="32" rx="16" fill="#4D6373"/>
+        <text x="440" y="372" font-size="18" text-anchor="middle" fill="#FFFFFF">〜60歳（〜65歳）</text>
+        <path class="draw" data-s="3" pathLength="100" d="M562 366 H660" stroke="#F2B84B" stroke-width="8"/>
+        <rect x="670" y="346" width="414" height="40" rx="20" fill="#D49A45"/>
+        <text x="877" y="373" font-size="20" text-anchor="middle" fill="#13293D">60歳以上70歳未満も対象（一定条件あり）</text>
+      </g>
+    
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 460" aria-label="2026年12月、iDeCoの上限と年齢はどう広がる？（スマホ用）">
+
+      <text x="180" y="26" font-size="15" text-anchor="middle" fill="#4D6373">2026/12/1 施行（厚労省）上限引上げ</text>
+      <text x="16" y="60" font-size="15" fill="#13293D">自営業者等</text>
+      <rect class="rev" data-s="1" x="16" y="68" width="180" height="24" rx="5" fill="#B7C6D4"/>
+      <rect class="bar-after" data-s="2" x="16" y="68" width="210" height="24" rx="5" fill="#1B6B7A"/>
+      <text class="rev" data-s="2" x="234" y="86" font-size="15" fill="#1B6B7A">6.8→7.5万</text>
+
+      <text x="16" y="122" font-size="15" fill="#B34E12">会社員（企業年金なし）</text>
+      <rect class="rev" data-s="1" x="16" y="130" width="68" height="28" rx="5" fill="#B7C6D4"/>
+      <rect class="bar-after" data-s="2" x="16" y="130" width="186" height="28" rx="5" fill="#E0702A"/>
+      <text class="rev" data-s="2" x="210" y="150" font-size="16" fill="#B34E12">2.3→6.2万！</text>
+
+      <text x="16" y="188" font-size="15" fill="#13293D">会社員（企業年金あり）</text>
+      <rect class="rev" data-s="1" x="16" y="196" width="60" height="24" rx="5" fill="#B7C6D4"/>
+      <rect class="bar-after" data-s="2" x="16" y="196" width="186" height="24" rx="5" fill="#1F8A6C"/>
+      <text class="rev" data-s="2" x="210" y="214" font-size="15" fill="#176951">合算6.2万</text>
+
+      <text x="16" y="250" font-size="15" fill="#13293D">専業主婦・主夫等</text>
+      <rect class="rev" data-s="1" x="16" y="258" width="68" height="24" rx="5" fill="#9AA8BA"/>
+      <text class="rev" data-s="1" x="94" y="276" font-size="15" fill="#4D6373">原則月2.3万円（維持）</text>
+
+      <g class="pop" data-s="3">
+        <rect x="16" y="314" width="328" height="128" rx="14" fill="#13293D"/>
+        <text x="180" y="346" font-size="16" text-anchor="middle" fill="#8ED8E3">加入可能年齢も拡大</text>
+        <text x="180" y="382" font-size="19" text-anchor="middle" fill="#F2B84B">60歳以上 70歳未満へ</text>
+        <text x="180" y="416" font-size="14" text-anchor="middle" fill="#FFFFFF">※誰でも無条件ではなく一定条件あり</text>
+      </g>
+    
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">2026年12月1日から、iDeCoの拠出限度額と加入年齢が大きく改正される。</div>
+      <div class="cap" data-s="1">改正前は会社員が月2万〜2.3万円と枠が限られていたが…</div>
+      <div class="cap" data-s="2">改正後は企業年金なしの会社員が<span class='wt'>月6.2万円</span>へ大幅拡大！</div>
+      <div class="cap" data-s="3">さらに<span class='hl'>60歳以上70歳未満</span>も一定条件のもとで加入対象に広がる。</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" data-n="ch4-ideco-tax" data-ch="5" data-from="### 4-3. iDeCoの節税効果を具体的に計算する" data-steps="3">
+  <div class="hd"><div class="chap">第4章：新NISAとiDeCoの徹底比較（4-3）</div><h2>月3万円のiDeCoで、税金はどれだけ軽くなる？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="月3万円のiDeCoで、税金はどれだけ軽くなる？（パソコン用）">
+
+      <!-- 左：月3万×12＝年間36万タンク（s1） -->
+      <rect x="44" y="64" width="290" height="260" rx="20" fill="#F7F9FC" stroke="#1B6B7A" stroke-width="4"/>
+      <rect class="grow-y" data-s="1" x="52" y="132" width="274" height="184" rx="14" fill="#1B6B7A"/>
+      <text x="189" y="106" font-size="22" text-anchor="middle" fill="#13293D">毎月の掛金：30,000円</text>
+      <text class="rev" data-s="1" x="189" y="212" font-size="22" text-anchor="middle" fill="#CFEFF4">年間拠出額</text>
+      <text class="rev" data-s="1" x="189" y="262" font-size="38" text-anchor="middle" fill="#FFFFFF">360,000円</text>
+
+      <!-- パイプ1 → 税率フィルター（s2） -->
+      <path class="draw" data-s="2" pathLength="100" d="M334 196 H448" stroke="#1B6B7A" stroke-width="12"/>
+      <g class="pop" data-s="2">
+        <polygon points="456,104 696,104 646,288 506,288" fill="#13293D" stroke="#8ED8E3" stroke-width="4"/>
+        <text x="576" y="168" font-size="20" text-anchor="middle" fill="#8ED8E3">仮定する合計限界税率</text>
+        <text x="576" y="226" font-size="44" text-anchor="middle" fill="#F2B84B">30%</text>
+        <text x="576" y="264" font-size="18" text-anchor="middle" fill="#FFFFFF">（参考: 15/20/30/40%）</text>
+      </g>
+
+      <!-- パイプ2 → 跳ね返る節税コイン（s3） -->
+      <path class="draw" data-s="3" pathLength="100" d="M696 196 H804" stroke="#1F8A6C" stroke-width="12"/>
+      <g class="pop" data-s="3">
+        <circle cx="964" cy="196" r="132" fill="#E7F6F1" stroke="#1F8A6C" stroke-width="6"/>
+        <text x="964" y="152" font-size="21" text-anchor="middle" fill="#176951">年間の税負担軽減（概算）</text>
+        <text x="964" y="214" font-size="42" text-anchor="middle" fill="#176951">108,000円</text>
+        <text x="964" y="256" font-size="19" text-anchor="middle" fill="#13293D">手元に残る節税メリット</text>
+      </g>
+      <!-- 注意文 -->
+      <g class="rev" data-s="3">
+        <rect x="44" y="346" width="1080" height="58" rx="12" fill="#FFF8F1" stroke="#E0702A" stroke-width="2"/>
+        <text x="584" y="382" font-size="19" text-anchor="middle" fill="#B34E12">※概算例（受取時課税・手数料等除く）。所得税を納めていない人は控除効果が小さい／生じない場合あり</text>
+      </g>
+    
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 460" aria-label="月3万円のiDeCoで、税金はどれだけ軽くなる？（スマホ用）">
+
+      <rect x="30" y="12" width="300" height="92" rx="14" fill="#1B6B7A"/>
+      <text x="180" y="44" font-size="16" text-anchor="middle" fill="#CFEFF4">毎月30,000円 × 12か月</text>
+      <text class="rev" data-s="1" x="180" y="82" font-size="26" text-anchor="middle" fill="#FFFFFF">年間 360,000円</text>
+      <path class="draw" data-s="2" pathLength="100" d="M180 104 V142" stroke="#1B6B7A" stroke-width="8"/>
+      <g class="pop" data-s="2">
+        <rect x="50" y="144" width="260" height="82" rx="14" fill="#13293D"/>
+        <text x="180" y="176" font-size="15" text-anchor="middle" fill="#8ED8E3">合計限界税率（仮定）</text>
+        <text x="180" y="210" font-size="28" text-anchor="middle" fill="#F2B84B">× 30%</text>
+      </g>
+      <path class="draw" data-s="3" pathLength="100" d="M180 226 V264" stroke="#1F8A6C" stroke-width="8"/>
+      <g class="pop" data-s="3">
+        <rect x="20" y="266" width="320" height="96" rx="16" fill="#E7F6F1" stroke="#1F8A6C" stroke-width="3"/>
+        <text x="180" y="298" font-size="16" text-anchor="middle" fill="#176951">年間の税負担軽減額（概算）</text>
+        <text x="180" y="340" font-size="30" text-anchor="middle" fill="#176951">108,000円</text>
+      </g>
+      <text class="rev" data-s="3" x="180" y="400" font-size="14" text-anchor="middle" fill="#B34E12">※所得税を納めていない人は効果小</text>
+      <text class="rev" data-s="3" x="180" y="424" font-size="14" text-anchor="middle" fill="#4D6373">※受取時課税・手数料等は含まない概算</text>
+    
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">iDeCoの所得控除効果を、具体的な数字で試算してみよう。</div>
+      <div class="cap" data-s="1">毎月3万円を拠出すると、年間の拠出額は<span class='hl'>36万円</span>になる。</div>
+      <div class="cap" data-s="2">所得税・住民税の合計限界税率を<span class='hl'>30%</span>と仮定すると…</div>
+      <div class="cap" data-s="3">年間の税負担軽減額は概算で<span class='okt'>10万8,000円</span>。ただし課税所得の有無に注意。</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" data-n="ch4-ideco-exit" data-ch="5" data-from="### 4-4. iDeCoの落とし穴：受取時の税金" data-steps="3">
+  <div class="hd"><div class="chap">第4章：新NISAとiDeCoの徹底比較（4-4）</div><h2>iDeCoを受け取るときに見落としがちな点は？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="iDeCoを受け取るときに見落としがちな点は？（パソコン用）">
+
+      <!-- 入口 → 運用（s1） -->
+      <g class="pop" data-s="1">
+        <rect x="34" y="128" width="220" height="144" rx="18" fill="#E7F6F1" stroke="#1F8A6C" stroke-width="4"/>
+        <text x="144" y="182" font-size="24" text-anchor="middle" fill="#176951">① 入口（積立）</text>
+        <text x="144" y="226" font-size="22" text-anchor="middle" fill="#13293D">✔ 所得控除</text>
+        <rect x="314" y="128" width="220" height="144" rx="18" fill="#E7F6F1" stroke="#1F8A6C" stroke-width="4"/>
+        <text x="424" y="182" font-size="24" text-anchor="middle" fill="#176951">② 運用中</text>
+        <text x="424" y="226" font-size="22" text-anchor="middle" fill="#13293D">✔ 運用益非課税</text>
+      </g>
+      <path class="draw" data-s="1" pathLength="100" d="M254 200 H314" stroke="#1F8A6C" stroke-width="10"/>
+
+      <!-- 出口の関所（s2） -->
+      <path class="draw" data-s="2" pathLength="100" d="M534 200 H604" stroke="#E0702A" stroke-width="10"/>
+      <g class="pop" data-s="2">
+        <rect x="608" y="110" width="206" height="180" rx="18" fill="#FFF1E6" stroke="#C83E3B" stroke-width="4"/>
+        <text x="711" y="158" font-size="22" text-anchor="middle" fill="#C83E3B">③ 出口（受取）</text>
+        <text x="711" y="202" font-size="24" text-anchor="middle" fill="#C83E3B">⚠ 課税対象</text>
+        <text x="711" y="244" font-size="18" text-anchor="middle" fill="#B34E12">「完全非課税」</text>
+        <text x="711" y="270" font-size="18" text-anchor="middle" fill="#B34E12">ではない！</text>
+      </g>
+
+      <!-- 2つの控除ルート（s3） -->
+      <path class="draw" data-s="3" pathLength="100" d="M814 166 L878 106" stroke="#1B6B7A" stroke-width="8"/>
+      <path class="draw" data-s="3" pathLength="100" d="M814 234 L878 294" stroke="#1B6B7A" stroke-width="8"/>
+      <g class="pop" data-s="3">
+        <rect x="882" y="42" width="258" height="120" rx="16" fill="#EAF4F6" stroke="#1B6B7A" stroke-width="3"/>
+        <text x="1011" y="88" font-size="22" text-anchor="middle" fill="#13293D">一時金で受取</text>
+        <text x="1011" y="128" font-size="20" text-anchor="middle" fill="#1B6B7A">退職所得控除</text>
+        <rect x="882" y="226" width="258" height="120" rx="16" fill="#EAF4F6" stroke="#1B6B7A" stroke-width="3"/>
+        <text x="1011" y="272" font-size="22" text-anchor="middle" fill="#13293D">年金形式で受取</text>
+        <text x="1011" y="312" font-size="20" text-anchor="middle" fill="#1B6B7A">公的年金等控除</text>
+        <rect x="34" y="346" width="780" height="58" rx="12" fill="#13293D"/>
+        <text x="424" y="382" font-size="20" text-anchor="middle" fill="#F2B84B">結論：老後資金×控除大ならiDeCo／教育・住宅など使う資金は新NISA</text>
+      </g>
+    
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 460" aria-label="iDeCoを受け取るときに見落としがちな点は？（スマホ用）">
+
+      <g class="pop" data-s="1">
+        <rect x="16" y="10" width="154" height="84" rx="12" fill="#E7F6F1" stroke="#1F8A6C" stroke-width="2"/>
+        <text x="93" y="44" font-size="16" text-anchor="middle" fill="#176951">① 入口</text>
+        <text x="93" y="74" font-size="16" text-anchor="middle" fill="#13293D">✔ 所得控除</text>
+        <rect x="190" y="10" width="154" height="84" rx="12" fill="#E7F6F1" stroke="#1F8A6C" stroke-width="2"/>
+        <text x="267" y="44" font-size="16" text-anchor="middle" fill="#176951">② 運用中</text>
+        <text x="267" y="74" font-size="16" text-anchor="middle" fill="#13293D">✔ 運用益非課税</text>
+      </g>
+      <path class="draw" data-s="2" pathLength="100" d="M180 96 V132" stroke="#C83E3B" stroke-width="7"/>
+      <g class="pop" data-s="2">
+        <rect x="26" y="134" width="308" height="90" rx="14" fill="#FFF1E6" stroke="#C83E3B" stroke-width="3"/>
+        <text x="180" y="168" font-size="18" text-anchor="middle" fill="#C83E3B">③ 出口（受取時）：課税対象！</text>
+        <text x="180" y="202" font-size="15" text-anchor="middle" fill="#B34E12">「完全非課税」ではない（退職金と重なりに注意）</text>
+      </g>
+      <g class="pop" data-s="3">
+        <rect x="16" y="246" width="156" height="88" rx="12" fill="#EAF4F6" stroke="#1B6B7A" stroke-width="2"/>
+        <text x="94" y="280" font-size="16" text-anchor="middle" fill="#13293D">一時金</text>
+        <text x="94" y="310" font-size="15" text-anchor="middle" fill="#1B6B7A">退職所得控除</text>
+        <rect x="188" y="246" width="156" height="88" rx="12" fill="#EAF4F6" stroke="#1B6B7A" stroke-width="2"/>
+        <text x="266" y="280" font-size="16" text-anchor="middle" fill="#13293D">年金形式</text>
+        <text x="266" y="310" font-size="15" text-anchor="middle" fill="#1B6B7A">公的年金等控除</text>
+        <rect x="16" y="354" width="328" height="92" rx="14" fill="#13293D"/>
+        <text x="180" y="390" font-size="15" text-anchor="middle" fill="#8ED8E3">結論：老後資金はiDeCo有力</text>
+        <text x="180" y="422" font-size="15" text-anchor="middle" fill="#F2B84B">教育・住宅など使う資金は新NISA</text>
+      </g>
+    
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">iDeCoは「完全非課税」と誤解されやすいが、出口の設計が要る。</div>
+      <div class="cap" data-s="1">入口は<span class='okt'>所得控除</span>、運用中は<span class='okt'>非課税</span>と有利な仕組みだが…</div>
+      <div class="cap" data-s="2">老後の受取時には<span class='wt'>課税対象</span>の関所があり、退職金が多い人ほど注意が必要。</div>
+      <div class="cap" data-s="3">一時金・年金の控除を活かし、<span class='hl'>老後資金はiDeCo・使う資金は新NISA</span>と使い分ける。</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide s-knisa" data-n="ch5-kodomo-nisa" data-ch="6" data-steps="3">
+  <div class="hd"><div class="chap">第5章：こどもNISAと家族の資産形成（5-1・5-2）</div><h2>2027年に始まる「こどもNISA」の仕組みは？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="2027年に始まる「こどもNISA」の仕組みは？（パソコン用）">
+
+      <!-- 0歳 → 12歳 → 18歳のタイムライン -->
+      <path class="draw" data-s="1" pathLength="100" d="M88 214 H820" stroke="#1B6B7A" stroke-width="14"/>
+      <g class="pop" data-s="1">
+        <circle cx="88" cy="214" r="34" fill="#13293D"/><text x="88" y="222" font-size="22" text-anchor="middle" fill="#FFFFFF">0歳</text>
+        <rect x="148" y="28" width="424" height="140" rx="18" fill="#EAF4F6" stroke="#1B6B7A" stroke-width="3"/>
+        <text x="360" y="68" font-size="23" text-anchor="middle" fill="#13293D">2027年1月〜 こどもNISA（0〜17歳）</text>
+        <text x="360" y="106" font-size="21" text-anchor="middle" fill="#1B6B7A">年間上限 60万円 ／ 限度額 600万円</text>
+        <text x="360" y="142" font-size="20" text-anchor="middle" fill="#176951">非課税期間 無期限 ／ 一定の投資信託</text>
+      </g>
+      <!-- 12歳地点：開く扉（s2） -->
+      <g class="pop" data-s="2">
+        <circle cx="584" cy="214" r="34" fill="#E0702A"/><text x="584" y="222" font-size="22" text-anchor="middle" fill="#FFFFFF">12歳</text>
+        <rect x="500" y="264" width="168" height="126" rx="14" fill="#FFF8F1" stroke="#E0702A" stroke-width="3"/>
+        <rect class="gate12" x="500" y="264" width="168" height="126" rx="14" fill="#E0702A"/>
+        <text x="584" y="318" font-size="20" text-anchor="middle" fill="#B34E12">条件付き</text>
+        <text x="584" y="348" font-size="20" text-anchor="middle" fill="#B34E12">払出し可</text>
+        <rect x="108" y="274" width="360" height="110" rx="14" fill="#FFFFFF" stroke="#D8DFE8" stroke-width="2"/>
+        <text x="288" y="314" font-size="20" text-anchor="middle" fill="#13293D">旧ジュニアNISAとの違い</text>
+        <text x="288" y="346" font-size="18" text-anchor="middle" fill="#4D6373">12歳以降は子の同意等で教育費に利用可</text>
+        <text x="288" y="372" font-size="18" text-anchor="middle" fill="#B34E12">※親が自由に使える口座ではない</text>
+      </g>
+      <!-- 18歳地点：成人NISAへ橋が架かる（s3） -->
+      <path class="draw" data-s="3" pathLength="100" d="M820 214 Q890 156 960 214" stroke="#D49A45" stroke-width="12"/>
+      <g class="pop" data-s="3">
+        <circle cx="820" cy="214" r="34" fill="#1F8A6C"/><text x="820" y="222" font-size="22" text-anchor="middle" fill="#FFFFFF">18歳</text>
+        <rect x="946" y="136" width="194" height="156" rx="18" fill="#13293D" stroke="#D49A45" stroke-width="4"/>
+        <text x="1043" y="196" font-size="24" text-anchor="middle" fill="#F2B84B">成人NISA</text>
+        <text x="1043" y="232" font-size="20" text-anchor="middle" fill="#FFFFFF">へ自動移行</text>
+        <text x="1043" y="266" font-size="18" text-anchor="middle" fill="#8ED8E3">無期限で継続</text>
+      </g>
+    
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 460" aria-label="2027年に始まる「こどもNISA」の仕組みは？（スマホ用）">
+
+      <g class="pop" data-s="1">
+        <rect x="16" y="10" width="328" height="136" rx="14" fill="#EAF4F6" stroke="#1B6B7A" stroke-width="3"/>
+        <text x="180" y="42" font-size="17" text-anchor="middle" fill="#13293D">2027年1月〜 こどもNISA</text>
+        <text x="180" y="72" font-size="16" text-anchor="middle" fill="#1B6B7A">0〜17歳 ／ 年60万・上限600万</text>
+        <text x="180" y="102" font-size="16" text-anchor="middle" fill="#176951">非課税期間 無期限</text>
+        <text x="180" y="130" font-size="14" text-anchor="middle" fill="#4D6373">対象：つみたて枠の一定投資信託</text>
+      </g>
+      <path class="draw" data-s="2" pathLength="100" d="M180 146 V178" stroke="#E0702A" stroke-width="7"/>
+      <g class="pop" data-s="2">
+        <rect x="16" y="180" width="328" height="122" rx="14" fill="#FFF8F1" stroke="#E0702A" stroke-width="3"/>
+        <text x="180" y="212" font-size="17" text-anchor="middle" fill="#B34E12">12歳〜 条件付きで払出し可</text>
+        <text x="180" y="244" font-size="15" text-anchor="middle" fill="#162A3A">子の同意等があれば教育費等に利用可</text>
+        <text x="180" y="276" font-size="15" text-anchor="middle" fill="#C83E3B">※親が自由に引き出せる口座ではない</text>
+      </g>
+      <path class="draw" data-s="3" pathLength="100" d="M180 302 V334" stroke="#D49A45" stroke-width="7"/>
+      <g class="pop" data-s="3">
+        <rect x="16" y="336" width="328" height="106" rx="14" fill="#13293D" stroke="#D49A45" stroke-width="3"/>
+        <text x="180" y="376" font-size="19" text-anchor="middle" fill="#F2B84B">18歳以降：成人NISAへ移行</text>
+        <text x="180" y="412" font-size="15" text-anchor="middle" fill="#FFFFFF">子どもの将来の資産としてそのまま継続</text>
+      </g>
+    
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">2027年1月から、NISAのつみたて投資枠が0〜17歳へ広がる。</div>
+      <div class="cap" data-s="1">年間<span class='hl'>60万円・上限600万円</span>、非課税保有期間は<span class='okt'>無期限</span>。</div>
+      <div class="cap" data-s="2"><span class='wt'>12歳以降</span>は子の同意など所定条件で払出し可。ただし親が自由に使う口座ではない。</div>
+      <div class="cap" data-s="3"><span class='hl'>18歳以降は成人NISAへ移行</span>し、子どもの将来資産として引き継げる。</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" data-n="ch5-compound" data-ch="6" data-from="### 5-3. こどもNISAの複利効果" data-steps="3">
+  <div class="hd"><div class="chap">第5章：こどもNISAと家族の資産形成（5-3）</div><h2>0歳から月5万円×10年、18歳でどう育つか？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="0歳から月5万円×10年、18歳でどう育つか？（パソコン用）">
+
+      <!-- グラフ軸 -->
+      <path d="M94 36 V348 H892" fill="none" stroke="#13293D" stroke-width="3"/>
+      <line x1="94" y1="246" x2="892" y2="246" stroke="#D8DFE8" stroke-width="2" stroke-dasharray="6 6"/>
+      <text x="94" y="384" font-size="20" text-anchor="middle" fill="#4D6373">0歳</text>
+      <text x="534" y="384" font-size="20" text-anchor="middle" fill="#1B6B7A">10歳（積立完了：元本600万）</text>
+      <text x="892" y="384" font-size="20" text-anchor="middle" fill="#13293D">18歳</text>
+      <line x1="534" y1="48" x2="534" y2="348" stroke="#8ED8E3" stroke-width="2" stroke-dasharray="6 6"/>
+
+      <!-- 元本600万（0%ライン・s1） -->
+      <path class="draw" data-s="1" pathLength="100" d="M94 348 L534 246 H892" stroke="#7A8B9C" stroke-width="6"/>
+      <text class="rev" data-s="1" x="908" y="252" font-size="21" fill="#4D6373">年率0%：600万円</text>
+
+      <!-- 3% / 5% / 7% の複利曲線（s2で扇状に伸びる！） -->
+      <path class="draw" data-s="2" pathLength="100" d="M94 348 Q400 264 892 184" stroke="#1B6B7A" stroke-width="7"/>
+      <text class="rev" data-s="2" x="908" y="190" font-size="21" fill="#1B6B7A">年率3%：913万円</text>
+
+      <path class="draw" data-s="2" pathLength="100" d="M94 348 Q440 236 892 120" stroke="#1F8A6C" stroke-width="9"/>
+      <circle class="pop" data-s="2" cx="892" cy="120" r="9" fill="#1F8A6C"/>
+      <text class="rev" data-s="2" x="908" y="128" font-size="23" fill="#176951">年率5%：1,204万円</text>
+
+      <path class="draw" data-s="2" pathLength="100" d="M94 348 Q480 206 892 48" stroke="#D49A45" stroke-width="7"/>
+      <text class="rev" data-s="2" x="908" y="56" font-size="21" fill="#B34E12">年率7%：1,590万円</text>
+
+      <!-- 現金シフトの注意（s3） -->
+      <g class="pop" data-s="3">
+        <rect x="130" y="42" width="408" height="96" rx="14" fill="#FFF8F1" stroke="#E0702A" stroke-width="3"/>
+        <text x="334" y="80" font-size="20" text-anchor="middle" fill="#B34E12">使う時期が近づいたら現金等へ移行も検討</text>
+        <text x="334" y="114" font-size="18" text-anchor="middle" fill="#4D6373">※月5万×10年・月次複利概算（元本割れあり）</text>
+      </g>
+    
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 460" aria-label="0歳から月5万円×10年、18歳でどう育つか？（スマホ用）">
+
+      <text x="180" y="26" font-size="15" text-anchor="middle" fill="#13293D">月5万×10年（元本600万）→18歳試算</text>
+      <path d="M36 46 V300 H226" fill="none" stroke="#13293D" stroke-width="3"/>
+      <text x="36" y="324" font-size="14" fill="#4D6373">0歳</text>
+      <text x="136" y="324" font-size="14" fill="#1B6B7A">10歳</text>
+      <text x="214" y="324" font-size="14" fill="#13293D">18歳</text>
+      <path class="draw" data-s="1" pathLength="100" d="M36 300 L142 224 H226" stroke="#7A8B9C" stroke-width="5"/>
+      <text class="rev" data-s="1" x="234" y="230" font-size="14" fill="#4D6373">0%: 600万</text>
+      <path class="draw" data-s="2" pathLength="100" d="M36 300 Q120 236 226 176" stroke="#1B6B7A" stroke-width="5"/>
+      <text class="rev" data-s="2" x="234" y="182" font-size="14" fill="#1B6B7A">3%: 913万</text>
+      <path class="draw" data-s="2" pathLength="100" d="M36 300 Q126 212 226 122" stroke="#1F8A6C" stroke-width="7"/>
+      <text class="rev" data-s="2" x="234" y="128" font-size="15" fill="#176951">5%: 1,204万</text>
+      <path class="draw" data-s="2" pathLength="100" d="M36 300 Q136 184 226 68" stroke="#D49A45" stroke-width="5"/>
+      <text class="rev" data-s="2" x="234" y="74" font-size="14" fill="#B34E12">7%: 1,590万</text>
+      <g class="pop" data-s="3">
+        <rect x="16" y="348" width="328" height="96" rx="14" fill="#FFF8F1" stroke="#E0702A" stroke-width="2"/>
+        <text x="180" y="382" font-size="16" text-anchor="middle" fill="#B34E12">使う時期が近づいたら現金シフト検討</text>
+        <text x="180" y="414" font-size="14" text-anchor="middle" fill="#4D6373">※一定利回り仮定の概算。元本割れあり</text>
+      </g>
+    
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">0歳から毎月5万円を10年間積み立て、その後18歳まで運用した試算。</div>
+      <div class="cap" data-s="1">10歳時点で元本は<span class='hl'>600万円</span>（年率0%ならそのまま600万円）。</div>
+      <div class="cap" data-s="2">年率5%で運用できたと仮定すると、18歳時点で<span class='okt'>約1,204万円</span>に育つ計算。</div>
+      <div class="cap" data-s="3">利回りは保証されないため、<span class='wt'>教育費を使う時期が近づいたら現金化</span>も検討する。</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" data-n="ch5-checklist" data-ch="6" data-from="### 5-4. こどもNISAは本当に活用するべきか" data-steps="3">
+  <div class="hd"><div class="chap">第5章：こどもNISAと家族の資産形成（5-4・5-5）</div><h2>こどもNISAを始める前に確認すべきことは？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="こどもNISAを始める前に確認すべきことは？（パソコン用）">
+
+      <!-- 上の器：親の生活防衛資金・老後資金（s1で満ちる） -->
+      <rect x="74" y="24" width="540" height="148" rx="20" fill="#F7F9FC" stroke="#13293D" stroke-width="4"/>
+      <rect class="grow-y" data-s="1" x="82" y="54" width="524" height="110" rx="14" fill="#13293D"/>
+      <text x="344" y="98" font-size="24" text-anchor="middle" fill="#8ED8E3">① まず親の器を満たす</text>
+      <text x="344" y="136" font-size="21" text-anchor="middle" fill="#FFFFFF">親自身の生活防衛資金 ＋ 老後資金</text>
+
+      <!-- 注ぐ水流（s2） -->
+      <path class="draw" data-s="2" pathLength="100" d="M344 172 V244" stroke="#1F8A6C" stroke-width="14"/>
+      <polygon class="pop" data-s="2" points="324,234 344,260 364,234" fill="#1F8A6C"/>
+
+      <!-- 下の器：こどもNISA（s2で満ちる） -->
+      <rect x="74" y="264" width="540" height="136" rx="20" fill="#E7F6F1" stroke="#1F8A6C" stroke-width="4"/>
+      <text x="344" y="314" font-size="24" text-anchor="middle" fill="#176951">② その上で「こどもNISA」へ</text>
+      <text x="344" y="352" font-size="20" text-anchor="middle" fill="#162A3A">長期の教育費準備・子どもの金融教育</text>
+      <text x="344" y="382" font-size="18" text-anchor="middle" fill="#B34E12">※数年以内に使う教育費は株式に回さない</text>
+
+      <!-- 右：2つの注意バッジ（s3） -->
+      <g class="pop" data-s="3">
+        <rect x="656" y="24" width="474" height="172" rx="18" fill="#FFF8F1" stroke="#E0702A" stroke-width="3"/>
+        <text x="893" y="68" font-size="23" text-anchor="middle" fill="#B34E12">⚠ 注意① 贈与税の確認</text>
+        <text x="893" y="112" font-size="20" text-anchor="middle" fill="#162A3A">親や祖父母から子へ資金を移す場合、</text>
+        <text x="893" y="146" font-size="20" text-anchor="middle" fill="#C83E3B">NISA入金だけで贈与税は免除されない</text>
+
+        <rect x="656" y="220" width="474" height="180" rx="18" fill="#EAF4F6" stroke="#1B6B7A" stroke-width="3"/>
+        <text x="893" y="264" font-size="23" text-anchor="middle" fill="#13293D">⚠ 注意② 18歳移行時の枠と手続き</text>
+        <text x="893" y="308" font-size="20" text-anchor="middle" fill="#162A3A">未成年期の資産と成人後の新規枠を区別</text>
+        <text x="893" y="344" font-size="19" text-anchor="middle" fill="#1B6B7A">移行手続き・金融機関の最新案内を確認</text>
+      </g>
+    
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 460" aria-label="こどもNISAを始める前に確認すべきことは？（スマホ用）">
+
+      <g class="pop" data-s="1">
+        <rect x="20" y="10" width="320" height="84" rx="14" fill="#13293D"/>
+        <text x="180" y="44" font-size="17" text-anchor="middle" fill="#8ED8E3">① まず親の器を満たす</text>
+        <text x="180" y="74" font-size="15" text-anchor="middle" fill="#FFFFFF">生活防衛資金＋親の老後資金</text>
+      </g>
+      <path class="draw" data-s="2" pathLength="100" d="M180 94 V126" stroke="#1F8A6C" stroke-width="8"/>
+      <g class="pop" data-s="2">
+        <rect x="20" y="128" width="320" height="94" rx="14" fill="#E7F6F1" stroke="#1F8A6C" stroke-width="3"/>
+        <text x="180" y="160" font-size="17" text-anchor="middle" fill="#176951">② その上でこどもNISAへ</text>
+        <text x="180" y="188" font-size="14" text-anchor="middle" fill="#162A3A">長期運用・金融教育に活用</text>
+        <text x="180" y="210" font-size="14" text-anchor="middle" fill="#B34E12">※数年内に使う教育費は投資NG</text>
+      </g>
+      <g class="pop" data-s="3">
+        <rect x="20" y="238" width="320" height="96" rx="14" fill="#FFF8F1" stroke="#E0702A" stroke-width="2"/>
+        <text x="180" y="268" font-size="16" text-anchor="middle" fill="#B34E12">⚠ 贈与税に注意</text>
+        <text x="180" y="298" font-size="14" text-anchor="middle" fill="#162A3A">NISA口座への入金自体は</text>
+        <text x="180" y="320" font-size="14" text-anchor="middle" fill="#C83E3B">贈与税を免除しない</text>
+
+        <rect x="20" y="348" width="320" height="98" rx="14" fill="#EAF4F6" stroke="#1B6B7A" stroke-width="2"/>
+        <text x="180" y="378" font-size="16" text-anchor="middle" fill="#13293D">⚠ 18歳移行時の確認</text>
+        <text x="180" y="406" font-size="14" text-anchor="middle" fill="#162A3A">既存保有額と成人後の新規枠を区別</text>
+        <text x="180" y="430" font-size="14" text-anchor="middle" fill="#1B6B7A">利用時点で最新案内を確認</text>
+      </g>
+    
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">こどもNISAは魅力的だが、家庭の優先順位を守ることが大前提。</div>
+      <div class="cap" data-s="1">まず<span class='hl'>親自身の生活防衛資金と老後資金</span>の器を満たす。</div>
+      <div class="cap" data-s="2">その余力で<span class='okt'>長期の教育費</span>に活用する（数年以内に使うお金は株式へ回さない）。</div>
+      <div class="cap" data-s="3">さらに<span class='wt'>贈与税</span>と<span class='hl'>18歳移行時の新規投資枠・手続き</span>も押さえておく。</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" data-n="ch6-lifecycle" data-ch="7" data-steps="2">
+  <div class="hd"><div class="chap">第6章：新NISA・iDeCo・こどもNISAの使い分け（6-1）</div><h2>年代・家族構成で、3制度の配分はどう変わる？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="年代・家族構成で、3制度の配分はどう変わる？（パソコン用）">
+
+      <text x="48" y="30" font-size="19" fill="#4D6373">ライフステージごとに、使う制度と現金の比重を入れ替える</text>
+      <!-- 前半3ステージ（s1） -->
+      <g class="rev" data-s="1">
+        <text x="48" y="88" font-size="21" fill="#13293D">20〜30代 独身</text>
+        <rect class="grow-x" data-s="1" x="284" y="58" width="540" height="44" rx="10" fill="#1B6B7A"/>
+        <text x="554" y="88" font-size="20" text-anchor="middle" fill="#FFFFFF">新NISA中心で長期積立</text>
+        <rect class="grow-x" data-s="1" x="832" y="58" width="286" height="44" rx="10" fill="#1F8A6C"/>
+        <text x="975" y="88" font-size="19" text-anchor="middle" fill="#FFFFFF">余裕でiDeCo併用</text>
+
+        <text x="48" y="160" font-size="21" fill="#13293D">30〜40代 子育て</text>
+        <rect class="grow-x" data-s="1" x="284" y="130" width="260" height="44" rx="10" fill="#4D6373"/>
+        <text x="414" y="160" font-size="19" text-anchor="middle" fill="#FFFFFF">教育費の現金</text>
+        <rect class="grow-x" data-s="1" x="552" y="130" width="280" height="44" rx="10" fill="#1B6B7A"/>
+        <text x="692" y="160" font-size="19" text-anchor="middle" fill="#FFFFFF">親の新NISA</text>
+        <rect class="grow-x" data-s="1" x="840" y="130" width="278" height="44" rx="10" fill="#D49A45"/>
+        <text x="979" y="160" font-size="19" text-anchor="middle" fill="#13293D">こどもNISA</text>
+
+        <text x="48" y="232" font-size="21" fill="#13293D">40〜50代 高所得</text>
+        <rect class="grow-x" data-s="1" x="284" y="202" width="440" height="44" rx="10" fill="#1F8A6C"/>
+        <text x="504" y="232" font-size="20" text-anchor="middle" fill="#FFFFFF">iDeCoの所得控除を活用</text>
+        <rect class="grow-x" data-s="1" x="732" y="202" width="386" height="44" rx="10" fill="#1B6B7A"/>
+        <text x="925" y="232" font-size="20" text-anchor="middle" fill="#FFFFFF">新NISAの流動性と比較</text>
+      </g>
+      <!-- 後半2ステージ（s2） -->
+      <g class="rev" data-s="2">
+        <text x="48" y="304" font-size="21" fill="#13293D">50〜60代</text>
+        <rect class="grow-x" data-s="2" x="284" y="274" width="450" height="44" rx="10" fill="#E0702A"/>
+        <text x="509" y="304" font-size="20" text-anchor="middle" fill="#FFFFFF">老後資金の不足額を確認</text>
+        <rect class="grow-x" data-s="2" x="742" y="274" width="376" height="44" rx="10" fill="#13293D"/>
+        <text x="930" y="304" font-size="20" text-anchor="middle" fill="#F2B84B">受取時の税金も考慮</text>
+
+        <text x="48" y="376" font-size="21" fill="#13293D">60代以降</text>
+        <rect class="grow-x" data-s="2" x="284" y="346" width="510" height="44" rx="10" fill="#13293D"/>
+        <text x="539" y="376" font-size="20" text-anchor="middle" fill="#FFFFFF">取り崩し計画と資産保全を重視</text>
+        <rect class="grow-x" data-s="2" x="802" y="346" width="316" height="44" rx="10" fill="#4D6373"/>
+        <text x="960" y="376" font-size="19" text-anchor="middle" fill="#FFFFFF">iDeCo加入要件も確認</text>
+      </g>
+    
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 460" aria-label="年代・家族構成で、3制度の配分はどう変わる？（スマホ用）">
+
+      <g class="pop" data-s="1">
+        <rect x="14" y="10" width="332" height="76" rx="12" fill="#EAF4F6" stroke="#1B6B7A" stroke-width="2"/>
+        <text x="28" y="38" font-size="16" fill="#13293D">20〜30代 独身</text>
+        <text x="28" y="68" font-size="15" fill="#1B6B7A">新NISA中心で長期積立＋余裕でiDeCo</text>
+
+        <rect x="14" y="98" width="332" height="76" rx="12" fill="#FFF8F1" stroke="#D49A45" stroke-width="2"/>
+        <text x="28" y="126" font-size="16" fill="#13293D">30〜40代 子育て世帯</text>
+        <text x="28" y="156" font-size="15" fill="#B34E12">教育現金＋親NISA＋こどもNISA</text>
+
+        <rect x="14" y="186" width="332" height="76" rx="12" fill="#E7F6F1" stroke="#1F8A6C" stroke-width="2"/>
+        <text x="28" y="214" font-size="16" fill="#13293D">40〜50代 高所得者</text>
+        <text x="28" y="244" font-size="15" fill="#176951">iDeCo所得控除とNISA流動性を比較</text>
+      </g>
+      <g class="pop" data-s="2">
+        <rect x="14" y="274" width="332" height="76" rx="12" fill="#FFF1E6" stroke="#E0702A" stroke-width="2"/>
+        <text x="28" y="302" font-size="16" fill="#13293D">50〜60代</text>
+        <text x="28" y="332" font-size="15" fill="#B34E12">老後不足額を確認・受取時税金も考慮</text>
+
+        <rect x="14" y="362" width="332" height="82" rx="12" fill="#13293D"/>
+        <text x="28" y="392" font-size="16" fill="#8ED8E3">60代以降</text>
+        <text x="28" y="424" font-size="15" fill="#FFFFFF">取り崩し計画・資産保全・iDeCo要件確認</text>
+      </g>
+    
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">全員に同じ正解はない。年代と家族構成で制度の比重を変える。</div>
+      <div class="cap" data-s="1">20〜50代は<span class='hl'>積立・教育費現金・所得控除</span>を状況に応じて組み合わせる。</div>
+      <div class="cap" data-s="2">50〜60代以降は<span class='wt'>出口の税金・取り崩し計画・資産保全</span>へ軸足を移す。</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" data-n="ch6-model-100k" data-ch="7" data-from="### 6-2. 毎月10万円を投資できる家庭の例" data-steps="3">
+  <div class="hd"><div class="chap">第6章：新NISA・iDeCo・こどもNISAの使い分け（6-2）</div><h2>毎月10万円を、家族でどう振り分けるか？</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="毎月10万円を、家族でどう振り分けるか？（パソコン用）">
+
+      <!-- 上部：家計タンク -->
+      <rect x="314" y="12" width="540" height="76" rx="16" fill="#13293D"/>
+      <text x="584" y="46" font-size="22" text-anchor="middle" fill="#8ED8E3">40代会社員・子1人のモデル例</text>
+      <text x="584" y="76" font-size="22" text-anchor="middle" fill="#FFFFFF">毎月 10万円（年間積立合計 120万円）</text>
+
+      <!-- 3本のパイプ（s1） -->
+      <path class="draw" data-s="1" pathLength="100" d="M440 88 V126 H204 V170" stroke="#1B6B7A" stroke-width="10"/>
+      <path class="draw" data-s="1" pathLength="100" d="M584 88 V170" stroke="#1F8A6C" stroke-width="10"/>
+      <path class="draw" data-s="1" pathLength="100" d="M728 88 V126 H964 V170" stroke="#D49A45" stroke-width="10"/>
+
+      <!-- 3つのバケツ（s2で水位が上がる！） -->
+      <!-- バケツ1: 親の新NISA 5万円 -->
+      <rect x="64" y="172" width="280" height="168" rx="18" fill="#F7F9FC" stroke="#1B6B7A" stroke-width="4"/>
+      <rect class="grow-y" data-s="2" x="72" y="206" width="264" height="126" rx="12" fill="#1B6B7A"/>
+      <text x="204" y="202" font-size="21" text-anchor="middle" fill="#13293D">親の新NISA</text>
+      <text class="rev" data-s="2" x="204" y="280" font-size="38" text-anchor="middle" fill="#FFFFFF">月 5万円</text>
+
+      <!-- バケツ2: 親のiDeCo 2万円 -->
+      <rect x="444" y="172" width="280" height="168" rx="18" fill="#F7F9FC" stroke="#1F8A6C" stroke-width="4"/>
+      <rect class="grow-y" data-s="2" x="452" y="256" width="264" height="76" rx="12" fill="#1F8A6C"/>
+      <text x="584" y="216" font-size="21" text-anchor="middle" fill="#13293D">親のiDeCo</text>
+      <text class="rev" data-s="2" x="584" y="306" font-size="36" text-anchor="middle" fill="#FFFFFF">月 2万円</text>
+
+      <!-- バケツ3: こどもNISA 3万円 -->
+      <rect x="824" y="172" width="280" height="168" rx="18" fill="#F7F9FC" stroke="#D49A45" stroke-width="4"/>
+      <rect class="grow-y" data-s="2" x="832" y="232" width="264" height="100" rx="12" fill="#D49A45"/>
+      <text x="964" y="210" font-size="21" text-anchor="middle" fill="#13293D">こどもNISA</text>
+      <text class="rev" data-s="2" x="964" y="294" font-size="36" text-anchor="middle" fill="#13293D">月 3万円</text>
+
+      <!-- 目的時期タグ（s3） -->
+      <g class="pop" data-s="3">
+        <rect x="64" y="354" width="280" height="52" rx="10" fill="#EAF4F6"/>
+        <text x="204" y="388" font-size="19" text-anchor="middle" fill="#1B6B7A">中期〜長期・引出自由</text>
+        <rect x="444" y="354" width="280" height="52" rx="10" fill="#E7F6F1"/>
+        <text x="584" y="388" font-size="19" text-anchor="middle" fill="#176951">老後資金＋所得控除</text>
+        <rect x="824" y="354" width="280" height="52" rx="10" fill="#FFF8F1"/>
+        <text x="964" y="388" font-size="19" text-anchor="middle" fill="#B34E12">将来の教育・自立資金</text>
+      </g>
+    
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 460" aria-label="毎月10万円を、家族でどう振り分けるか？（スマホ用）">
+
+      <rect x="16" y="10" width="328" height="68" rx="12" fill="#13293D"/>
+      <text x="180" y="38" font-size="15" text-anchor="middle" fill="#8ED8E3">40代会社員・子1人の配分例</text>
+      <text x="180" y="64" font-size="18" text-anchor="middle" fill="#FFFFFF">月10万円（年120万円）</text>
+      <path class="draw" data-s="1" pathLength="100" d="M180 78 V106" stroke="#1B6B7A" stroke-width="7"/>
+      <g class="pop" data-s="2">
+        <rect x="16" y="110" width="328" height="82" rx="12" fill="#1B6B7A"/>
+        <text x="34" y="144" font-size="18" fill="#FFFFFF">親の新NISA：月 5万円</text>
+        <text class="rev" data-s="3" x="34" y="174" font-size="15" fill="#CFEFF4">→ 中期〜長期・必要な時に使える</text>
+
+        <rect x="16" y="206" width="328" height="82" rx="12" fill="#1F8A6C"/>
+        <text x="34" y="240" font-size="18" fill="#FFFFFF">親のiDeCo：月 2万円</text>
+        <text class="rev" data-s="3" x="34" y="270" font-size="15" fill="#DFF5EE">→ 老後資金＋所得控除</text>
+
+        <rect x="16" y="302" width="328" height="82" rx="12" fill="#D49A45"/>
+        <text x="34" y="336" font-size="18" fill="#13293D">こどもNISA：月 3万円</text>
+        <text class="rev" data-s="3" x="34" y="366" font-size="15" fill="#13293D">→ 将来の教育費・資産形成</text>
+      </g>
+      <text class="rev" data-s="3" x="180" y="422" font-size="14" text-anchor="middle" fill="#4D6373">※拠出上限・教育費・家計余裕・贈与を確認し調整</text>
+    
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">40代会社員・子ども1人の家庭で、毎月10万円（年120万円）を投資する例。</div>
+      <div class="cap" data-s="1">家計から<span class='hl'>3つの制度へパイプを分けて</span>自動で振り分ける。</div>
+      <div class="cap" data-s="2">親の新NISAに<span class='hl'>5万円</span>、iDeCoに<span class='okt'>2万円</span>、こどもNISAに<span class='wt'>3万円</span>。</div>
+      <div class="cap" data-s="3">目的は節税の最大化ではなく、<span class='hl'>必要な時期に必要な資金を使える状態</span>にすること。</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" data-n="ch6-qa" data-ch="7" data-from="### 6-3. 会員から想定される質問と回答" data-steps="2">
+  <div class="hd"><div class="chap">第6章：新NISA・iDeCo・こどもNISAの使い分け（6-3）</div><h2>会員から想定される5つの疑問に答える</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="会員から想定される5つの疑問に答える（パソコン用）">
+
+      <!-- Q1-Q3（上段・s1で回答が開く） -->
+      <rect x="24" y="20" width="356" height="178" rx="16" fill="#F7F9FC" stroke="#1B6B7A" stroke-width="3"/>
+      <text x="44" y="56" font-size="20" fill="#13293D">Q1. NISAとiDeCoどちらが先？</text>
+      <g class="pop" data-s="1">
+        <rect x="40" y="76" width="324" height="106" rx="12" fill="#EAF4F6"/>
+        <text x="56" y="112" font-size="20" fill="#1B6B7A">A. 老後×控除大ならiDeCo、</text>
+        <text x="56" y="144" font-size="20" fill="#1B6B7A">途中利用はNISA。併用もOK</text>
+      </g>
+
+      <rect x="406" y="20" width="356" height="178" rx="16" fill="#F7F9FC" stroke="#1F8A6C" stroke-width="3"/>
+      <text x="426" y="56" font-size="20" fill="#13293D">Q2. 暴落時も積立を続ける？</text>
+      <g class="pop" data-s="1">
+        <rect x="422" y="76" width="324" height="106" rx="12" fill="#E7F6F1"/>
+        <text x="438" y="112" font-size="20" fill="#176951">A. 生活資金と方針に問題なければ</text>
+        <text x="438" y="144" font-size="20" fill="#176951">下落だけを理由に止めなくてよい</text>
+      </g>
+
+      <rect x="788" y="20" width="356" height="178" rx="16" fill="#F7F9FC" stroke="#D49A45" stroke-width="3"/>
+      <text x="808" y="56" font-size="20" fill="#13293D">Q3. こどもNISAは満額必要？</text>
+      <g class="pop" data-s="1">
+        <rect x="804" y="76" width="324" height="106" rx="12" fill="#FFF8F1"/>
+        <text x="820" y="112" font-size="20" fill="#B34E12">A. 月5千円〜1万円でも意味あり。</text>
+        <text x="820" y="144" font-size="20" fill="#B34E12">親の生活・老後を犠牲にしない</text>
+      </g>
+
+      <!-- Q4-Q5（下段・s2で回答が開く） -->
+      <rect x="114" y="220" width="446" height="178" rx="16" fill="#F7F9FC" stroke="#E0702A" stroke-width="3"/>
+      <text x="136" y="256" font-size="20" fill="#13293D">Q4. iDeCoは60歳超でも使える？</text>
+      <g class="pop" data-s="2">
+        <rect x="132" y="276" width="410" height="106" rx="12" fill="#FFF1E6"/>
+        <text x="150" y="312" font-size="20" fill="#B34E12">A. 2026年12月から一定要件で70歳未満</text>
+        <text x="150" y="344" font-size="20" fill="#B34E12">まで拠出可（加入履歴など個別確認要）</text>
+      </g>
+
+      <rect x="608" y="220" width="446" height="178" rx="16" fill="#F7F9FC" stroke="#13293D" stroke-width="3"/>
+      <text x="630" y="256" font-size="20" fill="#13293D">Q5. こどもNISAで個別株は買える？</text>
+      <g class="pop" data-s="2">
+        <rect x="626" y="276" width="410" height="106" rx="12" fill="#13293D"/>
+        <text x="644" y="312" font-size="20" fill="#FFFFFF">A. 対象は長期・積立・分散の一定投信。</text>
+        <text x="644" y="344" font-size="20" fill="#8ED8E3">個別株を自由に買う制度ではない</text>
+      </g>
+    
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 460" aria-label="会員から想定される5つの疑問に答える（スマホ用）">
+
+      <g class="pop" data-s="1">
+        <rect x="14" y="8" width="332" height="78" rx="10" fill="#EAF4F6" stroke="#1B6B7A" stroke-width="2"/>
+        <text x="26" y="34" font-size="15" fill="#13293D">Q1. NISAとiDeCoどちらが優先？</text>
+        <text x="26" y="64" font-size="14" fill="#1B6B7A">→ 老後はiDeCo・途中利用はNISA。併用可</text>
+
+        <rect x="14" y="96" width="332" height="78" rx="10" fill="#E7F6F1" stroke="#1F8A6C" stroke-width="2"/>
+        <text x="26" y="122" font-size="15" fill="#13293D">Q2. 暴落時も積立を続ける？</text>
+        <text x="26" y="152" font-size="14" fill="#176951">→ 生活と方針に問題なければ継続</text>
+
+        <rect x="14" y="184" width="332" height="78" rx="10" fill="#FFF8F1" stroke="#D49A45" stroke-width="2"/>
+        <text x="26" y="210" font-size="15" fill="#13293D">Q3. こどもNISAは満額月5万必要？</text>
+        <text x="26" y="240" font-size="14" fill="#B34E12">→ 月5千円〜1万でもOK。親の老後が優先</text>
+      </g>
+      <g class="pop" data-s="2">
+        <rect x="14" y="272" width="332" height="82" rx="10" fill="#FFF1E6" stroke="#E0702A" stroke-width="2"/>
+        <text x="26" y="298" font-size="15" fill="#13293D">Q4. iDeCoは60歳超でも使える？</text>
+        <text x="26" y="330" font-size="14" fill="#B34E12">→ 26/12〜一定要件で70歳未満可（要確認）</text>
+
+        <rect x="14" y="364" width="332" height="82" rx="10" fill="#13293D"/>
+        <text x="26" y="390" font-size="15" fill="#8ED8E3">Q5. こどもNISAで個別株は買える？</text>
+        <text x="26" y="422" font-size="14" fill="#FFFFFF">→ 不可。対象は一定の投資信託のみ</text>
+      </g>
+    
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">実際の運用で迷いやすい5つの質問を整理しておこう。</div>
+      <div class="cap" data-s="1">Q1〜Q3：<span class='hl'>併用OK・暴落時も継続・少額からOK</span>が基本の考え方。</div>
+      <div class="cap" data-s="2">Q4〜Q5：<span class='wt'>70歳未満は要件確認</span>、こどもNISAは<span class='hl'>一定の投資信託限定</span>。</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide" data-n="summary" data-ch="8" data-steps="2">
+  <div class="hd"><div class="chap">本日の講義の結論</div><h2>目先の株価に振り回されず、10年後・20年後へ備える</h2></div>
+  <div class="body hero">
+    <svg class="fig pc" viewBox="0 0 1168 420" aria-label="目先の株価に振り回されず、10年後・20年後へ備える（パソコン用）">
+
+      <!-- 未来へ伸びる黄金の道（s1） -->
+      <path class="draw" data-s="1" pathLength="100" d="M74 226 C340 226 620 132 1084 64" stroke="#D49A45" stroke-width="14"/>
+      <polygon class="pop" data-s="1" points="1074,44 1118,58 1084,84" fill="#D49A45"/>
+      <g class="pop" data-s="1">
+        <rect x="44" y="24" width="520" height="100" rx="16" fill="#13293D"/>
+        <text x="304" y="64" font-size="22" text-anchor="middle" fill="#8ED8E3">前半の力：読み解く力</text>
+        <text x="304" y="100" font-size="19" text-anchor="middle" fill="#FFFFFF">国家戦略→世界情勢→産業→企業価値分析</text>
+
+        <rect x="44" y="142" width="520" height="100" rx="16" fill="#1B6B7A"/>
+        <text x="304" y="182" font-size="22" text-anchor="middle" fill="#CFEFF4">後半の力：活かす力</text>
+        <text x="304" y="218" font-size="19" text-anchor="middle" fill="#FFFFFF">新NISA・iDeCo・こどもNISAで長期資産形成</text>
+
+        <text x="920" y="138" font-size="24" text-anchor="middle" fill="#13293D">10年後・20年後を見据える</text>
+      </g>
+
+      <!-- 結論メッセージ＆公的資料3件（s2） -->
+      <g class="pop" data-s="2">
+        <rect x="44" y="264" width="1080" height="68" rx="14" fill="#FFF8F1" stroke="#D49A45" stroke-width="4"/>
+        <text x="584" y="308" font-size="27" text-anchor="middle" fill="#13293D">「未来を予測できなくても、未来に備えることはできる」</text>
+
+        <rect x="44" y="348" width="1080" height="58" rx="10" fill="#F7F9FC" stroke="#D8DFE8" stroke-width="2"/>
+        <text x="584" y="384" font-size="18" text-anchor="middle" fill="#4D6373">一次資料：金融庁（2026年度税制改正）／ 厚生労働省（2026年12月iDeCo改正）／ iDeCo公式サイト</text>
+      </g>
+    
+    </svg>
+    <svg class="fig sp" viewBox="0 0 360 460" aria-label="目先の株価に振り回されず、10年後・20年後へ備える（スマホ用）">
+
+      <g class="pop" data-s="1">
+        <rect x="16" y="12" width="328" height="90" rx="14" fill="#13293D"/>
+        <text x="180" y="46" font-size="17" text-anchor="middle" fill="#8ED8E3">読み解く力</text>
+        <text x="180" y="78" font-size="15" text-anchor="middle" fill="#FFFFFF">国家戦略→世界情勢→産業→企業分析</text>
+
+        <rect x="16" y="114" width="328" height="90" rx="14" fill="#1B6B7A"/>
+        <text x="180" y="148" font-size="17" text-anchor="middle" fill="#CFEFF4">制度を活かす力</text>
+        <text x="180" y="180" font-size="15" text-anchor="middle" fill="#FFFFFF">新NISA・iDeCo・こどもNISA活用</text>
+      </g>
+      <path class="draw" data-s="2" pathLength="100" d="M180 206 V242" stroke="#D49A45" stroke-width="8"/>
+      <g class="pop" data-s="2">
+        <rect x="16" y="246" width="328" height="106" rx="16" fill="#FFF8F1" stroke="#D49A45" stroke-width="4"/>
+        <text x="180" y="286" font-size="18" text-anchor="middle" fill="#13293D">未来を予測できなくても、</text>
+        <text x="180" y="318" font-size="19" text-anchor="middle" fill="#B34E12">未来に備えることはできる</text>
+
+        <rect x="16" y="368" width="328" height="78" rx="12" fill="#F7F9FC" stroke="#D8DFE8" stroke-width="2"/>
+        <text x="180" y="398" font-size="14" text-anchor="middle" fill="#4D6373">一次資料：金融庁・厚生労働省・iDeCo公式</text>
+        <text x="180" y="426" font-size="14" text-anchor="middle" fill="#1B6B7A">10年後・20年後を見据えた投資家へ</text>
+      </g>
+    
+    </svg>
+    <div class="capbox">
+      <div class="cap" data-s="0">2027年の相場を完璧に予測できる人はいない。</div>
+      <div class="cap" data-s="1"><span class='hl'>分析する力</span>と<span class='okt'>制度を活かす力</span>の両輪を身につける。</div>
+      <div class="cap" data-s="2"><span class='wt'>未来を予測できなくても、未来に備えることはできる</span>。10年後・20年後を見据えよう。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 【ここまで中身】 ============ -->
+</div></div>
+
+<div id="nav"><button id="bPrev" title="前へ（←）">◀</button><button id="bNext" title="次へ（→）">▶</button><button class="wide" id="bNotes" title="台本（N）">台本</button><button class="wide" id="bFull" title="全画面（F）">全画面</button></div>
+<div id="notes"><h4 id="notesHead">台本</h4><div id="notesBody"></div></div>
+<div id="help">← → でスライド移動・N で台本・F で全画面</div>
+
+<div class="notes-src" id="notes-cover"><p># 未来塾2.0 第1章〜第6章 講義解説<br>2026年11月23日（月・祝）｜定期ZOOM勉強会｜120分</p>
+<p><b>講義テーマ：2027年の投資戦略と新時代の資産形成</b><br>〜AI相場の行方、株価暴落への備え、新NISA・iDeCo・こどもNISAの徹底活用〜</p>
+<p>本日は、会員の皆さんに単なる経済ニュースや制度の知識を伝えるだけでなく、「2027年に向けて、実際にどのような投資行動を取るべきか」まで理解していただく講義にしましょう。<br>未来塾がこれまで大切にしてきた「国家戦略→世界情勢→産業→企業→株価→投資戦略」の考え方を土台に、全6章で解説します。</p></div>
+<div class="notes-src" id="notes-ch1-factors"><p>## 第1章：世界経済と株式市場の現状（15分）</p>
+<h5 style='font-size:15px;margin:2px 0 6px'>1-1. 株価が下落するとき、何が起きているのか</h5>
+<p>まず会員の皆さんに理解していただきたいのは、株価が下落する原因は一つではないということです。<br>株価を大きく動かす要因は、主に次の3つです。</p>
+<ul><li><b>企業業績</b>：将来の利益が増えるのか、減るのか。</li><li><b>金利</b>：将来の利益に対する現在価値が変わり、特に成長株の評価に影響する。</li><li><b>投資家の期待</b>：業績が良くても、事前の期待が高すぎれば株価は下落する。</li></ul>
+<p>例えば、企業の利益が前年比20%増加していても、市場が30%の増益を期待していれば、決算発表後に株価が下がることがあります。<br>ここで伝えるべき重要な考え方は、<b>「良い企業の株価が必ず上がるわけではない」</b>ということです。</p></div>
+<div class="notes-src" id="notes-ch1-indicators"><h5 style='font-size:15px;margin:2px 0 6px'>1-2. 2027年に向けて注目する経済指標</h5>
+<p>| 指標 | 注目する理由 |<br>| :--- | :--- |<br>| 米国の政策金利 | 株式のバリュエーションや資金調達コストに影響 |<br>| 米国CPI・PCE | インフレと利下げ余地を判断 |<br>| 米国雇用統計 | 景気後退リスクと消費動向を確認 |<br>| 日本銀行の金融政策 | 円相場、日本企業の利益、金融株に影響 |<br>| 米国・日本企業の決算 | 株価上昇を支える利益成長が続いているかを検証 |</p>
+<p>特に2027年は、金利の方向性だけでなく、企業利益が市場の期待に追いつけるかが重要な注目点になります。</p></div>
+<div class="notes-src" id="notes-ch1-scenarios"><h5 style='font-size:15px;margin:2px 0 6px'>1-3. 2027年の3つのシナリオ</h5>
+<ul><li><b>強気シナリオ</b>：インフレが落ち着き、景気が大きく悪化せず、AI関連投資が実際の利益成長につながる。企業業績が市場予想を上回る展開になる。</li><li><b>中立シナリオ</b>：AI投資は拡大するものの、企業によって収益化の進展に差が生まれる。株式市場では銘柄選別が重要になる。</li><li><b>弱気シナリオ</b>：インフレ再加速、景気後退、AI設備投資の減速などが重なり、企業利益予想と株価評価が同時に下方修正される。</li></ul>
+<p>ここでは、どのシナリオが必ず実現するかを予想するのではなく、それぞれの場合に何を確認し、どう対応するかを教えることが大切です。</p></div>
+<div class="notes-src" id="notes-ch2-ai-bubble"><p>## 第2章：AIバブルの行方と2027年の成長産業（20分）</p>
+<h5 style='font-size:15px;margin:2px 0 6px'>2-1. AIバブルは本当に崩壊するのか</h5>
+<p>2026年11月20日の日本市場では、日経平均株価が前日比3,007.56円安の56,436.65円となりました。AI・半導体関連株を中心に売りが広がりました。米国でもNASDAQ総合指数が同日に約5.3%下落しました。</p>
+<p>この局面を説明する際には、2000年前後のITバブルと比較すると理解しやすくなります。</p>
+<p>| 比較項目 | ITバブル期 | 現在のAI投資 |<br>| :--- | :--- | :--- |<br>| 技術の変革 | インターネット普及 | AIによる業務・産業の変革 |<br>| 企業の収益 | 赤字の新興企業も多かった | 巨額の利益を上げる大企業が中心 |<br>| 設備投資 | 通信網・データセンター | GPU・半導体・電力・データセンター |<br>| 投資上のリスク | 収益化できない企業への過剰期待 | AI投資の回収遅延、過剰設備投資、高い株価評価 |</p>
+<p>ITバブル崩壊後もインターネットそのものは成長しました。<br>同じように、AI技術が普及し続けても、AI関連企業の株価がすべて上昇するとは限りません。<br>会員に伝えるべき核心は、<b>「AIの未来を信じること」と「AI関連株をどんな価格でも買うこと」は全く別だ</b>という点です。</p></div>
+<div class="notes-src" id="notes-ch2-ripple"><h5 style='font-size:15px;margin:2px 0 6px'>2-2. AIの成長は次の産業へ波及する</h5>
+<p><b>AI投資が実体経済へ広がる流れ</b></p>
+<ol><li><b>生成AI・大規模AIモデル</b>：ソフトウェア・計算需要</li><li><b>半導体</b>：GPU・製造装置・素材</li><li><b>データセンター</b>：通信・冷却・電源</li><li><b>電力インフラ</b>：発電・送配電・蓄電</li><li><b>フィジカルAI</b>：ロボット・工場自動化</li></ol>
+<p>この流れは、すべての産業が同じタイミングで成長するという意味ではありません。設備投資の拡大が企業の売上や利益に結びつくまでには時間差があります。</p></div>
+<div class="notes-src" id="notes-ch2-physical-ai"><h5 style='font-size:15px;margin:2px 0 6px'>2-3. フィジカルAIが重要な理由</h5>
+<p>従来のAIは、文章作成、画像認識、データ分析など、主にデジタル空間で使われてきました。<br>フィジカルAIは、AIが現実世界の状況を認識し、機械やロボットの動作につなげる技術です。</p>
+<ul><li><b>製造業</b>：自動化、品質検査、生産効率の改善</li><li><b>物流業</b>：自律搬送、仕分け、在庫管理</li></ul>
+<p>日本は産業用ロボット、センサー、精密部品、制御技術などに強みを持っています。<br>ただし、AIソフトウェアの進歩がそのまま日本企業の利益成長に直結するわけではありません。企業ごとの技術力、販売力、収益性を確認する必要があります。<br>未来塾の既存特選銘柄であるファナック、日立製作所、東京エレクトロンなどを例に、成長産業の中でも企業ごとに役割が違うことを説明するとよいでしょう。</p></div>
+<div class="notes-src" id="notes-ch3-crash-math"><p>## 第3章：株価暴落への備えと投資戦略（15分）</p>
+<h5 style='font-size:15px;margin:2px 0 6px'>3-1. 暴落時にやってはいけないこと</h5>
+<p>最も危険なのは、事前に決めた投資方針を持たず、株価の変動だけで判断することです。<br>例えば、100万円投資している株が30%下落すると、評価額は70万円になります。<br>その後、元の100万円に戻るためには約42.9%の上昇が必要です。</p>
+<p><b>下落率と元本回復に必要な上昇率</b><br>| 下落率 | 必要な上昇率 |<br>| :--- | :--- |<br>| −10% | 11.1% |<br>| −20% | 25% |<br>| −30% | 42.9% |<br>| −40% | 66.7% |<br>| −50% | 100% |</p>
+<p>※下落後の価格から元の価格に戻るために必要な上昇率。手数料等を除く。</p>
+<p>だからこそ、暴落時に追加投資できる余裕を残すことや、一つの銘柄に資金を集中させすぎないことが大切になります。</p></div>
+<div class="notes-src" id="notes-ch3-staged-buy"><h5 style='font-size:15px;margin:2px 0 6px'>3-2. 段階買いをどう考えるか</h5>
+<p>例えば100万円の投資予定資金を用意し、直近高値からの下落に応じて投資資金を分割して買う方法があります。</p>
+<p>| 下落率 | 購入予定額 |<br>| :--- | :--- |<br>| −10% | 20万円 |<br>| −20% | 30万円 |<br>| −30% | 30万円 |<br>| −40% | 20万円 |<br>| <b>合計</b> | <b>100万円</b> |</p>
+<p>ただし、これはあくまで投資資金の配分を考えるための例です。<br>企業業績が構造的に悪化している場合、株価が下がったからといって追加購入するのは危険です。購入前には利益見通し、財務状態、株価評価を再確認します。</p></div>
+<div class="notes-src" id="notes-ch3-core-satellite"><h5 style='font-size:15px;margin:2px 0 6px'>3-3. 長期積立と個別株投資を分ける</h5>
+<p>未来塾の会員には、資産形成を次の2つに分ける考え方をおすすめします。</p>
+<ul><li><b>資産形成の土台</b>：全世界株式やTOPIXなどの幅広い指数への長期・分散積立。</li><li><b>成長機会を狙う部分</b>：未来塾で学んだ企業分析を活用した個別株投資。</li></ul>
+<p>生活防衛資金を確保したうえで、資産配分を決めます。年齢や収入、資産状況によって適切な比率は異なります。</p>
+<p>ここまでで、前半50分が終了です。<br>次の第4章・第5章では、本日のもう一つの中心テーマである税制優遇制度を詳しく説明します。</p></div>
+<div class="notes-src" id="notes-ch4-compare"><p>## 第4章：新NISAとiDeCoの徹底比較（20分）</p>
+<p>ここからは、会員の皆さんが最も実生活に取り入れやすい内容です。<br>まず、次の問いかけから始めると理解が深まります。<br>&gt; 「毎月5万円を投資できるとしたら、皆さんは新NISAとiDeCoのどちらを選びますか？」</p>
+<p>実は、この答えは年齢、所得、職業、資金を使う時期によって変わります。</p>
+<h5 style='font-size:15px;margin:2px 0 6px'>4-1. 新NISAとiDeCoの決定的な違い</h5>
+<p>| 比較 | 新NISA | iDeCo |<br>| :--- | :--- | :--- |<br>| 主な目的 | 幅広い資産形成 | 老後資金形成 |<br>| 運用益 | 非課税 | 非課税 |<br>| 掛金の所得控除 | なし | あり |<br>| 資金の引出し | 原則いつでも可能 | 原則60歳まで不可 |<br>| 受取時の税金 | 非課税 | 受取方法に応じて課税対象（控除あり） |<br>| 商品 | 株式・一定の投資信託等 | 定期預金・投資信託等 |</p>
+<p>最も重要な違いは、iDeCoには掛金の所得控除がある一方、自由に引き出せないことです。</p></div>
+<div class="notes-src" id="notes-ch4-ideco-reform"><h5 style='font-size:15px;margin:2px 0 6px'>4-2. iDeCoは2026年12月1日に大きく変わる</h5>
+<p>厚生労働省によると、2026年12月1日から拠出限度額の引上げと加入可能年齢の拡大が施行されます。</p>
+<p>| 対象者 | 改正前 | 改正後 |<br>| :--- | :--- | :--- |<br>| 自営業者等 | 月6.8万円 | 月7.5万円 |<br>| 企業年金なしの会社員 | 月2.3万円 | 月6.2万円 |<br>| 企業年金ありの会社員 | 原則月2万円まで | 企業年金等と合計月6.2万円の範囲内 |<br>| 専業主婦・主夫等 | 月2.3万円 | 原則月2.3万円 |</p>
+<p>自営業者は国民年金基金等との合算上限です。会社員は企業年金の掛金等によってiDeCoの実際の上限が変わります。<br>また、一定の条件を満たす60歳以上70歳未満の人も加入対象となります。誰でも無条件に70歳まで加入できるわけではありません。</p></div>
+<div class="notes-src" id="notes-ch4-ideco-tax"><h5 style='font-size:15px;margin:2px 0 6px'>4-3. iDeCoの節税効果を具体的に計算する</h5>
+<p><b>iDeCo所得控除シミュレーション（試算例）</b></p>
+<ul><li>毎月の掛金：30,000円</li><li>仮定する所得税・住民税の合計限界税率：30%（参考区分：15% / 20% / 30% / 40%）</li><li>年間拠出額：360,000円</li><li>年間の税負担軽減額：108,000円</li></ul>
+<p>※概算例です。税率は一定と仮定し、復興特別所得税、所得控除の適用状況、受取時の税負担、手数料は考慮していません。実際の拠出上限は加入区分によって異なります。</p>
+<p>例えば毎月3万円を拠出し、合計限界税率が30%なら、年間の税負担軽減額は概算で10万8,000円です。<br>ただし、所得税を納めていない人などは、所得控除によるメリットが小さい、または生じないことがあります。</p></div>
+<div class="notes-src" id="notes-ch4-ideco-exit"><h5 style='font-size:15px;margin:2px 0 6px'>4-4. iDeCoの落とし穴：受取時の税金</h5>
+<p>iDeCoは「完全非課税」と説明してはいけません。<br>掛金は所得控除、運用益は非課税ですが、老後に受け取る際には税金の計算が必要です。<br>一時金で受け取れば退職所得控除、年金形式で受け取れば公的年金等控除の対象となる場合があります。<br>特に会社の退職金が多い人は、iDeCoの受取時期や方法によって税負担が変わる可能性があります。</p>
+<p><b>講義での結論</b>：<br>老後まで使わない資金で、所得控除の効果が十分ある人にはiDeCoが有力です。一方、教育費や住宅費など将来使う可能性のある資金は、引き出しやすいNISAの方が適している場合があります。</p></div>
+<div class="notes-src" id="notes-ch5-kodomo-nisa"><p>## 第5章：こどもNISAと家族の資産形成（30分）</p>
+<p>この章は、本日の講義で特に時間をかけたい部分です。</p>
+<h5 style='font-size:15px;margin:2px 0 6px'>5-1. 2027年に始まるこどもNISAとは</h5>
+<p>2027年1月から、未成年者向けの新しい非課税投資制度が始まります。<br>正式には、NISAのつみたて投資枠を0〜17歳にも広げる仕組みです。金融庁の2026年度税制改正資料と証券会社の制度案内で確認できます。</p>
+<p><b>こどもNISAの制度概要</b></p>
+<ul><li>年間投資上限：60万円</li><li>非課税保有限度額：600万円</li><li>対象年齢：0〜17歳</li><li>投資対象：長期・積立・分散投資に適した一定の投資信託</li><li>非課税保有期間：無期限</li><li>払出し：原則制限あり。12歳以降は子の同意など所定の条件で可能</li><li>18歳以降：成人NISAへ移行</li></ul>
+<h5 style='font-size:15px;margin:2px 0 6px'>5-2. 旧ジュニアNISAとの違い</h5>
+<p>旧ジュニアNISAは2023年末で新規投資が終了しました。<br>新しいこどもNISAでは、非課税期間が無期限となり、12歳以降は教育費や生活費など子どものために使う場合に、一定条件で払い出せる仕組みになっています。<br>ただし、親が自由に引き出せる口座ではありません。<br>子どもの資産として管理し、子どもの将来のために使うことが基本です。</p></div>
+<div class="notes-src" id="notes-ch5-compound"><h5 style='font-size:15px;margin:2px 0 6px'>5-3. こどもNISAの複利効果</h5>
+<p>0歳から毎月5万円を10年間積み立て、その後18歳まで運用した場合の試算です。</p>
+<p><b>元本600万円｜18歳時点の試算</b><br>| 想定利回り | 18歳時点の資産額 |<br>| :--- | :--- |<br>| 年率0% | 600万円 |<br>| 年率3% | 913万円 |<br>| 年率5% | 1,204万円 |<br>| 年率7% | 1,590万円 |</p>
+<p>※月末積立、月次複利による概算。利回りは一定と仮定。実際の運用成果は変動し、元本割れもあります。</p>
+<p>この例では、年率5%で運用できたと仮定すると、元本600万円が18歳時点で約1,200万円になる計算です。<br>ただし、年率5%は保証される利回りではありません。教育費として使う時期が近づいたら、必要な金額を現金などの価格変動が小さい資産へ移すことも検討します。</p></div>
+<div class="notes-src" id="notes-ch5-checklist"><h5 style='font-size:15px;margin:2px 0 6px'>5-4. こどもNISAは本当に活用するべきか</h5>
+<p>次のような家庭には、積極的に検討する価値があると考えられます。</p>
+<ul><li>子どもがまだ小さく、長期運用できる家庭</li><li>親自身の生活防衛資金と老後資金を確保できている家庭</li><li>教育費の一部を長期的に準備したい家庭</li><li>子どもに投資や経済の仕組みを教えたい家庭</li></ul>
+<p>一方、数年以内に使う教育費をすべて株式投資に回すことはおすすめしません。<br>また、親や祖父母から子どもへ資金を移す場合には、贈与税の問題もあります。NISA口座への入金そのものが贈与税を免除するわけではありません。</p>
+<h5 style='font-size:15px;margin:2px 0 6px'>5-5. 子どもが18歳になったらどうなるのか</h5>
+<p>こどもNISAの資産は成人NISAへ移行し、成人向けの年間投資上限が適用されます。<br>ここでは、未成年期に形成した資産と成人後の新規投資枠を区別して説明することが重要です。<br>成人後にどれだけ新たに投資できるかは、制度上の非課税保有限度額と既存保有額を踏まえて確認します。<br>将来の口座移行手続きや金融機関ごとの取扱いについても、実際の利用時点で最新の案内を確認するよう伝えましょう。</p></div>
+<div class="notes-src" id="notes-ch6-lifecycle"><p>## 第6章：新NISA・iDeCo・こどもNISAをどう使い分けるか（20分）</p>
+<p>最後は、会員の皆さんが自分の状況に当てはめて考えられるよう、具体例を使って説明します。</p>
+<h5 style='font-size:15px;margin:2px 0 6px'>6-1. 年代・家族構成別の資産形成戦略</h5>
+<p>| 会員の状況 | 検討したい活用方法 |<br>| :--- | :--- |<br>| 20〜30代の独身者 | 新NISAを中心に長期積立。所得や余裕資金に応じてiDeCoを併用 |<br>| 30〜40代の子育て世帯 | 教育費の現金確保、親のNISA、こどもNISAを組み合わせる |<br>| 40〜50代の高所得者 | iDeCoの所得控除とNISAの流動性を比較 |<br>| 50〜60代 | 老後資金の不足額を確認し、受取時の税金も考慮 |<br>| 60代以降 | 取り崩し計画と資産保全を重視。iDeCoの加入要件も確認 |</p></div>
+<div class="notes-src" id="notes-ch6-model-100k"><h5 style='font-size:15px;margin:2px 0 6px'>6-2. 毎月10万円を投資できる家庭の例</h5>
+<p>例えば、40代の会社員で子どもが1人いる家庭を想定します。</p>
+<p><b>家族の資産形成モデル（月10万円）</b></p>
+<ul><li>親の新NISA：5万円</li><li>親のiDeCo：2万円</li><li>こどもNISA：3万円</li><li>年間積立合計：120万円</li></ul>
+<p>※教育用の配分例です。iDeCoの拠出上限、教育費、家計の余裕、親子間の贈与などを確認したうえで調整します。</p>
+<p>この家庭で大切なのは、税制優遇を最大限利用すること自体ではありません。<br>教育費、老後資金、生活防衛資金をそれぞれ必要な時期に使える状態にしておくことです。</p></div>
+<div class="notes-src" id="notes-ch6-qa"><h5 style='font-size:15px;margin:2px 0 6px'>6-3. 会員から想定される質問と回答</h5>
+<ul><li><b>Q1. 新NISAとiDeCoはどちらを優先するべきですか？</b></li></ul>
+<p>老後まで使わない資金で、所得控除の効果が大きい人はiDeCoが有力です。一方、途中で使う可能性がある資金は新NISAが適している場合があります。併用も可能です。</p>
+<ul><li><b>Q2. 今のような株価暴落時でも積立を続けるべきですか？</b></li></ul>
+<p>長期の分散積立で、生活資金に支障がなく、投資方針が変わっていないなら、相場の下落だけを理由に積立を中止する必要はありません。ただし、リスクを取りすぎている場合は見直しが必要です。</p>
+<ul><li><b>Q3. こどもNISAは満額の月5万円を積み立てるべきですか？</b></li></ul>
+<p>満額にこだわる必要はありません。月5,000円や1万円でも長期積立の意味はあります。親自身の老後資金や生活費を犠牲にしないことが優先です。</p>
+<ul><li><b>Q4. iDeCoは60歳を超えても使えるようになりますか？</b></li></ul>
+<p>2026年12月から、一定の要件を満たす人は70歳未満まで拠出可能になります。ただし、加入履歴や年金受給状況などの条件があるため、個別確認が必要です。</p>
+<ul><li><b>Q5. こどもNISAで個別株を購入できますか？</b></li></ul>
+<p>こどもNISAの対象は、長期・積立・分散投資に適した一定の投資信託です。成人NISAの成長投資枠と同じように個別株を自由に購入する制度ではありません。</p></div>
+<div class="notes-src" id="notes-summary"><p>## 本日の講義で最も伝えてほしい結論<br>最後の5分は、次のメッセージで締めくくることをおすすめします。</p>
+<p>&gt; 2027年の株式市場が上昇するのか、それともさらに下落するのか、正確に予測することは誰にもできません。<br>&gt; しかし、私たちは未来を予測できなくても、未来に備えることはできます。<br>&gt; 国家戦略を理解し、世界情勢を読み、成長産業を見極め、企業価値を分析する。<br>&gt; そして、新NISAやiDeCoなどの制度を正しく活用し、長期的に資産を形成していく。<br>&gt; 未来塾で皆さんに身につけていただきたいのは、まさにこの力です。<br>&gt; 未来塾2.0の講義は残りわずかですが、皆さんの投資人生はこれからも続きます。<br>&gt; 目先の株価に振り回されるのではなく、10年後、20年後を見据えた投資家になっていただきたいと思います。</p>
+<p>## 講師として押さえておきたい公的資料<br>本日の講義では、次の一次資料を根拠として紹介できます。</p>
+<ul><li>[金融庁：2026年度税制改正について](https://www.fsa.go.jp/news/r7/sonota/20251226-2/01.pdf) — こどもNISAの制度概要</li><li>[厚生労働省：2026年12月のiDeCo制度改正](https://www.mhlw.go.jp/web_magazine/column/20261020.html) — 掛金上限・加入年齢・所得控除</li><li>[iDeCo公式：制度改正について](https://www.ideco-koushiki.jp/library/2022kaisei/) — 加入資格と改正内容</li></ul>
+<p>今回の120分は、前半で2027年の投資環境と株価下落への対応を学び、後半で税制優遇制度を使った資産形成を具体化する構成です。<br>特選10銘柄の発表を行わなくても、会員の皆さんが<b>「今後どのように投資を続けていけばよいか」</b>を考えるための、実践的な講義にできます。</p></div>
+
+<script>
+/* ===== 【骨組み】書き換えない。案件ごとの仕掛けは、下の「案件ごとの仕掛け」の script に書く ===== */
+(function(){
+  const stage=document.getElementById('stage');
+  const slides=[...document.querySelectorAll('.slide')];
+  const total=slides.length;
+  let cur=0;
+  const hooks={enter:[],step:[]};
+  function fire(ev,s,n){hooks[ev].forEach(f=>{try{f(s,n)}catch(e){console.error('deck hook error: '+e.message)}})}
+  const mq=matchMedia('(max-width: 820px) and (orientation: portrait)');
+  function fitWide(s){
+    s.querySelectorAll('.fitw').forEach(el=>{
+      el.style.zoom='';
+      if(!mq.matches)return;
+      const p=el.parentElement,cs=getComputedStyle(p);
+      const avail=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+      if(el.scrollWidth>avail+1)el.style.zoom=(avail/el.scrollWidth).toFixed(3);
+    });
+  }
+  function fit(){
+    document.documentElement.classList.toggle('mobile',mq.matches);
+    if(mq.matches){stage.style.transform=''}
+    else{const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform='scale('+s+')'}
+    if(slides[cur])fitWide(slides[cur]);
+  }
+  if(mq.addEventListener)mq.addEventListener('change',fit);
+  addEventListener('resize',fit);
+
+  // 足（表紙以外）。文字は body の data-foot
+  const foot=document.body.dataset.foot||'';
+  slides.forEach((s,i)=>{
+    if(i===0)return;
+    const f=document.createElement('div');f.className='ft';
+    const a=document.createElement('span');a.textContent=foot;
+    const b=document.createElement('span');b.className='no';b.textContent=String(i+1).padStart(2,'0')+' / '+total;
+    f.appendChild(a);f.appendChild(b);s.appendChild(f);
+  });
+
+  // 写真: 読めたものだけ写真とクレジットを出す。読めなければグラデーションのまま
+  document.querySelectorAll('[data-photo]').forEach(el=>{
+    const url=el.dataset.photo;if(!url)return;
+    const im=new Image();
+    im.onload=()=>{
+      el.style.backgroundImage='url("'+url+'")';el.classList.add('loaded');
+      if(el.dataset.credit){const c=document.createElement('span');c.className='credit';c.textContent=el.dataset.credit;el.parentNode.appendChild(c)}
+    };
+    im.onerror=()=>el.classList.add('nophoto');
+    im.src=url;
+  });
+
+  function setStep(s,n){
+    const max=+s.dataset.steps||0;
+    n=Math.max(0,Math.min(max,n));
+    s.dataset.cur=n;
+    s.querySelectorAll('[data-s]').forEach(el=>{el.classList.toggle('on',+el.dataset.s<=n);el.classList.toggle('now',+el.dataset.s===n)});
+    s.querySelectorAll('[data-until]').forEach(el=>el.classList.toggle('gone',n>=+el.dataset.until));
+    s.querySelectorAll('[data-dim]').forEach(el=>el.classList.toggle('dim',n>=+el.dataset.dim));
+    for(let k=1;k<=max;k++)s.classList.toggle('s'+k,k<=n);
+    fire('step',s,n);
+  }
+  function step(s){
+    const max=+s.dataset.steps||0,n=+s.dataset.cur||0;
+    if(n<max){setStep(s,n+1);return true}
+    return false;
+  }
+  function go(i){
+    i=Math.max(0,Math.min(total-1,i));
+    slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.toggle('prev',k<i)});
+    cur=i;
+    document.getElementById('progress').style.width=((i+1)/total*100)+'%';
+    const src=document.getElementById('notes-'+slides[i].dataset.n);
+    document.getElementById('notesBody').innerHTML=src?src.innerHTML:'';
+    document.getElementById('notesHead').textContent='台本　'+(i+1)+' / '+total;
+    setStep(slides[i],0);
+    onEnter(slides[i]);
+    fitWide(slides[i]);
+    if(mq.matches)window.scrollTo(0,0);
+    try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+  }
+  function next(){if(step(slides[cur]))return;go(cur+1)}
+  function prev(){go(cur-1)}
+  document.getElementById('bNext').onclick=next;
+  document.getElementById('bPrev').onclick=prev;
+  let tx=null,ty=null;
+  addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY},{passive:true});
+  addEventListener('touchend',e=>{if(tx===null)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;tx=null;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5&&!e.target.closest('input')){dx<0?go(cur+1):go(cur-1)}},{passive:true});
+  const notes=document.getElementById('notes');
+  document.getElementById('bNotes').onclick=()=>notes.classList.toggle('show');
+  function full(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+  document.getElementById('bFull').onclick=full;
+  addEventListener('keydown',e=>{
+    if(e.target.tagName==='INPUT'){if(e.key==='Escape')e.target.blur();if(!['PageDown','PageUp'].includes(e.key))return;}
+    if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+    else if(e.key==='n'||e.key==='N')notes.classList.toggle('show');
+    else if(e.key==='f'||e.key==='F')full();
+    else if(e.key==='Home')go(0);
+    else if(e.key==='End')go(total-1);
+  });
+  document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>step(b.closest('.slide')));
+  document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>setStep(b.closest('.slide'),0));
+  document.querySelectorAll('.fs').forEach(el=>el.onclick=()=>step(el.closest('.slide')));
+
+  function onEnter(s){
+    s.querySelectorAll('.count').forEach(el=>{
+      const to=parseFloat(el.dataset.to),dec=+el.dataset.dec||0,t0=performance.now(),d=1300;
+      (function tick(t){const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=(to*e).toFixed(dec);if(p<1)requestAnimationFrame(tick)})(t0);
+    });
+    fire('enter',s,0);
+  }
+
+  // 案件ごとの仕掛けと検査の道具が使う口
+  window.deck={
+    go:go,next:next,prev:prev,total:total,slides:slides,
+    setStep:n=>setStep(slides[cur],n),
+    get cur(){return cur},
+    on:(ev,f)=>{if(hooks[ev])hooks[ev].push(f)},
+    version:'skeleton v1.3'
+  };
+  setTimeout(()=>document.getElementById('help').classList.add('hide'),6000);
+  // 最初の表示は、下の「案件ごとの仕掛け」が読まれたあとに行う
+  addEventListener('DOMContentLoaded',()=>{fit();const h=parseInt(location.hash.slice(1));go(h>0?h-1:0)});
+})();
+</script>
+<script>
+/* ===== 案件ごとの仕掛け（シミュレーター・切り替えボタンなど）はここに書く =====
+   決まり: 要素を取ったら、必ず「あるときだけ動かす」形にする（無い要素で止めない）。
+   例:
+   deck.on('enter',function(s){            // ページを開いたとき
+     const bar=s.querySelector('#myBar'); if(!bar)return;
+     bar.style.width='60%';
+   });
+   deck.on('step',function(s,n){           // 段階が変わったとき（n は今の段階）
+     const btn=s.querySelector('#myBtn'); if(btn)btn.textContent=n>=2?'戻す':'進める';
+   });
+*/
+</script>
+</body>
+</html>
