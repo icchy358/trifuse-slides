@@ -1,0 +1,786 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI相場のこの2週間で、何が起きたのか</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+
+/* ===== TriFuse brand tokens (05_ブランド資産/build_template.py の実測値) ===== */
+:root{
+  --navy:#0F1B2D; --ink:#16233A; --ink2:#5A6B82; --paper:#F7F9FC; --white:#FFFFFF;
+  --sky:#65CCFE; --muted:#8A9AB0; --rule:#D8DFE8;
+  --b1:#2B5FA8; --b2:#65CCFE; --b3:#40B69A; --b4:#82D548; --b5:#FEDA37; --b6:#F88039;
+  --warn:#F88039; --warnT:#B5500F; --safe:#2B5FA8; --ok:#2E9A7F; --okT:#1F7A63;
+  --brand:linear-gradient(90deg,#2B5FA8,#65CCFE,#40B69A,#82D548,#FEDA37,#F88039);
+  --font:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --mono:"Roboto Mono",ui-monospace,monospace;
+  --bg:var(--paper); --card:#FFFFFF; --cardline:var(--rule);
+}
+.theme-photo{--bg:#FFFFFF; --card:#F7F9FC}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#E9EDF3;color:var(--ink);font-family:var(--font);overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+.theme-trifuse .only-b{display:none!important}
+.theme-photo .only-a{display:none!important}
+
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1920px;height:1080px;position:relative;transform-origin:center center;background:var(--bg);overflow:hidden;box-shadow:0 15px 75px rgba(15,27,45,.18)}
+.slide{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease;transform:translateX(39px)}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+.slide.prev{transform:translateX(-39px)}
+
+/* ----- header band ----- */
+.hd{position:absolute;left:0;top:0;right:0;height:156px;background:var(--navy);color:#fff;padding:0 84px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;isolation:isolate}
+.hd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;background:var(--brand)}
+.hd .chap{font-size:22.5px;font-weight:700;color:var(--sky);letter-spacing:.12em;margin-bottom:6px}
+.hd h2{font-size:46.5px;font-weight:900;line-height:1.25;letter-spacing:.01em}
+.hd .hbg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:-2}
+.hd .hbg.mono{filter:grayscale(1) contrast(1.1)}
+.theme-photo .hd{background:linear-gradient(100deg,#0F1B2D,#2B5FA8)}
+.theme-photo .hd .hbg+.shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,27,45,.92) 0%,rgba(15,27,45,.78) 45%,rgba(15,27,45,.35) 100%)}
+.credit{position:absolute;right:21px;bottom:15px;font-size:15px;color:rgba(255,255,255,.7);letter-spacing:.02em;z-index:3}
+.body{position:absolute;left:84px;right:84px;top:192px;bottom:87px}
+.ft{position:absolute;left:0;right:0;bottom:0;height:66px;border-top:1.5px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding:0 84px;font-size:18px;color:var(--muted);background:var(--bg)}
+.ft .no{font-family:var(--mono)}
+
+/* ----- common parts ----- */
+.card{background:var(--card);border:1.5px solid var(--cardline);border-radius:21px;padding:27px 30px}
+.theme-trifuse .card{box-shadow:0 3px 15px rgba(15,27,45,.05)}
+.lead{font-size:25.5px;color:var(--ink2);line-height:1.75}
+.hl{color:var(--safe);font-weight:900}
+.wt{color:var(--warnT);font-weight:900}
+.okt{color:var(--okT);font-weight:900}
+.mono{font-family:var(--mono)}
+.t3{font-size:28.5px;font-weight:900;margin-bottom:12px;display:flex;align-items:center;gap:15px}
+.tag{display:inline-block;font-size:19.5px;font-weight:700;padding:4.5px 15px;border-radius:45px;background:#EAF4FF;color:var(--safe)}
+.tag.w{background:#FFF1E6;color:var(--warnT)}
+.tag.g{background:#E7F6F1;color:var(--okT)}
+.row{display:flex;gap:27px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:27px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:21px}
+.fade{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.slide.active .fade{opacity:1;transform:none}
+.slide.active .d1{transition-delay:.1s}.slide.active .d2{transition-delay:.25s}.slide.active .d3{transition-delay:.4s}
+.slide.active .d4{transition-delay:.55s}.slide.active .d5{transition-delay:.7s}.slide.active .d6{transition-delay:.85s}
+.ico{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible;flex:none}
+.btn{background:#fff;color:var(--ink);border:2.25px solid var(--rule);border-radius:12px;padding:10.5px 21px;font-size:21px;font-weight:700}
+.btn:hover{border-color:var(--safe)}
+.btn.pr{background:var(--safe);color:#fff;border-color:var(--safe)}
+.hint{font-size:18px;color:var(--muted)}
+.quote{border-left:7.5px solid var(--safe);background:var(--card);border-radius:0 18px 18px 0;padding:21px 30px;font-size:27px;font-weight:700;line-height:1.7}
+.theme-trifuse .quote{background:#fff}
+
+/* step flows (advance with →) */
+.flow{display:flex;align-items:stretch}
+.fs{flex:1;background:var(--card);border:2.25px solid var(--cardline);border-radius:18px;padding:18px 15px;text-align:center;font-size:24px;font-weight:700;line-height:1.5;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:.32;transform:scale(.96);transition:all .45s ease;min-height:198px}
+.fs .n{font-family:var(--mono);font-size:18px;color:var(--muted);margin-bottom:6px}
+.fs .ico{width:51px;height:51px;color:var(--muted);margin-bottom:9px;transition:color .4s}
+.fs.on{opacity:1;transform:none;border-color:var(--c,var(--safe));box-shadow:0 12px 36px -18px var(--c,var(--safe))}
+.fs.on .ico,.fs.on .n{color:var(--c,var(--safe))}
+.fs.last.on{background:color-mix(in srgb,var(--c,var(--safe)) 12%,#fff)}
+.fa{width:42px;display:flex;align-items:center;justify-content:center;color:var(--rule);font-size:30px;transition:color .4s}
+.fa.on{color:var(--c,var(--safe))}
+.stepbar{display:flex;align-items:center;gap:15px;margin-bottom:15px}
+
+
+
+/* ===== chrome ===== */
+#progress{position:absolute;left:0;top:0;height:6px;background:var(--sky);transition:width .4s ease;z-index:20}
+#nav{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;z-index:50;opacity:.3;transition:opacity .3s}
+#nav:hover{opacity:1}
+#nav button{background:#fff;color:var(--ink);border:1px solid var(--rule);border-radius:8px;width:40px;height:34px;font-size:14px}
+#nav button.wide{width:auto;padding:0 12px;font-size:13px}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:rgba(255,255,255,.98);border-top:4px solid var(--sky);padding:16px 32px 60px;font-size:16px;line-height:1.95;color:var(--ink);transform:translateY(100%);transition:transform .35s ease;z-index:40;box-shadow:0 -10px 30px rgba(15,27,45,.12)}
+#notes.show{transform:none}
+#notes h4{font-size:13px;color:var(--safe);letter-spacing:.12em;margin-bottom:6px}
+#notes p{margin-bottom:8px}
+#notes .dir{display:block;color:var(--warnT);font-size:14px;background:#FFF5EC;border-radius:6px;padding:2px 10px;margin:6px 0}
+#notes ul,#notes ol{margin:4px 0 10px 1.6em}
+#help{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;font-size:12px;color:var(--ink2);z-index:50;transition:opacity .6s;background:rgba(255,255,255,.9);padding:4px 10px;border-radius:6px}
+#help.hide{opacity:0;pointer-events:none}
+.notes-src{display:none}
+/* ===== smartphone (portrait): reflow each slide into a vertical scrolling page ===== */
+.mobile,.mobile body{height:auto;overflow:auto}
+.mobile #viewport{position:static;display:block}
+.mobile #stage{width:100%;height:auto;min-height:100vh;transform:none!important;box-shadow:none;overflow:visible}
+.mobile .slide{position:relative;inset:auto;display:none;transform:none;transition:none;opacity:1;padding-bottom:138px}
+.mobile .slide.active{display:block}
+.mobile .hd{position:relative;height:auto;padding:24px 24px 27px}
+.mobile .hd h2{font-size:31.5px}
+.mobile .hd .chap{font-size:18px}
+.mobile .body{position:relative;left:auto;right:auto;top:auto;bottom:auto;padding:24px 21px 12px;display:flex!important;flex-direction:column;gap:21px!important}
+.mobile .body>*{margin-top:0!important;margin-bottom:0!important}
+.mobile .ft{position:relative;height:auto;padding:18px 21px;font-size:16.5px;gap:12px}
+.mobile .g2,.mobile .g3,.mobile .sim,.mobile .sale,.mobile .waves,.mobile .checks,.mobile .pillars,.mobile .drop2,.mobile .lamps{grid-template-columns:1fr!important}
+.mobile .g4{grid-template-columns:1fr 1fr}
+.mobile .row,.mobile .crises{flex-direction:column}
+.mobile .card{padding:21px}
+.mobile .lead,.mobile p{font-size:22.5px!important}
+.mobile .quote{font-size:24px!important}
+.mobile .t3{font-size:25.5px}
+.mobile svg:not(.ico){max-width:100%;height:auto!important}
+/* step flows stack vertically */
+.mobile .flow{flex-direction:column;gap:3px}
+.mobile .fs{min-height:0;flex-direction:row;gap:15px;text-align:left;justify-content:flex-start;padding:15px 18px;font-size:22.5px}
+.mobile .fs br{display:none}
+.mobile .fs .ico{margin:0;width:45px;height:45px}
+.mobile .fs .n{margin:0;min-width:72px}
+.mobile .fa{width:auto;height:24px;transform:rotate(90deg);font-size:21px}
+.mobile .stepbar{flex-wrap:wrap}
+.mobile .dominos{margin-left:0}
+.mobile .landing{flex-basis:100%;margin:6px 0 0;height:90px}
+/* cover */
+.mobile .cover{position:relative;inset:auto;padding-bottom:30px}
+.mobile .cover-photos{position:relative;height:300px}
+.mobile .cover-vs{top:105px;width:69px;height:69px;font-size:22.5px}
+.mobile .cover-text{position:relative!important;left:auto!important;right:auto!important;top:auto!important;width:auto!important;padding:33px 27px 15px;gap:18px!important}
+.mobile .cover h1{font-size:45px!important}
+.mobile .cover .sub{font-size:22.5px!important}
+.mobile .cover-ill{position:relative;right:auto;top:auto;display:block;width:calc(100% - 54px);height:auto;margin:9px 27px 0}
+.mobile .cover .brandbar{position:relative;margin-top:27px}
+.mobile .cph .lbl{font-size:19.5px;left:15px;bottom:15px}
+
+.mobile #progress{position:fixed}
+.mobile #nav{opacity:1;left:0;right:0;bottom:0;justify-content:center;gap:10px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--rule)}
+.mobile #nav button{height:44px;width:64px;font-size:17px}
+.mobile #nav button.wide{width:auto;padding:0 18px;font-size:15px}
+.mobile #bFull{display:none}
+.mobile #notes{max-height:60vh;padding:14px 16px 90px;font-size:15px;z-index:60}
+.mobile #help{display:none}
+
+
+/* ===== F1 live-slides 共通（oil100 の部品に足した分） ===== */
+.hd{background:linear-gradient(100deg,#0F1B2D,#2B5FA8)}
+.hd .num{position:absolute;right:84px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:66px;font-weight:700;color:rgba(255,255,255,.14)}
+.ft{justify-content:space-between}
+.ex{font-size:18px;font-weight:700;color:var(--ink2);background:#EEF2F7;border-radius:6px;padding:1.5px 9px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+svg .ex-t{font-size:18px;fill:#5A6B82;font-family:var(--font)}
+.big{font-family:var(--mono);font-weight:700;color:var(--safe);font-size:69px;line-height:1.1}
+.big small{font-family:var(--font);font-size:27px;color:var(--ink2);margin-left:6px}
+.big.w{color:var(--warnT)}.big.g{color:var(--okT)}
+.kp{display:flex;flex-direction:column;gap:18px}
+.kp .card h4{font-size:25.5px;margin-bottom:6px}
+.kp .card p{font-size:22.5px;color:var(--ink2);line-height:1.65}
+.stepbar{display:flex;align-items:center;gap:15px}
+.swap{position:relative}
+.swap>*{transition:opacity .45s ease}
+svg text{font-family:var(--font)}
+svg .mono{font-family:var(--mono)}
+.grow{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.grow.on,.slide.active .grow.g0{transform:scaleY(1)}
+.slide.active .grow.g0{transition-delay:.3s}
+svg .sv{transition:opacity .5s ease}
+.gone{transition:opacity .5s ease}
+.note{font-size:19.5px;color:var(--ink2);line-height:1.6}
+.pill{display:inline-flex;align-items:center;gap:9px;font-size:21px;font-weight:900;padding:7.5px 18px;border-radius:45px;background:#EAF4FF;color:var(--safe)}
+.pill.w{background:#FFF1E6;color:var(--warnT)}
+.pill.g{background:#E7F6F1;color:var(--okT)}
+.vs-row{display:grid;grid-template-columns:1fr 1fr;gap:21px}
+.keymsg{text-align:center;font-size:39px;font-weight:900;line-height:1.5;padding:27px;border-radius:21px;background:linear-gradient(90deg,#EAF4FF,#FFF3E3)}
+.keymsg::after{content:"";display:block;width:330px;height:9px;margin:15px auto 0;border-radius:4.5px;background:var(--brand)}
+
+/* ===== 表紙（目次つき） ===== */
+.cover{position:absolute;inset:0;background:linear-gradient(90deg,#EAF4FF,#FFF3E3)}
+.cover .brandbar{position:absolute;left:0;right:0;bottom:0;height:21px;background:var(--brand)}
+.cover-text{position:absolute;left:96px;top:96px;width:960px;display:flex;flex-direction:column;gap:24px}
+.cover .kicker{font-size:22.5px;color:var(--ink2);font-weight:700;letter-spacing:.06em}
+.cover h1{font-size:69px;font-weight:900;line-height:1.25;color:var(--ink)}
+.cover h1 .hl2{color:var(--safe)}
+.cover h1 small{display:block;font-size:33px;color:var(--ink2);font-weight:700;margin-bottom:9px}
+.cover .sub{font-size:25.5px;color:var(--ink2);line-height:1.75;font-weight:500}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin-top:6px}
+.toc button{display:flex;gap:15px;align-items:center;text-align:left;background:#fff;border:1.5px solid var(--rule);border-radius:15px;padding:12px 18px;font-size:21px;font-weight:700;color:var(--ink);line-height:1.4}
+.toc button:hover{border-color:var(--safe)}
+.toc button .n{font-family:var(--mono);color:var(--safe);font-size:19.5px;min-width:30px}
+.cover .start{align-self:flex-start;margin-top:9px;font-size:24px;padding:15px 33px}
+.cover-ill{position:absolute;right:84px;top:144px;width:690px;height:750px}
+
+/* ===== スマホ縦向き ===== */
+.mobile .cover{position:relative;inset:auto;padding-bottom:36px}
+.mobile .cover-text{position:relative;left:auto;top:auto;width:auto;padding:33px 24px 9px}
+.mobile .cover h1{font-size:42px}
+.mobile .cover h1 small{font-size:24px}
+.mobile .cover .sub{font-size:22.5px}
+.mobile .toc{grid-template-columns:1fr}
+.mobile .cover-ill{position:relative;right:auto;top:auto;display:block;width:calc(100% - 48px);height:auto;margin:12px 24px 0}
+.mobile .cover .brandbar{position:relative;margin-top:27px}
+.mobile .hd .num{display:none}
+.mobile .big{font-size:51px}
+.mobile .vs-row{grid-template-columns:1fr}
+.mobile .keymsg{font-size:28.5px;padding:21px}
+.mobile .g2,.mobile .g3{grid-template-columns:1fr!important}
+.mobile .row{flex-direction:column}
+.mobile .card{padding:21px}
+.mobile .lead,.mobile p{font-size:22.5px!important}
+.mobile .t3{font-size:25.5px}
+.mobile svg:not(.ico){max-width:100%;height:auto!important}
+.mobile .stepbar{flex-wrap:wrap}
+.mobile .flow{flex-direction:column;gap:3px}
+.mobile .fs{min-height:0;flex-direction:row;gap:15px;text-align:left;justify-content:flex-start;padding:15px 18px;font-size:22.5px}
+.mobile .fs br{display:none}
+.mobile .fs .ico{margin:0;width:45px;height:45px}
+.mobile .fs .n{margin:0;min-width:72px}
+.mobile .fa{width:auto;height:24px;transform:rotate(90deg);font-size:21px}
+.mobile .ft span:first-child{display:none}
+.sv{opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease}
+.sv.on{opacity:1;transform:none}
+svg .sv{transform:none}
+.swap{display:grid}
+.swap>*{grid-area:1/1}
+.ft{padding-right:510px}
+.mobile .ft{padding-right:21px}
+#notes:not(.show){visibility:hidden}
+
+/* ===== v4.0：表紙の見出しを1行に（点検の道具：1ページ1つの .head・1行） ===== */
+.cover .cover-q{font-size:33px;color:var(--ink2);font-weight:700;margin-bottom:-15px}
+.cover h1.head{font-size:48px;white-space:nowrap}
+.mobile .cover h1.head{white-space:normal}
+.mobile .cover .cover-q{font-size:24px}
+/* ===== v4.0：台紙は 1920x1080 で組む（build.py が px を 1.5 倍にする）。スマホでは台紙を 2/3 に縮めて元の大きさに戻す ===== */
+.mobile #stage{zoom:calc(2/3);min-height:150vh}
+/* 台紙は縮めない（#viewport は flex。画面が 1920 より狭いと、台紙の幅が画面の幅まで縮んでしまう） */
+#stage{flex:none}
+
+/* ===== F1-10 だけの部品 ===== */
+/* 線を段階ごとに描く（長さ1400まで描き切る） */
+.drawline{stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.4s ease}
+.drawline.on,.slide.active .drawline.g0{stroke-dashoffset:0}
+.slide.active .drawline.g0{transition:stroke-dashoffset 2.2s ease .4s}
+/* 横向きに伸びる棒 */
+.growx{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.growx.on,.slide.active .growx.g0{transform:scaleX(1)}
+/* 流れ図は、まだの段階を薄く見せずに隠す（段階ごとにフェードイン） */
+.fs:not(.on),.fa:not(.on){opacity:0}
+.fa.on{opacity:1}
+/* 72の法則：答えが出たら「？」を消す */
+.q6{transition:opacity .4s ease}
+.slide.s4 .q6{opacity:0}
+.mobile .keymsg{font-size:25.5px!important}
+.sumb .kp .card h4{font-size:30px}
+.sumb .kp .card p{font-size:25.5px;line-height:1.8}
+.sumb .note{font-size:21px;line-height:1.75}
+.sumb>.card h4{font-size:27px!important}
+.mobile .r72{grid-template-columns:93px 1fr 114px!important;gap:15px!important;padding:24px 21px!important}
+.mobile .r72 .big{font-size:42px!important}
+/* ===== v3.0：橋渡しの1行（前で分かったこと → ここで見ること） ===== */
+.bridge{position:absolute;left:84px;right:84px;top:168px;margin:0;display:flex;align-items:center;gap:12px;font-size:22.5px;font-weight:700;color:var(--ink);line-height:1.4;white-space:nowrap}
+.bridge .bk{font-size:18px;font-weight:700;color:#5A6B82;background:#EEF2F7;border-radius:6px;padding:3px 12px;flex:none}
+.bridge .bk.now{color:#fff;background:#2B5FA8}
+.bridge .ar{font-style:normal;color:#8A9AB0;padding:0 6px}
+.slide.hasbr .body{top:219px}
+.mobile .bridge{position:static;flex-wrap:wrap;white-space:normal;padding:18px 21px 0;font-size:21px;row-gap:6px}
+/* 問いへの答え */
+.ans{margin:0;display:flex;align-items:center;gap:18px;padding:15px 24px;border-radius:18px;background:#EAF4FF;border:2.25px solid #2B5FA8;font-size:27px;font-weight:900;color:#16233A;line-height:1.4}
+.ans b{flex:none;font-size:19.5px;font-weight:700;color:#fff;background:#2B5FA8;border-radius:6px;padding:4.5px 12px}
+.mobile .ans{font-size:24px}
+.a3{display:flex;gap:21px;align-items:center;padding:18px 27px!important}
+.a3 .no{flex:none;width:51px;height:51px;border-radius:50%;background:#2B5FA8;color:#fff;font-family:var(--mono);font-weight:700;font-size:27px;display:flex;align-items:center;justify-content:center}
+.a3 h4{margin-bottom:3px!important}
+.tight .card{padding:15px 27px}
+.tight .card h4{font-size:24px;margin-bottom:3px}
+.tight .card p{font-size:21.75px;line-height:1.55}
+.tight .note{font-size:19.5px;line-height:1.6}
+.mobile .slide.hasbr .body{top:auto}
+/* ===== S1-01：攻撃の形の表は、スマホでは3列目を隠して折り返す ===== */
+.mobile .atk th:nth-child(3),.mobile .atk td:nth-child(3){display:none}
+.mobile .atk td{white-space:normal!important;padding:15px 12px!important;font-size:22.5px!important}
+.mobile .atk td:first-child{width:62%}
+/* ===== 文字だけのページは字を大きくして余白を埋める ===== */
+.bt .card p{font-size:25.5px!important;line-height:1.8}
+.bt .card h4{font-size:28.5px!important;margin-bottom:9px}
+.bt .card{padding:27px 33px}
+.bt .fs{min-height:255px;font-size:27px}
+.bt .note{font-size:22.5px}
+.bt .atk td{padding:27px 24px!important;font-size:27px!important}
+.mobile .bt .card p{font-size:22.5px!important}
+.mobile .bt .fs{min-height:0;font-size:22.5px}
+.mobile .bt .atk td{padding:15px 12px!important;font-size:22.5px!important}
+.bt.tight .card p{font-size:24px!important;line-height:1.65}
+.bt.tight .fs{min-height:195px;font-size:24px}
+.bt.tight{gap:15px!important}
+/* S1-02 p6：4列表。スマホでは列3（入口の数）を残し、列4（ひとこと）を隠す */
+.mobile .atk4 th:nth-child(3),.mobile .atk4 td:nth-child(3){display:table-cell}
+.mobile .atk4 th:nth-child(4),.mobile .atk4 td:nth-child(4){display:none}
+.mobile .atk4 td:first-child{width:38%}
+.mobile .atk4 td{font-size:21px!important}
+
+
+.m-only{display:none}
+.mobile .m-only{display:block;font-size:22.5px!important;font-weight:700;color:var(--ink)!important;margin-top:10px;line-height:1.6}
+.mobile .card p.big,.mobile .kp .card p.big{font-size:45px!important}
+.kp .card p.big,.card p.big{font-size:66px;line-height:1.1}
+.kp .card p.big.w{color:var(--warnT)}.kp .card p.big.g{color:var(--okT)}
+.kp .card p.big:not(.w):not(.g){color:var(--safe)}
+.mobile .card p.big{font-size:45px}
+.vc{justify-content:center}
+.vc>.stepbar{margin-top:6px}
+.card.fill>svg{width:100%!important;height:auto!important}
+.flow.mini .fs{min-height:120px}
+.habits .card{min-height:210px}
+.habits h4{font-size:34px!important}
+.habits p{font-size:29px!important}
+.vc .keymsg{font-size:44px}
+.sumcards .card{min-height:220px}
+.vc .flow .fs{min-height:190px;font-size:29px}
+#notes .dir{display:block}
+
+.card h4{font-size:30px;margin-bottom:8px;line-height:1.4}
+.card p:not(.big):not(.note){font-size:26px;line-height:1.65;color:var(--ink2)}
+.card .note{font-size:22px;line-height:1.55}
+.kp .card p:not(.big):not(.note){font-size:25px}
+.card .big{margin:4px 0}
+.habits{gap:22px!important}
+.habits .card{display:grid;grid-template-columns:110px 1fr;grid-template-rows:auto 1fr;column-gap:22px;padding:24px 30px}
+.habits .hn{grid-row:1/3;display:flex;flex-direction:column;align-items:center;gap:6px;color:#2B5FA8}
+.habits .hn span{font-family:var(--mono);font-size:44px;font-weight:700}
+.habits .hn .ico{width:64px;height:64px;color:#F88039}
+.habits h4{font-size:32px!important}
+.habits p{font-size:27px!important}
+.sumcards .card h4{font-size:30px!important}
+.sumcards .card .note{font-size:24px}
+.donut{stroke-dashoffset:0}
+.mobile .habits .card{grid-template-columns:70px 1fr;padding:18px}
+.mobile .habits .hn span{font-size:32px}
+.mobile .habits .hn .ico{width:44px;height:44px}
+.wf{fill:#2B5FA8;transition:fill .5s ease}
+.slide.s2 .wf.bad{fill:#F88039}
+.slide.s2 .wf.bad:nth-child(n+40){transition-delay:.15s}
+.meter .needle{transform:translateX(var(--x0));transition:transform 1.4s cubic-bezier(.3,.8,.3,1)}
+.slide.active .meter .needle{transform:translateX(var(--x1))}
+.dot{fill:#D8DFE8;transition:fill .5s ease}
+.slide.s1 .dot.pass{fill:#F88039}
+.dot.ex{fill:#8A9AB0}
+.kp .card h4{font-size:28px}
+.body svg:not(.ico){max-width:100%;height:auto}
+.bt .card h4{font-size:27px!important}
+.bt .card p{font-size:24px!important}
+.flow .fs{min-height:170px;font-size:25px}
+.ver{position:absolute;right:28px;bottom:22px;font-size:16px;color:#8A9AB0;font-family:var(--mono)}
+.mobile .g4{grid-template-columns:1fr!important}
+.mobile .big{font-size:45px}
+.mobile .ans{flex-direction:column;align-items:flex-start;gap:8px}
+</style></head>
+<body class="theme-photo noimg">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-user" viewBox="0 0 64 64"><circle cx="32" cy="18" r="9"/><path d="M14 58c0-13 8-22 18-22s18 9 18 22"/></symbol>
+<symbol id="i-users" viewBox="0 0 64 64"><circle cx="22" cy="20" r="8"/><path d="M6 54c0-11 7-19 16-19s16 8 16 19"/><circle cx="44" cy="22" r="7"/><path d="M36 37c3-2 5-3 8-3 8 0 14 7 14 17"/></symbol>
+<symbol id="i-shop" viewBox="0 0 64 64"><path d="M8 26h48v30H8z"/><path d="M4 26l6-16h44l6 16"/><path d="M26 56V40h12v16"/></symbol>
+<symbol id="i-bank" viewBox="0 0 64 64"><path d="M6 24 32 8l26 16z"/><path d="M12 28v20M24 28v20M40 28v20M52 28v20M6 54h52"/></symbol>
+<symbol id="i-coin" viewBox="0 0 64 64"><ellipse cx="32" cy="18" rx="20" ry="8"/><path d="M12 18v12c0 4 9 8 20 8s20-4 20-8V18"/><path d="M12 30v12c0 4 9 8 20 8s20-4 20-8V30"/></symbol>
+<symbol id="i-chip" viewBox="0 0 64 64"><rect x="16" y="16" width="32" height="32" rx="4"/><rect x="25" y="25" width="14" height="14"/><path d="M24 8v8M32 8v8M40 8v8M24 48v8M32 48v8M40 48v8M8 24h8M8 32h8M8 40h8M48 24h8M48 32h8M48 40h8"/></symbol>
+<symbol id="i-build" viewBox="0 0 64 64"><path d="M10 56V14h26v42M36 26h18v30M6 56h52"/><path d="M17 22h4M27 22h2M17 31h4M27 31h2M17 40h4M27 40h2M43 34h4M43 43h4"/></symbol>
+<symbol id="i-ai" viewBox="0 0 64 64"><rect x="10" y="14" width="44" height="30" rx="5"/><path d="M22 54h20M32 44v10"/><path d="M22 34l5-12 5 12M24 30h6M38 22v12"/></symbol>
+<symbol id="i-paper" viewBox="0 0 64 64"><path d="M14 6h26l12 12v40H14z"/><path d="M40 6v12h12M22 30h22M22 40h22M22 50h14"/></symbol>
+<symbol id="i-shield" viewBox="0 0 64 64"><path d="M32 6l22 8v16c0 14-9 24-22 28C19 54 10 44 10 30V14z"/></symbol>
+<symbol id="i-chart" viewBox="0 0 64 64"><path d="M8 8v48h48"/><path d="M16 40l12-12 10 8 16-18"/></symbol>
+<symbol id="i-news" viewBox="0 0 64 64"><rect x="8" y="10" width="48" height="44" rx="4"/><path d="M16 20h32M16 30h14M16 38h14M16 46h14M36 30h12v16H36z"/></symbol>
+<symbol id="i-vote" viewBox="0 0 64 64"><path d="M10 34h44v22H10z"/><path d="M22 34V8h20v26"/><path d="M27 18l4 4 7-8"/></symbol>
+<symbol id="i-basket" viewBox="0 0 64 64"><path d="M6 24h52l-6 30H12z"/><path d="M20 24l10-16M44 24 34 8"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 64 64"><path d="M8 44a24 24 0 0 1 48 0"/><path d="M32 44l12-14"/><circle cx="32" cy="44" r="3"/></symbol>
+<symbol id="i-scale2" viewBox="0 0 64 64"><path d="M32 8v48M18 56h28M10 18h44"/><path d="M10 18l-7 16h14zM54 18l-7 16h14z"/></symbol>
+<symbol id="i-door" viewBox="0 0 64 64"><path d="M14 58V8h36v50M8 58h48"/><circle cx="42" cy="34" r="2.5"/></symbol>
+</defs></svg>
+<div id="viewport"><div id="stage">
+<div id="progress"></div>
+<section class="slide page" data-n="title">
+<div class="cover"><div class="cover-text">
+ <p class="kicker">TriFuse・未来塾 ｜ 2026年11月のマーケットを数字で読む</p>
+ <p class="cover-q">AI株の急落は、どこから始まったのか</p>
+ <h1 class="head">AI相場のこの2週間で、何が起きたのか</h1>
+ <p class="sub">この2週間に出てきた数字を、報道で1つずつ確かめました。<br>確かめられた数字だけで、急落の始まりと、次に見る数字を追います。</p>
+ <div class="toc">
+  <button data-go="2"><span class="n">1</span>建設費は、稼ぎから借金へ</button>
+  <button data-go="6"><span class="n">2</span>一番弱い借り手</button>
+  <button data-go="8"><span class="n">3</span>貸す側に何が起きているか</button>
+  <button data-go="10"><span class="n">4</span>史上最大の上場</button>
+  <button data-go="14"><span class="n">5</span>プロの気分と政治の動き</button>
+  <button data-go="16"><span class="n">6</span>大げさな見出しの見分け方</button>
+  <button data-go="17"><span class="n">7</span>まとめと、見る3つの数字</button>
+ </div>
+ <button class="btn pr start" data-go="1">はじめる ▶</button>
+</div>
+<svg class="cover-ill" viewBox="0 0 690 700">
+ <g transform="translate(30,330)"><use href="#i-shop" width="150" height="150" class="ico" style="color:#40B69A"/><text x="75" y="185" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">1号店</text></g>
+ <g transform="translate(240,280)"><use href="#i-shop" width="200" height="200" class="ico" style="color:#2B5FA8"/><text x="100" y="235" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">2号店</text></g>
+ <g transform="translate(450,200)"><use href="#i-shop" width="240" height="280" class="ico" style="color:#F88039"/><text x="120" y="315" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">3号店</text></g>
+ <g transform="translate(60,60)"><use href="#i-coin" width="110" height="110" class="ico" style="color:#40B69A"/><text x="55" y="140" text-anchor="middle" font-size="24" fill="#5A6B82">稼ぎ</text></g>
+ <g transform="translate(470,20)"><use href="#i-bank" width="130" height="130" class="ico" style="color:#B5500F"/><text x="65" y="160" text-anchor="middle" font-size="24" fill="#5A6B82">借金</text></g>
+ <path d="M190 120 C 300 60, 380 60, 450 90" fill="none" stroke="#8A9AB0" stroke-width="4" stroke-dasharray="8 8"/>
+</svg>
+<div class="brandbar"></div></div>
+</section>
+<section class="slide page hasbr" data-n="open" data-steps="3">
+<header class="hd"><span class="chap">はじめに</span><h2 class="head">11月5日、ナスダック100は2020年以来で最悪の1日になった</h2><span class="num">02</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>（はじまり）<i class="ar">→</i><span class="bk now">このページ</span>何が起きた日か → 今日の問い</p>
+<div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:30px;align-content:start">
+ <div class="g3" style="grid-column:1/-1">
+  <div class="card fade d1"><p class="note">ナスダックの値下がり（1日）</p><p class="big w">−<span class="count" data-to="5.5" data-dec="1">5.5</span><small>%</small></p></div>
+  <div class="card fade d2"><p class="note">1日で消えた価値</p><p class="big w">約<span class="count" data-to="2.5" data-dec="1">2.5</span><small>兆ドル</small></p></div>
+  <div class="card fade d3"><p class="note">ナスダック100の1日として</p><p class="big">2020<small>年以来で最悪</small></p></div>
+ </div>
+ <div class="card sv" data-s="1"><h4 style="font-size:28px;margin-bottom:12px">そのあと、ネットに並んだ見出し</h4>
+  <div style="display:flex;flex-wrap:wrap;gap:12px"><span class="pill w">AIバブル崩壊</span><span class="pill w">遂に</span><span class="pill w">逃げて</span><span class="pill w">消えました</span></div>
+  <p class="note" style="margin-top:14px">今日は、この2週間に出てきた数字を報道で1つずつ確かめ、確かめられたものだけを持ってきました。</p></div>
+ <div class="card sv" data-s="2" style="border-color:#2B5FA8"><h4 style="font-size:28px;margin-bottom:10px">今日の問い</h4><p style="font-size:30px;font-weight:900;line-height:1.6">AI株の急落は、どこから始まったのか。<br>次に何を見ればいいのか。</p></div>
+ <div class="sv" data-s="3" style="grid-column:1/-1"><p class="ans"><b>たとえ</b>売上で稼いだお金で、2号店、3号店と店を増やしてきた「お店の主人」の話で進めます。</p></div>
+ <div style="grid-column:1/-1"><div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div></div>
+</div></section>
+<section class="slide page hasbr" data-n="story" data-steps="3">
+<header class="hd"><span class="chap">1. 建設費は、稼ぎから借金へ</span><h2 class="head">お店の主人は、建てる速さが稼ぐ速さを追い越した</h2><span class="num">03</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>今日の問い：急落はどこから始まったか<i class="ar">→</i><span class="bk now">このページ</span>たとえのお店で、いま起きていること</p>
+<div class="body" style="display:flex;flex-direction:column;gap:18px">
+ <svg viewBox="0 0 1752 560" width="1752" height="560"><g class="sv" data-s="1"><use href="#i-shop" x="95" y="190" width="110" height="110" class="ico" style="color:#40B69A"/><text x="150" y="340" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">1号店</text></g><g class="sv" data-s="1"><use href="#i-shop" x="455" y="170" width="130" height="130" class="ico" style="color:#40B69A"/><text x="520" y="340" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">2号店</text></g><g class="sv" data-s="2"><use href="#i-shop" x="815" y="150" width="150" height="150" class="ico" style="color:#2B5FA8"/><text x="890" y="340" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">3号店</text></g><g class="sv" data-s="3"><use href="#i-shop" x="1175" y="130" width="170" height="170" class="ico" style="color:#F88039"/><text x="1260" y="340" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">4号店</text></g><g class="sv" data-s="3"><use href="#i-shop" x="1505" y="110" width="190" height="190" class="ico" style="color:#F88039"/><text x="1600" y="340" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">5号店</text></g><g class="sv" data-s="1"><use href="#i-coin" x="290" y="400" width="90" height="90" class="ico" style="color:#40B69A"/><text x="335" y="530" text-anchor="middle" font-size="28" font-weight="900" fill="#1F7A63">売上で稼いだお金で建てる</text></g><g class="sv" data-s="2"><rect x="700" y="400" width="420" height="120" rx="18" fill="#FFF1E6"/><text x="910" y="450" text-anchor="middle" font-size="28" font-weight="900" fill="#B5500F">建てる速さが</text><text x="910" y="495" text-anchor="middle" font-size="28" font-weight="900" fill="#B5500F">稼ぐ速さを追い越した</text></g><g class="sv" data-s="3"><use href="#i-bank" x="1230" y="395" width="90" height="90" class="ico" style="color:#B5500F"/><use href="#i-users" x="1360" y="395" width="90" height="90" class="ico" style="color:#B5500F"/><text x="1400" y="530" text-anchor="middle" font-size="28" font-weight="900" fill="#B5500F">銀行のローンと出資者のお金で埋める</text></g><line x1="60" y1="300" x2="1700" y2="300" stroke="#D8DFE8" stroke-width="3"/></svg>
+ <div class="g4 sv" data-s="3">
+  <div class="card"><p class="note">主人</p><p style="font-size:26px;font-weight:900">巨大IT企業</p></div>
+  <div class="card"><p class="note">新しい店</p><p style="font-size:26px;font-weight:900">AI のデータセンター</p></div>
+  <div class="card"><p class="note">銀行のローン</p><p style="font-size:26px;font-weight:900">社債（借金）</p></div>
+  <div class="card"><p class="note">出資者のお金</p><p style="font-size:26px;font-weight:900">新しく売った株</p></div>
+ </div>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+</div></section>
+<section class="slide page hasbr" data-n="equity" data-steps="3">
+<header class="hd"><span class="chap">1. 建設費は、稼ぎから借金へ</span><h2 class="head">出資者のお金：大きな会社が、株を新しく売ってお金を集めている</h2><span class="num">04</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>主人は、稼ぎで足りない分を外から集め始めた<i class="ar">→</i><span class="bk now">このページ</span>株を売って集めた額</p>
+<div class="body" style="display:flex;flex-direction:column;gap:12px">
+ <svg viewBox="0 0 1752 640" width="1752" height="640"><g class="sv" data-s="1"><text x="236" y="78" text-anchor="end" font-size="30" font-weight="900" fill="#16233A">Alphabet</text><rect class="growx" data-s="1" x="260" y="40" width="1056" height="56" rx="10" fill="#2B5FA8"/><text x="1334" y="80" font-size="34" font-weight="900" fill="#2B5FA8" class="mono">約850億ドル</text><text x="260" y="132" font-size="23" fill="#5A6B82">2026年6月。Google の親会社。株の売り出しとして過去最大</text></g><g class="sv" data-s="2"><text x="236" y="278" text-anchor="end" font-size="30" font-weight="900" fill="#16233A">Meta</text><rect x="260" y="240" width="1180" height="56" rx="10" fill="none" stroke="#F88039" stroke-width="4" stroke-dasharray="12 8"/><text x="1458" y="280" font-size="34" font-weight="900" fill="#F88039" class="mono">最大950億ドル</text><text x="260" y="332" font-size="23" fill="#5A6B82">計画の段階（点線は、まだ集めていない額）</text></g><g class="sv" data-s="3"><text x="236" y="478" text-anchor="end" font-size="30" font-weight="900" fill="#16233A">Oracle</text><rect class="growx" data-s="3" x="260" y="440" width="248" height="56" rx="10" fill="#40B69A"/><text x="526" y="480" font-size="34" font-weight="900" fill="#40B69A" class="mono">200億ドル</text><text x="260" y="532" font-size="23" fill="#5A6B82">10月28日に「2030年度までは200億ドルまで」と約束し、5日後に株と社債で200億ドル分を申請</text></g></svg>
+ <p class="m-only">Alphabet 約850億ドル（6月、過去最大）／ Meta 最大950億ドル（計画）／ Oracle 200億ドル（株と社債で申請）</p>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+</div></section>
+<section class="slide page hasbr" data-n="bonds" data-steps="3">
+<header class="hd"><span class="chap">1. 建設費は、稼ぎから借金へ</span><h2 class="head">銀行のローン：巨大IT企業の今年の社債は、予想の1年分をもう超えた</h2><span class="num">05</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>株を売って、大きなお金が集められている<i class="ar">→</i><span class="bk now">このページ</span>借金（社債）のほう</p>
+<div class="body g2" style="grid-template-columns:800px 1fr;align-items:start">
+ <div class="card" style="padding:18px 20px"><svg viewBox="0 0 800 530" width="800" height="530"><line x1="40" y1="470" x2="760" y2="470" stroke="#8A9AB0" stroke-width="3"/><g><rect class="grow g0"  x="110" y="153" width="180" height="317" rx="10" fill="#8A9AB0"/><text x="200" y="133" text-anchor="middle" font-size="36" font-weight="900" fill="#8A9AB0" class="mono">2,500億ドル</text><text x="200" y="512" text-anchor="middle" font-size="24" font-weight="700" fill="#16233A">ゴールドマンの予想（1年分）</text></g><g class="sv" data-s="1"><rect class="grow" data-s="1" x="470" y="95" width="180" height="375" rx="10" fill="#2B5FA8"/><text x="560" y="75" text-anchor="middle" font-size="36" font-weight="900" fill="#2B5FA8" class="mono">2,960億ドル</text><text x="560" y="512" text-anchor="middle" font-size="24" font-weight="700" fill="#16233A">今年の実際</text></g><line x1="80" y1="153" x2="740" y2="153" stroke="#8A9AB0" stroke-width="3" stroke-dasharray="10 8"/></svg></div>
+ <div class="kp">
+  <div class="card" style="padding:18px 24px"><svg viewBox="0 0 900 330" width="900" height="330">
+<text x="40" y="44" font-size="28" font-weight="900" fill="#16233A">AI に関係する社債などの発行：<tspan class="mono" fill="#2B5FA8">4,890億ドル</tspan></text>
+<text x="40" y="80" font-size="22" fill="#5A6B82">7月下旬まで（ゴールドマンの集計）</text>
+<rect class="growx" data-s="2" x="40" y="110" width="689" height="90" rx="10" fill="#2B5FA8"/>
+<rect class="growx" data-s="2" x="729" y="110" width="131" height="90" rx="10" fill="#F88039"/>
+<g class="sv" data-s="2"><text x="385" y="168" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">格付けの高い会社 約4,110億</text>
+<text x="795" y="168" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">残り約780億</text>
+<text x="40" y="250" font-size="23" fill="#5A6B82">格付け＝お金を貸す相手の成績表。</text><text x="40" y="284" font-size="23" fill="#5A6B82">残りの約780億ドルは、4,890億から4,110億を引いた計算。</text></g>
+</svg></div>
+  <div class="card sv" data-s="3"><h4>サブプライムと比べる声もある</h4><p>2006年ごろの住宅ローンの証券と並べる人もいます。ただ、大半は格付けの高い会社の社債で、収入の少ない人への住宅ローンとは中身が違います。</p></div>
+  <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+ </div>
+</div></section>
+<section class="slide page hasbr" data-n="rating" data-steps="2">
+<header class="hd"><span class="chap">1. 建設費は、稼ぎから借金へ</span><h2 class="head">成績表（格付け）が高くても、安心とは言い切れない</h2><span class="num">06</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>借金の大半は、格付けの高い会社の社債<i class="ar">→</i><span class="bk now">このページ</span>格付けが外れた例</p>
+<div class="body g2" style="grid-template-columns:600px 1fr;align-items:center">
+ <div style="display:flex;flex-direction:column;align-items:center;gap:10px"><svg viewBox="0 0 620 620" width="560" height="560"><rect class="wf bad" x="30" y="30" width="46" height="46" rx="8"/><rect class="wf bad" x="86" y="30" width="46" height="46" rx="8"/><rect class="wf bad" x="142" y="30" width="46" height="46" rx="8"/><rect class="wf bad" x="198" y="30" width="46" height="46" rx="8"/><rect class="wf bad" x="254" y="30" width="46" height="46" rx="8"/><rect class="wf bad" x="310" y="30" width="46" height="46" rx="8"/><rect class="wf bad" x="366" y="30" width="46" height="46" rx="8"/><rect class="wf bad" x="422" y="30" width="46" height="46" rx="8"/><rect class="wf bad" x="478" y="30" width="46" height="46" rx="8"/><rect class="wf bad" x="534" y="30" width="46" height="46" rx="8"/><rect class="wf bad" x="30" y="86" width="46" height="46" rx="8"/><rect class="wf bad" x="86" y="86" width="46" height="46" rx="8"/><rect class="wf bad" x="142" y="86" width="46" height="46" rx="8"/><rect class="wf bad" x="198" y="86" width="46" height="46" rx="8"/><rect class="wf bad" x="254" y="86" width="46" height="46" rx="8"/><rect class="wf bad" x="310" y="86" width="46" height="46" rx="8"/><rect class="wf bad" x="366" y="86" width="46" height="46" rx="8"/><rect class="wf bad" x="422" y="86" width="46" height="46" rx="8"/><rect class="wf bad" x="478" y="86" width="46" height="46" rx="8"/><rect class="wf bad" x="534" y="86" width="46" height="46" rx="8"/><rect class="wf bad" x="30" y="142" width="46" height="46" rx="8"/><rect class="wf bad" x="86" y="142" width="46" height="46" rx="8"/><rect class="wf bad" x="142" y="142" width="46" height="46" rx="8"/><rect class="wf bad" x="198" y="142" width="46" height="46" rx="8"/><rect class="wf bad" x="254" y="142" width="46" height="46" rx="8"/><rect class="wf bad" x="310" y="142" width="46" height="46" rx="8"/><rect class="wf bad" x="366" y="142" width="46" height="46" rx="8"/><rect class="wf bad" x="422" y="142" width="46" height="46" rx="8"/><rect class="wf bad" x="478" y="142" width="46" height="46" rx="8"/><rect class="wf bad" x="534" y="142" width="46" height="46" rx="8"/><rect class="wf bad" x="30" y="198" width="46" height="46" rx="8"/><rect class="wf bad" x="86" y="198" width="46" height="46" rx="8"/><rect class="wf bad" x="142" y="198" width="46" height="46" rx="8"/><rect class="wf bad" x="198" y="198" width="46" height="46" rx="8"/><rect class="wf bad" x="254" y="198" width="46" height="46" rx="8"/><rect class="wf bad" x="310" y="198" width="46" height="46" rx="8"/><rect class="wf bad" x="366" y="198" width="46" height="46" rx="8"/><rect class="wf bad" x="422" y="198" width="46" height="46" rx="8"/><rect class="wf bad" x="478" y="198" width="46" height="46" rx="8"/><rect class="wf bad" x="534" y="198" width="46" height="46" rx="8"/><rect class="wf bad" x="30" y="254" width="46" height="46" rx="8"/><rect class="wf bad" x="86" y="254" width="46" height="46" rx="8"/><rect class="wf bad" x="142" y="254" width="46" height="46" rx="8"/><rect class="wf bad" x="198" y="254" width="46" height="46" rx="8"/><rect class="wf bad" x="254" y="254" width="46" height="46" rx="8"/><rect class="wf bad" x="310" y="254" width="46" height="46" rx="8"/><rect class="wf bad" x="366" y="254" width="46" height="46" rx="8"/><rect class="wf bad" x="422" y="254" width="46" height="46" rx="8"/><rect class="wf bad" x="478" y="254" width="46" height="46" rx="8"/><rect class="wf bad" x="534" y="254" width="46" height="46" rx="8"/><rect class="wf bad" x="30" y="310" width="46" height="46" rx="8"/><rect class="wf bad" x="86" y="310" width="46" height="46" rx="8"/><rect class="wf bad" x="142" y="310" width="46" height="46" rx="8"/><rect class="wf bad" x="198" y="310" width="46" height="46" rx="8"/><rect class="wf bad" x="254" y="310" width="46" height="46" rx="8"/><rect class="wf bad" x="310" y="310" width="46" height="46" rx="8"/><rect class="wf bad" x="366" y="310" width="46" height="46" rx="8"/><rect class="wf bad" x="422" y="310" width="46" height="46" rx="8"/><rect class="wf bad" x="478" y="310" width="46" height="46" rx="8"/><rect class="wf bad" x="534" y="310" width="46" height="46" rx="8"/><rect class="wf bad" x="30" y="366" width="46" height="46" rx="8"/><rect class="wf bad" x="86" y="366" width="46" height="46" rx="8"/><rect class="wf bad" x="142" y="366" width="46" height="46" rx="8"/><rect class="wf bad" x="198" y="366" width="46" height="46" rx="8"/><rect class="wf bad" x="254" y="366" width="46" height="46" rx="8"/><rect class="wf bad" x="310" y="366" width="46" height="46" rx="8"/><rect class="wf bad" x="366" y="366" width="46" height="46" rx="8"/><rect class="wf bad" x="422" y="366" width="46" height="46" rx="8"/><rect class="wf bad" x="478" y="366" width="46" height="46" rx="8"/><rect class="wf bad" x="534" y="366" width="46" height="46" rx="8"/><rect class="wf bad" x="30" y="422" width="46" height="46" rx="8"/><rect class="wf bad" x="86" y="422" width="46" height="46" rx="8"/><rect class="wf bad" x="142" y="422" width="46" height="46" rx="8"/><rect class="wf bad" x="198" y="422" width="46" height="46" rx="8"/><rect class="wf bad" x="254" y="422" width="46" height="46" rx="8"/><rect class="wf bad" x="310" y="422" width="46" height="46" rx="8"/><rect class="wf bad" x="366" y="422" width="46" height="46" rx="8"/><rect class="wf bad" x="422" y="422" width="46" height="46" rx="8"/><rect class="wf bad" x="478" y="422" width="46" height="46" rx="8"/><rect class="wf bad" x="534" y="422" width="46" height="46" rx="8"/><rect class="wf bad" x="30" y="478" width="46" height="46" rx="8"/><rect class="wf bad" x="86" y="478" width="46" height="46" rx="8"/><rect class="wf bad" x="142" y="478" width="46" height="46" rx="8"/><rect class="wf" x="198" y="478" width="46" height="46" rx="8"/><rect class="wf" x="254" y="478" width="46" height="46" rx="8"/><rect class="wf" x="310" y="478" width="46" height="46" rx="8"/><rect class="wf" x="366" y="478" width="46" height="46" rx="8"/><rect class="wf" x="422" y="478" width="46" height="46" rx="8"/><rect class="wf" x="478" y="478" width="46" height="46" rx="8"/><rect class="wf" x="534" y="478" width="46" height="46" rx="8"/><rect class="wf" x="30" y="534" width="46" height="46" rx="8"/><rect class="wf" x="86" y="534" width="46" height="46" rx="8"/><rect class="wf" x="142" y="534" width="46" height="46" rx="8"/><rect class="wf" x="198" y="534" width="46" height="46" rx="8"/><rect class="wf" x="254" y="534" width="46" height="46" rx="8"/><rect class="wf" x="310" y="534" width="46" height="46" rx="8"/><rect class="wf" x="366" y="534" width="46" height="46" rx="8"/><rect class="wf" x="422" y="534" width="46" height="46" rx="8"/><rect class="wf" x="478" y="534" width="46" height="46" rx="8"/><rect class="wf" x="534" y="534" width="46" height="46" rx="8"/></svg>
+  <div style="display:flex;gap:24px"><span class="pill">最高の格付けのまま</span><span class="pill w sv" data-s="2">後に格下げ 83%</span></div></div>
+ <div class="kp">
+  <div class="card"><h4>2006年、ムーディーズ</h4><p>格付け会社のムーディーズは、<b>8,690億ドル分</b>の住宅ローンの証券に、最高の格付けをつけました。</p></div>
+  <div class="card sv" data-s="2"><h4 class="wt">そのうち83%が、後に格下げ</h4><p>米国の金融危機調査委員会の報告です。図の100マスのうち、オレンジの83マスがそれに当たります。</p></div>
+  <div class="sv" data-s="2"><p class="ans"><b>この章で分かること</b>お金の出どころが「稼ぎ」から「借りたお金」に変わると、株価は業績だけでなく、貸す側の気分でも動く。</p></div>
+  <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+ </div>
+</div></section>
+<section class="slide page hasbr" data-n="cw" data-steps="4">
+<header class="hd"><span class="chap">2. 一番弱い借り手</span><h2 class="head">CoreWeave は、借金で AI チップを買い、AI の会社に貸す会社</h2><span class="num">07</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>株価は、貸す側の気分でも動くようになった<i class="ar">→</i><span class="bk now">このページ</span>最初に苦しくなる「稼ぎが一番少ない店」</p>
+<div class="body" style="display:flex;flex-direction:column;gap:24px">
+ <div class="flow" style="--c:#2B5FA8">
+  <div class="fs" data-s="1"><span class="n">1</span><svg class="ico"><use href="#i-bank"/></svg>お金を貸す人<br>（社債を買う）</div><div class="fa" data-s="1">▶</div>
+  <div class="fs" data-s="2"><span class="n">2</span><svg class="ico"><use href="#i-chip"/></svg>CoreWeave が<br>Nvidia の AI チップを買う</div><div class="fa" data-s="2">▶</div>
+  <div class="fs" data-s="3"><span class="n">3</span><svg class="ico"><use href="#i-ai"/></svg>AI の会社に<br>貸し出す</div><div class="fa" data-s="3">▶</div>
+  <div class="fs last" data-s="4" style="--c:#F88039"><span class="n">4</span><svg class="ico"><use href="#i-coin"/></svg>利用料で<br>借金を返す</div>
+ </div>
+ <div class="g3">
+  <div class="card sv" data-s="2"><h4>お店で言えば</h4><p>ローンで厨房の機械を買い込み、それを他の店に貸して家賃を取る会社です。</p></div>
+  <div class="card sv" data-s="4"><p class="note">7〜9月の売上（前年と比べて）</p><p class="big g">約2.7<small>倍</small></p></div>
+  <div class="card sv" data-s="4"><p class="note">7〜9月の最終損益</p><p class="big w">−7億900万<small>ドル</small></p><p class="note">会社自身が「今の金利では、担保なしの借金はしない」と述べた</p></div>
+ </div>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+</div></section>
+<section class="slide page hasbr" data-n="price" data-steps="3">
+<header class="hd"><span class="chap">2. 一番弱い借り手</span><h2 class="head">CoreWeave の社債は、額面100に対して約80で取引された</h2><span class="num">08</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>CoreWeave は、借金で AI チップを買う会社<i class="ar">→</i><span class="bk now">このページ</span>市場が、この借り手をどう見ているか</p>
+<div class="body" style="display:flex;flex-direction:column;gap:16px">
+ <div class="card" style="padding:14px 24px"><p class="note">11月初めの取引。100で売り出された社債の値段</p><svg viewBox="0 0 1220 210" width="1220" height="210" class="meter" style="--x0:1038px;--x1:549px"><line x1="60.0" y1="120" x2="1160.0" y2="120" stroke="#D8DFE8" stroke-width="16" stroke-linecap="round"/><text x="60" y="185" text-anchor="middle" font-size="26" fill="#5A6B82" class="mono">60</text><text x="304" y="185" text-anchor="middle" font-size="26" fill="#5A6B82" class="mono">70</text><text x="549" y="185" text-anchor="middle" font-size="26" fill="#5A6B82" class="mono">80</text><text x="793" y="185" text-anchor="middle" font-size="26" fill="#5A6B82" class="mono">90</text><text x="1038" y="185" text-anchor="middle" font-size="26" fill="#5A6B82" class="mono">100</text><g class="needle"><circle cx="0" cy="120" r="22" fill="#F88039" stroke="#fff" stroke-width="6"/><text x="0" y="70" text-anchor="middle" font-size="34" font-weight="900" fill="#B5500F" class="ntext">約80</text></g><text x="1038" y="70" text-anchor="middle" font-size="26" font-weight="700" fill="#5A6B82">額面 100</text></svg><p class="m-only">額面100で売り出された社債が、約80で取引された</p></div>
+ <div class="g3">
+  <div class="card sv" data-s="2"><p class="note">利回り（毎年もらえる割合）</p><p class="big w">15〜16<small>%</small></p><p class="note">「この会社に貸すなら、毎年15%もらわないと割に合わない」と市場が見ている</p></div>
+  <div class="card sv" data-s="2"><p class="note">同じ時期の米国債</p><p class="big">5<small>%前後</small></p><p class="note">何もしなくても、これくらいはもらえた</p></div>
+  <div class="card sv" data-s="3" style="border-color:#F88039"><p class="note">倒産保険（CDS）の料金</p><p class="big w">年11〜13<small>%</small></p><p class="note">貸したお金が返ってこないときの保険。100万円を守るのに、毎年11万〜13万円</p></div>
+ </div>
+ <div class="sv" data-s="3"><p class="ans"><b>この章で分かること</b>危なさは、一番弱い借り手の社債の値段に最初に出る。株価より先に、ここを見る。</p></div>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+</div></section>
+<section class="slide page hasbr" data-n="nvda" data-steps="3">
+<header class="hd"><span class="chap">3. 貸す側に何が起きているか</span><h2 class="head">Nvidia の倒産保険は1か月で76%上がった。でも、水準はまだ低い</h2><span class="num">09</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>一番弱い借り手は、社債の値段に危なさが出ている<i class="ar">→</i><span class="bk now">このページ</span>大きな会社への、貸す側の見方</p>
+<div class="body" style="display:flex;flex-direction:column;gap:18px">
+ <svg viewBox="0 0 1752 460" width="1752" height="460"><text x="20" y="40" font-size="28" font-weight="900" fill="#16233A">倒産保険の料金の、1か月の上がり方</text><text x="190" y="140" text-anchor="end" font-size="30" font-weight="700" fill="#16233A">Nvidia</text><rect class="growx g0" x="210" y="90" width="532" height="76" rx="10" fill="#F88039"/><text x="752" y="140" font-size="32" font-weight="900" fill="#B5500F" class="mono">+76%</text><text x="190" y="270" text-anchor="end" font-size="30" font-weight="700" fill="#16233A">Broadcom</text><rect class="growx g0" x="210" y="220" width="343" height="76" rx="10" fill="#F88039"/><text x="563" y="270" font-size="32" font-weight="900" fill="#B5500F" class="mono">+49%</text><text x="190" y="400" text-anchor="end" font-size="30" font-weight="700" fill="#16233A">Amazon</text><rect class="growx g0" x="210" y="350" width="308" height="76" rx="10" fill="#F88039"/><text x="528" y="400" font-size="32" font-weight="900" fill="#B5500F" class="mono">+44%</text><g class="sv" data-s="2"><text x="900" y="40" font-size="28" font-weight="900" fill="#16233A">料金の水準（1年あたり）</text><rect class="growx" data-s="2" x="1060" y="90" width="70" height="76" rx="10" fill="#2B5FA8"/><text x="1040" y="140" text-anchor="end" font-size="30" font-weight="700" fill="#16233A">Nvidia</text><text x="1150" y="140" font-size="32" font-weight="900" fill="#2B5FA8" class="mono">約1.4%</text><rect class="growx" data-s="2" x="1060" y="220" width="550" height="76" rx="10" fill="#F88039"/><rect class="growx" data-s="2" x="1610" y="220" width="100" height="76" rx="0" fill="#F88039" opacity=".45"/><text x="1040" y="270" text-anchor="end" font-size="30" font-weight="700" fill="#16233A">CoreWeave</text><text x="1060" y="340" font-size="32" font-weight="900" fill="#B5500F" class="mono">11〜13%</text><text x="900" y="400" font-size="25" fill="#5A6B82">Nvidia は1億ドルを守るのに年約139万ドル。</text><text x="900" y="436" font-size="25" fill="#5A6B82">CoreWeave のおよそ8分の1〜9分の1。</text></g></svg>
+ <p class="m-only">1か月の上がり方：Nvidia +76%、Broadcom +49%、Amazon +44%。料金の水準：Nvidia 約1.4%、CoreWeave 11〜13%</p>
+ <div class="g2">
+  <div class="card sv" data-s="2"><h4>格付けで言えば BB 程度の値段</h4><p>倒産が近いと見られる水準ではありません。上がり方だけを聞くと怖く聞こえます。</p></div>
+  <div class="card sv" data-s="3" style="border-color:#2B5FA8"><h4 style="color:#2B5FA8">上がり方は大きくても、元の水準が低い</h4><p>「何%上がった」と「いくらになった」は、分けて見ます。（CNBC の報道）</p></div>
+ </div>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+</div></section>
+<section class="slide page hasbr" data-n="fund" data-steps="3">
+<header class="hd"><span class="chap">3. 貸す側に何が起きているか</span><h2 class="head">ファンドが会社に貸すお金に、不安が出ている</h2><span class="num">10</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>Nvidia への見方は、まだ倒産の心配の水準ではない<i class="ar">→</i><span class="bk now">このページ</span>ファンドの側</p>
+<div class="body" style="display:flex;flex-direction:column;gap:16px">
+ <div class="g2" style="grid-template-columns:1.25fr 1fr">
+  <div class="flow mini" style="--c:#2B5FA8"><div class="fs on"><svg class="ico"><use href="#i-users"/></svg>投資家</div><div class="fa on">▶</div><div class="fs on"><svg class="ico"><use href="#i-basket"/></svg>ファンド</div><div class="fa on">▶</div><div class="fs on last"><svg class="ico"><use href="#i-build"/></svg>会社に貸す</div></div>
+  <div class="card sv" data-s="1"><p class="note">返済が遅れた割合（8月、フィッチ）</p><p class="big w">6.3<small>%　過去最高</small></p><p class="note">プライベートクレジット＝銀行ではなく、投資家から集めたお金を会社に貸す仕組み</p></div>
+ </div>
+ <div class="card" style="padding:16px 24px"><svg viewBox="0 0 1560 240" width="1560" height="240"><text x="20" y="40" font-size="27" font-weight="900" fill="#16233A">Blue Owl の技術系ファンド（7〜9月）</text><rect x="20" y="80" width="1500" height="70" rx="10" fill="#F7F9FC" stroke="#D8DFE8" stroke-width="2"/><rect class="growx" data-s="2" x="20" y="80" width="1462" height="70" rx="10" fill="#FFE2CC"/><rect class="growx" data-s="3" x="20" y="80" width="188" height="70" rx="10" fill="#2B5FA8"/><g class="sv" data-s="2"><text x="1482" y="190" text-anchor="end" font-size="26" font-weight="900" fill="#B5500F">解約の申し込み：ファンドの39%分</text></g><g class="sv" data-s="3"><text x="20" y="190" font-size="26" font-weight="900" fill="#2B5FA8">払えたのは申し込みの12.8%</text><text x="20" y="226" font-size="22" fill="#5A6B82">払い戻せるのは一度にファンドの5%まで、という決まり（39%の12.8% ≒ 5%）</text></g></svg><p class="m-only">解約の申し込みはファンドの39%分。払えたのは申し込みの12.8%（一度に払い戻せるのはファンドの5%まで）</p></div>
+ <div class="g2">
+  <div class="card sv" data-s="3" style="padding:16px 26px"><h4>お店で言えば</h4><p>出資者が「お金を返して」と列を作っても、窓口が少ししか開かない状態です。</p></div>
+  <div class="sv" data-s="3"><p class="ans"><b>この章で分かること</b>貸す側の不安は、まずファンドの側に出ている。解約に上限のある商品は、すぐには出られない。</p></div>
+ </div>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+</div></section>
+<section class="slide page hasbr" data-n="ipo" data-steps="2">
+<header class="hd"><span class="chap">4. 史上最大の上場</span><h2 class="head">株を売って建設費を集める一番大きな例が、11月に上場した Anthropic</h2><span class="num">11</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>借金のほかに、株を売って集める方法もある<i class="ar">→</i><span class="bk now">このページ</span>上場した日の株価</p>
+<div class="body g2" style="grid-template-columns:1000px 1fr;align-items:center">
+ <div class="card" style="padding:18px 24px"><svg viewBox="0 0 1000 520" width="1000" height="520"><g><rect class="grow g0"  x="130" y="138" width="200" height="282" rx="12" fill="#2B5FA8"/><text x="230" y="114" text-anchor="middle" font-size="40" font-weight="900" fill="#2B5FA8" class="mono">83ドル</text><text x="230" y="462" text-anchor="middle" font-size="27" font-weight="700" fill="#16233A">公開価格</text><text x="230" y="506" text-anchor="middle" font-size="25" fill="#5A6B82">時価総額 約1.5兆ドル</text></g><g class="sv" data-s="1"><rect class="grow" data-s="1" x="650" y="90" width="200" height="330" rx="12" fill="#F88039"/><text x="750" y="66" text-anchor="middle" font-size="40" font-weight="900" fill="#F88039" class="mono">97.17ドル</text><text x="750" y="462" text-anchor="middle" font-size="27" font-weight="700" fill="#16233A">初日の終値</text><text x="750" y="506" text-anchor="middle" font-size="25" fill="#5A6B82">時価総額 約1.76兆ドル</text></g><g class="sv" data-s="1"><path d="M350 170 Q 490 90 620 130" fill="none" stroke="#B5500F" stroke-width="4"/><text x="490" y="92" text-anchor="middle" font-size="32" font-weight="900" fill="#B5500F">＋17%</text></g><line x1="60" y1="420" x2="960" y2="420" stroke="#8A9AB0" stroke-width="3"/></svg></div>
+ <div class="kp">
+  <div class="card"><h4>AI の Claude を作っている会社</h4><p>11月に株式市場に上場しました。株を売って集めたお金も、計算に使うチップやデータセンターに回ります。</p></div>
+  <div class="card sv" data-s="2" style="border-color:#2B5FA8"><h4 style="color:#2B5FA8">時価総額は、どの株価で計算したかで変わる</h4><p>同じ会社でも、約1.5兆ドルとも約1.76兆ドルとも言えます。ニュースの時価総額を見るときは、いつの株価かを確かめます。</p></div>
+  <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+ </div>
+</div></section>
+<section class="slide page hasbr" data-n="fin" data-steps="3">
+<header class="hd"><span class="chap">4. 史上最大の上場</span><h2 class="head">売上の伸びは鈍り、営業損益は赤字に変わった</h2><span class="num">12</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>上場の日、株価は17%上がった<i class="ar">→</i><span class="bk now">このページ</span>決算の数字と、支払いの約束</p>
+<div class="body" style="display:flex;flex-direction:column;gap:14px">
+ <div class="g2" style="grid-template-columns:960px 1fr;align-items:center">
+  <div class="card" style="padding:14px 20px"><svg viewBox="0 0 960 390" width="960" height="390"><text x="20" y="40" font-size="27" font-weight="900" fill="#16233A">売上の伸び（前の3か月と比べて）</text><rect class="grow g0" x="40" y="85" width="140" height="245" rx="10" fill="#8A9AB0"/><text x="110" y="69" text-anchor="middle" font-size="32" font-weight="900" fill="#16233A" class="mono">+144%</text><text x="110" y="370" text-anchor="middle" font-size="24" fill="#5A6B82">4〜6月</text><rect class="grow g0" x="270" y="250" width="140" height="80" rx="10" fill="#2B5FA8"/><text x="340" y="234" text-anchor="middle" font-size="32" font-weight="900" fill="#16233A" class="mono">+47%</text><text x="340" y="370" text-anchor="middle" font-size="24" fill="#5A6B82">7〜9月</text><line x1="20" y1="330" x2="440" y2="330" stroke="#8A9AB0" stroke-width="2"/><g class="sv" data-s="1"><text x="540" y="40" font-size="27" font-weight="900" fill="#16233A">営業損益</text><line x1="540" y1="200" x2="940" y2="200" stroke="#8A9AB0" stroke-width="2"/><rect class="grow" data-s="1" x="580" y="103" width="140" height="97" rx="10" fill="#40B69A"/><text x="650" y="90" text-anchor="middle" font-size="30" font-weight="900" fill="#1F7A63" class="mono">+9.7億</text><text x="650" y="370" text-anchor="middle" font-size="24" fill="#5A6B82">4〜6月</text><rect x="790" y="200" width="140" height="57" rx="10" fill="#F88039"/><text x="860" y="295" text-anchor="middle" font-size="30" font-weight="900" fill="#B5500F" class="mono">−5.7億</text><text x="860" y="370" text-anchor="middle" font-size="24" fill="#5A6B82">7〜9月</text></g></svg><p class="m-only">売上の伸び：+144% → +47%。営業損益：+9.7億ドル → −5.7億ドル</p></div>
+  <div class="kp">
+   <div class="card"><p class="note">7〜9月の売上</p><p class="big">約170<small>億ドル</small></p></div>
+   <div class="card sv" data-s="2"><h4>1年の売上の何倍もの約束</h4><p>計算に使うチップやデータセンターへの支払いを、先に約束しています。</p></div>
+  </div>
+ </div>
+ <div class="card sv" data-s="2" style="padding:12px 20px"><svg viewBox="0 0 1700 200" width="1700" height="200">
+<text x="20" y="40" font-size="27" font-weight="900" fill="#16233A">手元のお金と、支払いの約束（億ドル）</text>
+<rect class="growx" data-s="3" x="20" y="64" width="167" height="48" rx="8" fill="#2B5FA8"/><rect class="growx" data-s="3" x="187" y="64" width="63" height="48" rx="8" fill="#65CCFE"/>
+<text x="270" y="98" font-size="25" font-weight="900" fill="#2B5FA8" class="sv" data-s="3">現金956＋短期の投資363</text>
+<rect class="growx" data-s="3" x="20" y="128" width="1560" height="48" rx="8" fill="#F88039"/>
+<text x="1560" y="162" text-anchor="end" font-size="27" font-weight="900" fill="#fff" class="sv" data-s="3">チップやデータセンターへの支払いの約束 約8,954</text>
+</svg><p class="m-only">手元：現金956億ドル＋短期の投資363億ドル ／ 支払いの約束：約8,954億ドル</p></div>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+</div></section>
+<section class="slide page hasbr" data-n="rival" data-steps="1">
+<header class="hd"><span class="chap">4. 史上最大の上場</span><h2 class="head">売上は一部の大口の客に偏り、ライバルの資金集めは目標に届いていない</h2><span class="num">13</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>売上の何倍もの支払いを、先に約束している<i class="ar">→</i><span class="bk now">このページ</span>売上の中身と、ライバルの資金集め</p>
+<div class="body vc" style="display:flex;flex-direction:column;gap:22px">
+ <div class="g2" style="grid-template-columns:1.45fr 1fr;align-items:stretch">
+  <div class="card fill" style="padding:18px 22px"><svg viewBox="0 0 840 200" width="840" height="200"><text x="20" y="40" font-size="26" font-weight="900" fill="#16233A">企業向けの売上は、どの客から来ているか</text><rect class="growx g0" x="20" y="70" width="640" height="70" rx="10" fill="#F88039"/><rect class="growx g0" x="660" y="70" width="160" height="70" rx="10" fill="#8A9AB0"/><text x="340" y="116" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">上位1%の顧客 → 80%</text><text x="740" y="116" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">残り 20%</text><text x="20" y="182" font-size="22" fill="#5A6B82">OpenAI と Anthropic の企業向けの売上（Ramp のデータ）</text></svg></div>
+  <div class="card"><h4>大口の客に頼る形</h4><p>大口の客が使い方を変えると、売上が大きく動きやすい形です。ただし、企業向けカード会社 Ramp を使う会社の中だけの数字です。</p></div>
+ </div>
+ <div class="g2 sv" data-s="1" style="grid-template-columns:1.45fr 1fr;align-items:stretch">
+  <div class="card fill" style="padding:18px 22px"><svg viewBox="0 0 840 200" width="840" height="200">
+<text x="20" y="40" font-size="26" font-weight="900" fill="#16233A">OpenAI の資金集め（最初の締め切り）</text>
+<rect x="20" y="70" width="780" height="70" rx="10" fill="none" stroke="#8A9AB0" stroke-width="3" stroke-dasharray="10 8"/>
+<rect class="growx" data-s="1" x="20" y="70" width="286" height="70" rx="10" fill="#2B5FA8"/>
+<text x="40" y="116" font-size="28" font-weight="900" fill="#fff">110億ドル</text><text x="784" y="116" text-anchor="end" font-size="24" font-weight="700" fill="#5A6B82">めざす額 300億ドル</text>
+<text x="20" y="182" font-size="22" fill="#5A6B82">評価額は1.25兆ドル。希望していた1.4兆ドルには届いていない</text>
+</svg></div>
+  <div class="card"><h4>ライバルの OpenAI</h4><p>300億ドルをめざす資金集めの、最初の締め切りで110億ドル。続きの締め切りで、さらに集まる可能性はあります。</p></div>
+ </div>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+</div></section>
+<section class="slide page hasbr" data-n="member" data-steps="2">
+<header class="hd"><span class="chap">4. 史上最大の上場</span><h2 class="head">会員に関係する事実：12月21日にナスダック100に入る見込み</h2><span class="num">14</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>売上は大口の客に偏っている<i class="ar">→</i><span class="bk now">このページ</span>自分の投資信託との関係</p>
+<div class="body vc" style="display:flex;flex-direction:column;gap:18px">
+ <div class="flow" style="--c:#2B5FA8">
+  <div class="fs on"><svg class="ico"><use href="#i-user"/></svg>あなたの<br>投資信託</div><div class="fa on">▶</div>
+  <div class="fs on"><svg class="ico"><use href="#i-basket"/></svg>ナスダック100<br>に連動</div><div class="fa sv" data-s="1">▶</div>
+  <div class="fs last" data-s="1" style="--c:#F88039"><svg class="ico"><use href="#i-ai"/></svg>12月21日から<br>Anthropic も入る見込み</div>
+ </div>
+ <div class="g2">
+  <div class="card sv" data-s="1"><h4>自動的に、この株を持つことになる</h4><p>ナスダック100に連動する投資信託は、入った会社の株を決まりどおりに買います。</p></div>
+  <div class="card sv" data-s="2" style="display:flex;gap:24px;align-items:center"><svg viewBox="0 0 200 200" width="190" height="190" style="flex:none"><circle cx="100" cy="100" r="74" fill="none" stroke="#D8DFE8" stroke-width="40"/><circle class="donut" cx="100" cy="100" r="74" fill="none" stroke="#F88039" stroke-width="40" stroke-dasharray="232.9 999" transform="rotate(-90 100 100)"/><text x="100" y="112" text-anchor="middle" font-size="34" font-weight="900" fill="#B5500F">50.1%</text></svg><div><h4>議決権の50.1%は創業者の会社</h4><p>一般の株主が投票で結果を変えることはできません。</p></div></div>
+ </div>
+ <div class="sv" data-s="2"><p class="ans"><b>この章で分かること</b>自分の投資信託に何が入るかは、自分で確かめられる。</p></div>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+</div></section>
+<section class="slide page hasbr" data-n="pros" data-steps="3">
+<header class="hd"><span class="chap">5. プロの気分と政治の動き</span><h2 class="head">プロは景気は大丈夫と見ながら、ハイテク株からは離れた</h2><span class="num">15</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>Anthropic の株は、ナスダック100の投資信託にも入る見込み<i class="ar">→</i><span class="bk now">このページ</span>店にお金を出すプロの気分</p>
+<div class="body g2" style="grid-template-columns:1fr 1fr;align-items:start">
+ <div class="kp">
+  <div class="card"><p class="note">バンク・オブ・アメリカ 11月の調査（ファンドマネージャー169人、運用額は合計4,610億ドル）</p><p class="note" style="margin-top:8px">景気後退が来ると答えた人</p><p class="big g">3<small>%だけ</small></p></div>
+  <div class="card sv" data-s="3"><p class="note">半年以内に巨大IT企業が設備投資を減らす、と予想</p><p class="big w">52<small>%</small></p><p class="note">一番の心配として挙がったのは AI バブル</p></div>
+ </div>
+ <div class="kp">
+  <div class="card" style="padding:14px 20px"><svg viewBox="0 0 640 380" width="640" height="380">
+<text x="20" y="40" font-size="26" font-weight="900" fill="#16233A">ハイテク株を多めに持つ人の割合</text>
+<line x1="140" y1="90" x2="140" y2="330" stroke="#D8DFE8" stroke-width="3"/><line x1="500" y1="90" x2="500" y2="330" stroke="#D8DFE8" stroke-width="3"/>
+<line class="drawline" data-s="2" x1="140" y1="110" x2="500" y2="290" stroke="#F88039" stroke-width="8" stroke-linecap="round"/>
+<circle cx="140" cy="110" r="14" fill="#2B5FA8"/><text x="120" y="118" text-anchor="end" font-size="36" font-weight="900" fill="#2B5FA8" class="mono">37%</text>
+<g class="sv" data-s="2"><circle cx="500" cy="290" r="14" fill="#F88039"/><text x="520" y="300" font-size="36" font-weight="900" fill="#B5500F" class="mono">12%</text></g>
+<text x="140" y="370" text-anchor="middle" font-size="22" fill="#5A6B82">前の調査</text><text x="500" y="370" text-anchor="middle" font-size="22" fill="#5A6B82">11月の調査</text>
+</svg><p class="note sv" data-s="2">2006年6月以来の大きな減り方</p></div>
+  <div class="card sv" data-s="3" style="border-color:#2B5FA8"><h4 style="color:#2B5FA8">読み取り（推測）</h4><p>プロが心配しているのは景気全体ではなく、AI への投資の行き過ぎだと読めます。</p></div>
+  <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+ </div>
+</div></section>
+<section class="slide page hasbr" data-n="politics" data-steps="2">
+<header class="hd"><span class="chap">5. プロの気分と政治の動き</span><h2 class="head">データセンターの住民投票は、41件のうち40件で規制が通った</h2><span class="num">16</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>プロは AI への投資の行き過ぎを心配している<i class="ar">→</i><span class="bk now">このページ</span>建てる場所をめぐる政治の動き</p>
+<div class="body" style="display:flex;flex-direction:column;gap:18px">
+ <div class="card" style="padding:16px 24px"><p class="note">中間選挙の日、10州で41件の住民投票</p><div style="max-width:900px"><svg viewBox="0 0 900 200" width="900" height="200"><circle class="dot pass" cx="40" cy="40" r="24"/><circle class="dot pass" cx="102" cy="40" r="24"/><circle class="dot pass" cx="164" cy="40" r="24"/><circle class="dot pass" cx="226" cy="40" r="24"/><circle class="dot pass" cx="288" cy="40" r="24"/><circle class="dot pass" cx="350" cy="40" r="24"/><circle class="dot pass" cx="412" cy="40" r="24"/><circle class="dot pass" cx="474" cy="40" r="24"/><circle class="dot pass" cx="536" cy="40" r="24"/><circle class="dot pass" cx="598" cy="40" r="24"/><circle class="dot pass" cx="660" cy="40" r="24"/><circle class="dot pass" cx="722" cy="40" r="24"/><circle class="dot pass" cx="784" cy="40" r="24"/><circle class="dot pass" cx="846" cy="40" r="24"/><circle class="dot pass" cx="40" cy="102" r="24"/><circle class="dot pass" cx="102" cy="102" r="24"/><circle class="dot pass" cx="164" cy="102" r="24"/><circle class="dot pass" cx="226" cy="102" r="24"/><circle class="dot pass" cx="288" cy="102" r="24"/><circle class="dot pass" cx="350" cy="102" r="24"/><circle class="dot pass" cx="412" cy="102" r="24"/><circle class="dot pass" cx="474" cy="102" r="24"/><circle class="dot pass" cx="536" cy="102" r="24"/><circle class="dot pass" cx="598" cy="102" r="24"/><circle class="dot pass" cx="660" cy="102" r="24"/><circle class="dot pass" cx="722" cy="102" r="24"/><circle class="dot pass" cx="784" cy="102" r="24"/><circle class="dot pass" cx="846" cy="102" r="24"/><circle class="dot pass" cx="40" cy="164" r="24"/><circle class="dot pass" cx="102" cy="164" r="24"/><circle class="dot pass" cx="164" cy="164" r="24"/><circle class="dot pass" cx="226" cy="164" r="24"/><circle class="dot pass" cx="288" cy="164" r="24"/><circle class="dot pass" cx="350" cy="164" r="24"/><circle class="dot pass" cx="412" cy="164" r="24"/><circle class="dot pass" cx="474" cy="164" r="24"/><circle class="dot pass" cx="536" cy="164" r="24"/><circle class="dot pass" cx="598" cy="164" r="24"/><circle class="dot pass" cx="660" cy="164" r="24"/><circle class="dot pass" cx="722" cy="164" r="24"/><circle class="dot ex" cx="784" cy="164" r="24"/></svg></div>
+  <div style="display:flex;gap:18px"><span class="pill w sv" data-s="1">規制が通った 40件</span><span class="pill">例外 1件</span></div></div>
+ <div class="g2">
+  <div class="card sv" data-s="1"><h4>お店で言えば</h4><p>近所の人が「これ以上ここに店を建てないで」と言い始めた状態です。</p></div>
+  <div class="card sv" data-s="2"><h4>計画の前提が変わる</h4><p>建てる場所が減れば、借金で建てる計画の前提も変わります。</p></div>
+ </div>
+ <div class="sv" data-s="2"><p class="ans"><b>この章で分かること</b>プロの気分は、調査の数字で確かめられる。</p></div>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+</div></section>
+<section class="slide page hasbr" data-n="habits" data-steps="5">
+<header class="hd"><span class="chap">6. 大げさな見出しの見分け方</span><h2 class="head">数字は合っていても、数字につける言葉が大げさになる</h2><span class="num">17</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>数字を報道で確かめると、多くは合っていた<i class="ar">→</i><span class="bk now">このページ</span>大げさな見出しの4つの癖</p>
+<div class="body vc" style="display:flex;flex-direction:column;gap:18px">
+ <div class="g2 habits">
+  <div class="card sv" data-s="1"><div class="hn"><span>1</span><svg class="ico"><use href="#i-news"/></svg></div><h4>見出しは言い切り、中身は弱める</h4><p>見出しは「遂に」「消えました」。中では「断定するつもりはない」。</p></div>
+  <div class="card sv" data-s="2"><div class="hn"><span>2</span><svg class="ico"><use href="#i-scale2"/></svg></div><h4>比べる相手がずれる</h4><p>格付けの高い会社の社債を、サブプライムローンと並べる。</p></div>
+  <div class="card sv" data-s="3"><div class="hn"><span>3</span><svg class="ico"><use href="#i-build"/></svg></div><h4>一部を全体にする</h4><p>弱い1社の話を、業界全体や銀行全体の話にする。</p></div>
+  <div class="card sv" data-s="4"><div class="hn"><span>4</span><svg class="ico"><use href="#i-door"/></svg></div><h4>怖い話のあとに案内が来る</h4><p>不安をあおったあとに、有料の講座や相談会の案内が入る。</p></div>
+ </div>
+ <p class="keymsg sv" data-s="5">数字は使い、言葉は外して読む。</p>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+</div></section>
+<section class="slide page hasbr" data-n="sum" data-steps="3">
+<header class="hd"><span class="chap">7. まとめ</span><h2 class="head">急落は、建設費が稼ぎから借金に変わったところから始まった</h2><span class="num">18</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>数字は使い、言葉は外して読む<i class="ar">→</i><span class="bk now">このページ</span>今日の問いへの答えと、明日から見る数字</p>
+<div class="body vc" style="display:flex;flex-direction:column;gap:16px">
+ <div class="flow" style="--c:#2B5FA8">
+  <div class="fs on"><span class="n">1</span>建設費が<br>稼ぎから借金へ</div><div class="fa on">▶</div>
+  <div class="fs on"><span class="n">2</span>一番弱い借り手の<br>社債が安くなる</div><div class="fa on">▶</div>
+  <div class="fs on last" style="--c:#F88039"><span class="n">3</span>ファンドの側に<br>不安が出る</div>
+ </div>
+ <div class="g3 sv sumcards" data-s="1">
+  <div class="card"><p class="big" style="font-size:48px">1</p><h4>格付けの低い会社の社債の上乗せ金利</h4><p class="note">お金を貸す側の不安が最初に出る</p></div>
+  <div class="card"><p class="big" style="font-size:48px">2</p><h4>AI の弱い借り手の社債の値段</h4><p class="note">額面100に対していくらか。11月初めの CoreWeave は約80</p></div>
+  <div class="card"><p class="big" style="font-size:48px">3</p><h4>巨大IT企業の設備投資の発表</h4><p class="note">プロの52%が「減る」と見ている</p></div>
+ </div>
+ <p class="keymsg sv" data-s="2" style="font-size:36px">あなたの投資信託には、何がどれだけ入っていますか。<br>12月21日の前に、一度中身を見てください。</p>
+ <p class="note sv" data-s="3">数字は報道で確かめたものです（2026年11月30日時点）。投資の判断を勧めるものではありません。</p>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+</div></section>
+</div></div>
+<div id="nav"><button id="bPrev" title="前へ（←）">◀</button><button id="bNext" title="次へ（→）">▶</button><button class="wide" id="bToc" title="表紙（O）">表紙</button><button class="wide" id="bNotes" title="台本（N）">台本</button><button class="wide" id="bFull" title="全画面（F）">全画面</button></div>
+<div id="notes"><h4 id="notesHead">台本</h4><div id="notesBody"></div></div>
+<div id="help">← → でページ移動・N で台本・F で全画面</div>
+<div class="notes-src" id="notes-title"><span class="dir">対象：TriFuse と未来塾の会員</span></div>
+<div class="notes-src" id="notes-open"><p>11月5日、ナスダック100は2020年以来で最悪の1日になりました。ナスダックは5.5%下がり、約2.5兆ドル分の価値が1日で消えました。</p><p>そのあと、ネットには「AIバブル崩壊」という見出しがたくさん並んでいます。今日は、この2週間に出てきた数字を報道で1つずつ確かめ、確かめられたものだけを持ってきました。</p><p>今日の問いは1つです。「AI株の急落は、どこから始まったのか。次に何を見ればいいのか」。</p><p>今日は、1軒のお店にたとえて話を進めます。売上で稼いだお金で、2号店、3号店と店を増やしてきた主人の話です。</p></div>
+<div class="notes-src" id="notes-story"><p>お店の主人は、これまで売上で稼いだお金で新しい店を建てていました。ところが、建てる速さが稼ぐ速さを追い越しました。足りない分を、銀行のローンと出資者からのお金で埋め始めます。今の巨大IT企業は、この状態に入りました。</p></div>
+<div class="notes-src" id="notes-equity"><p>数字で見ます。Google の親会社の Alphabet は、6月に約850億ドルの株を新しく売ってお金を集めました。株の売り出しとして過去最大です。Meta は最大950億ドルの株の売り出しを計画しています。Oracle は10月28日に「2030年度までの新しい資金集めは200億ドルまで」と約束し、その5日後に株と社債で合わせて200億ドルの申請を出しました。</p></div>
+<div class="notes-src" id="notes-bonds"><p>借金も増えています。巨大IT企業が今年出した社債は2960億ドルで、ゴールドマン・サックスが予想した1年分の2500億ドルを、もう超えました。</p><p>ゴールドマンの集計では、AI に関係する社債などの発行は、7月下旬までで4890億ドルです。この額を、2006年ごろの住宅ローンの証券（サブプライム）と比べる声もあります。ただ、4890億ドルのうち約4110億ドルは、格付けの高い会社の社債です。格付けは、お金を貸す相手の成績表のようなものです。収入の少ない人への住宅ローンとは、中身が違います。</p></div>
+<div class="notes-src" id="notes-rating"><p>一方で、成績表が当てにならないこともあります。格付け会社のムーディーズは、2006年に8690億ドル分の住宅ローンの証券に最高の格付けをつけ、そのうち83%が後に格下げされました（米国の金融危機調査委員会の報告）。格付けが高いから安心、とは言い切れません。</p><p>この章で分かること：お金の出どころが「稼ぎ」から「借りたお金」に変わると、株価は会社の業績だけでなく、貸す側の気分でも動くようになります。</p></div>
+<div class="notes-src" id="notes-cw"><p>借金で建てる店が増えると、最初に苦しくなるのは、稼ぎが一番少ない店です。AI では、それが CoreWeave です。</p><p>CoreWeave は、Nvidia の AI チップを借金で買い、AI の会社に貸し出す会社です。お店で言えば、ローンで厨房の機械を買い込み、それを他の店に貸して家賃を取る会社です。</p><p>決算も確かめました。7〜9月の売上は前年の約2.7倍に伸びました。それでも最終損益は7億900万ドルの赤字です。会社自身が「今の金利では、担保なしの借金はしない」と述べています。</p></div>
+<div class="notes-src" id="notes-price"><p>社債の値段を見ます。11月初めの取引で、額面100の社債が約80で取引され、利回りは約15〜16%でした。利回り15%は、「この会社に貸すなら、毎年15%もらわないと割に合わない」と市場が見ているということです。米国債なら、何もしなくても5%前後がもらえる時期の話です。</p><p>もう1つ、倒産保険（CDS）の料金も見ます。CDS は、貸したお金が返ってこなかったときに代わりに払ってもらう保険です。CoreWeave の保険料は、年に11〜13%ほどでした。100万円を守るのに、毎年11万〜13万円かかる計算になります。</p><p>この章で分かること：危なさは、一番弱い借り手の社債の値段に最初に出ます。株価より先に、ここを見ます。</p></div>
+<div class="notes-src" id="notes-nvda"><p>弱い店の社債が安くなると、次に気になるのは、お金を貸す側がまだ貸してくれるかどうかです。</p><p>まず Nvidia です。Nvidia の倒産保険の料金は、1か月で76%上がりました（CNBC）。Broadcom は49%、Amazon は44%上がっています。上がり方だけを聞くと怖く聞こえますが、Nvidia の料金は、1億ドルを守るのに年約139万ドル、率にして約1.4%です。これは格付けで言えば BB 程度の値段で、倒産が近いと見られる水準ではありません。CoreWeave の料金と比べると、およそ8分の1から9分の1です。上がり方は大きくても、元の水準が低いのです。</p></div>
+<div class="notes-src" id="notes-fund"><p>次に、ファンドが会社に貸すお金です。これをプライベートクレジットと呼びます。銀行ではなく、投資家から集めたお金を会社に貸す仕組みです。フィッチの集計では、返済が遅れた割合が8月に6.3%と、過去最高になりました。</p><p>Blue Owl という運用会社の技術系のファンドでは、7〜9月に、ファンドの39%分の解約の申し込みが来ました。でも、払い戻せたのは申し込みの12.8%だけでした。払い戻せるのは一度にファンドの5%まで、という決まりがあるからです。お店で言えば、出資者が「お金を返して」と列を作っても、窓口が少ししか開かない状態です。</p><p>この章で分かること：貸す側の不安は、まずファンドの側に出ています。そして、解約に上限のある商品は、出たいときにすぐには出られません。</p></div>
+<div class="notes-src" id="notes-ipo"><p>借金だけでなく、株を売って建設費を集める会社もあります。その一番大きな例が、11月に上場した Anthropic です。AI の Claude を作っている会社です。</p><p>株価から見ます。公開価格は83ドル、初日の終値は97.17ドルで、17%上がりました。時価総額は、公開価格で計算すると約1.5兆ドル、初日の終値で計算すると約1.76兆ドルです。同じ会社でも、どの株価で計算したかで数字が変わります。ニュースの時価総額を見るときは、いつの株価かを確かめてください。</p></div>
+<div class="notes-src" id="notes-fin"><p>決算です。7〜9月の売上は約170億ドルで、前の3か月から47%増えました。その前の期は144%増だったので、伸びは鈍っています。営業損益は、4〜6月の9.7億ドルの黒字から、5.7億ドルの赤字に変わりました。手元には、現金956億ドルと短期の投資363億ドルがあります。</p><p>一方で、計算に使うチップやデータセンターへの支払いの約束は、合計で約8954億ドルあります。1年の売上の何倍もの約束を、先に結んでいる形です。</p></div>
+<div class="notes-src" id="notes-rival"><p>売上の偏りも見ます。企業向けカードの会社 Ramp のデータでは、OpenAI と Anthropic の企業向けの売上の80%が、上位1%の顧客から来ています。ただし、これは Ramp を使っている会社の中だけの数字です。</p><p>ライバルの OpenAI は、300億ドルをめざす資金集めの最初の締め切りで110億ドルを集めました。評価額は1.25兆ドルで、希望していた1.4兆ドルには届いていません。</p></div>
+<div class="notes-src" id="notes-member"><p>会員に関係する事実が2つあります。1つ目、Anthropic は12月21日にナスダック100に入る見込みです。ナスダック100に連動する投資信託を持っている人は、自動的にこの株を持つことになります。2つ目、創業者の会社が議決権の50.1%を持ちます。一般の株主が投票で結果を変えることはできません。</p><p>この章で分かること：自分の投資信託に何が入るかは、自分で確かめられます。</p></div>
+<div class="notes-src" id="notes-pros"><p>店にお金を出しているのは、最後はプロの投資家です。その人たちの気分は、調査の数字で分かります。</p><p>バンク・オブ・アメリカが11月に、169人のファンドマネージャー（運用額は合計4610億ドル）に聞いた調査があります。景気後退が来ると答えた人は、たった3%でした。つまり、ほとんどの人は景気は大丈夫だと見ています。</p><p>それなのに、ハイテク株を多めに持つ人の割合は、37%から12%に下がりました。2006年6月以来の大きな減り方です。そして52%が、「半年以内に巨大IT企業が設備投資を減らす」と予想しています。一番の心配として挙がったのは、AI バブルでした。</p><p>景気は大丈夫と見ながら、AI 株からは離れる。プロが心配しているのは景気全体ではなく、AI への投資の行き過ぎだと読めます。</p></div>
+<div class="notes-src" id="notes-politics"><p>政治の動きもあります。中間選挙の日、10州で41件のデータセンターの住民投票があり、40件で規制が通りました。お店で言えば、近所の人が「これ以上ここに店を建てないで」と言い始めた状態です。建てる場所が減れば、借金で建てる計画の前提も変わります。</p><p>この章で分かること：プロの気分は、調査の数字で確かめられます。</p></div>
+<div class="notes-src" id="notes-habits"><p>この2週間、ネットには「遂に」「崩壊」「逃げて」という見出しが並びました。数字を確かめていくと、数字そのものは報道と合っているものが多くありました。大げさになるのは、数字につける言葉のほうです。見分け方を4つ紹介します。</p><p>1つ目、見出しは言い切り、中身は弱める。見出しは「遂に」「消えました」なのに、中では「断定するつもりはない」と言っている。</p><p>2つ目、比べる相手がずれる。格付けの高い会社の社債を、サブプライムローンと並べる。</p><p>3つ目、一部を全体にする。弱い1社の話を、業界全体や銀行全体の話にする。</p><p>4つ目、怖い話のあとに案内が来る。不安をあおったあとに、有料の講座や相談会の案内が入る。</p><p>だから見るときは、数字は使い、言葉は外して読む。これが今日の一番の持ち帰りです。</p></div>
+<div class="notes-src" id="notes-sum"><p>今日の問いに戻って答えます。AI 株の急落は、建設費が稼ぎから借金に変わったところから始まり、一番弱い借り手と、ファンドの側に不安が出ています。次に見るのは、次の3つの数字です。</p><p>1つ目、格付けの低い会社の社債の上乗せ金利。お金を貸す側の不安が最初に出ます。</p><p>2つ目、AI の弱い借り手（CoreWeave など）の社債の値段。額面100に対していくらか。11月初めは約80でした。</p><p>3つ目、巨大IT企業の設備投資の発表。プロの52%が「減る」と見ています。</p><p>会員への問い：あなたの投資信託には、何がどれだけ入っていますか。12月21日の前に、一度中身を見てください。</p></div>
+<script>
+// 数字の台帳（点検の道具が読む）：ページの数だけ
+const DATA = {pages: 18};
+(function(){
+  const stage=document.getElementById('stage');
+  const slides=[...document.querySelectorAll('section.page')];
+  const total=slides.length;
+  let cur=0;
+  const mq=matchMedia('(max-width: 820px) and (orientation: portrait)');
+  function fit(){
+    document.documentElement.classList.toggle('mobile',mq.matches);
+    if(mq.matches){stage.style.transform='';return}
+    const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+s+')';
+  }
+  if(mq.addEventListener)mq.addEventListener('change',fit);
+  addEventListener('resize',fit);fit();
+
+  const FOOT="TriFuse・未来塾 ｜ AI相場のこの2週間（数字は報道で確認、2026年11月30日時点） v1.0";
+  slides.forEach((s,i)=>{
+    if(i===0)return;
+    const f=document.createElement('div');f.className='ft';
+    f.innerHTML='<span>'+FOOT+'</span><span class="no">'+String(i+1).padStart(2,'0')+' / '+total+'</span>';
+    s.appendChild(f);
+  });
+
+  function go(i){
+    i=Math.max(0,Math.min(total-1,i));
+    slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.toggle('on',k===i);s.classList.toggle('prev',k<i)});
+    cur=i;
+    document.getElementById('progress').style.width=((i+1)/total*100)+'%';
+    const src=document.getElementById('notes-'+slides[i].dataset.n);
+    document.getElementById('notesBody').innerHTML=src?src.innerHTML:'';
+    document.getElementById('notesHead').textContent='台本　'+(i+1)+' / '+total;
+    setStep(slides[i],0);
+    onEnter(slides[i]);
+    if(mq.matches)window.scrollTo(0,0);
+    try{history.replaceState(null,'','#p'+(i+1))}catch(e){}
+  }
+  // 段階表示：data-s の要素は段階の数が届くと .on になり、スライドに s1..sN が付く
+  function setStep(s,n){
+    s.dataset.cur=n;
+    s.querySelectorAll('[data-s]').forEach(el=>el.classList.toggle('on',+el.dataset.s<=n));
+    for(let k=1;k<=8;k++)s.classList.toggle('s'+k,k<=n);
+    const max=+s.dataset.steps||0;
+    s.querySelectorAll('[data-next]').forEach(b=>{b.textContent=n>=max?'もう一度見る ↺':'次の段階 ▶'});
+  }
+  function step(s){
+    const max=+s.dataset.steps||0,n=+s.dataset.cur||0;
+    if(n<max){setStep(s,n+1);return true}
+    return false;
+  }
+  function next(){if(step(slides[cur]))return;go(cur+1)}
+  function prev(){go(cur-1)}
+  document.getElementById('bNext').onclick=next;
+  document.getElementById('bPrev').onclick=prev;
+  document.getElementById('bToc').onclick=()=>go(0);
+  let tx=null,ty=null;
+  addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY},{passive:true});
+  addEventListener('touchend',e=>{if(tx===null)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;tx=null;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?go(cur+1):go(cur-1)}},{passive:true});
+  const notes=document.getElementById('notes');
+  document.getElementById('bNotes').onclick=()=>notes.classList.toggle('show');
+  function full(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+  document.getElementById('bFull').onclick=full;
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+    else if(e.key==='n'||e.key==='N')notes.classList.toggle('show');
+    else if(e.key==='o'||e.key==='O')go(0);
+    else if(e.key==='f'||e.key==='F')full();
+    else if(e.key==='Home')go(0);
+    else if(e.key==='End')go(total-1);
+  });
+  document.querySelectorAll('[data-next]').forEach(b=>b.onclick=e=>{e.stopPropagation();const s=b.closest('.slide');if(!step(s))setStep(s,0)});
+  document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=e=>{e.stopPropagation();setStep(b.closest('.slide'),0)});
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+  document.querySelectorAll('.tap').forEach(el=>el.onclick=()=>step(el.closest('.slide')));
+
+  function onEnter(s){
+    s.querySelectorAll('.count').forEach(el=>{
+      const to=parseFloat(el.dataset.to),dec=+el.dataset.dec||0,t0=performance.now(),d=1300;
+      (function tick(t){const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=(to*e).toLocaleString(undefined,{minimumFractionDigits:dec,maximumFractionDigits:dec});if(p<1)requestAnimationFrame(tick)})(t0);
+    });
+  }
+  setTimeout(()=>document.getElementById('help').classList.add('hide'),6000);
+  // #p3 と #3 のどちらでも、そのページを開く
+  function fromHash(){const m=/^#p?(\d+)$/.exec(location.hash);return m?Math.max(1,Math.min(total,+m[1])):1}
+  addEventListener('hashchange',()=>{const n=fromHash();if(n-1!==cur)go(n-1)});
+  go(fromHash()-1);
+})();
+
+</script>
+</body></html>
