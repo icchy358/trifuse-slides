@@ -828,5 +828,68 @@ button{font-family:inherit;cursor:pointer}
    });
 */
 </script>
-</body>
+<style>
+#toc{position:fixed;inset:0;z-index:200;background:rgba(15,27,45,.55);display:none;align-items:center;justify-content:center}
+#toc.show{display:flex}
+#toc .tocin{background:#fff;border-radius:16px;width:min(1240px,97vw);max-height:95vh;overflow:auto;padding:14px 16px 16px;box-shadow:0 20px 60px rgba(0,0,0,.3);font-family:var(--font,'Noto Sans JP',sans-serif)}
+#toc .tochd{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+#toc .tochd b{font-size:22px;color:#13293D}
+#toc .tochd span{font-size:14px;color:#4D6373;flex:1}
+#toc .tocx{border:none;background:#EEF2F6;border-radius:8px;width:40px;height:40px;font-size:18px;cursor:pointer;color:#13293D}
+#toc .tocgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}@media (max-width:1180px){#toc .tocgrid{grid-template-columns:repeat(4,1fr)}}
+#toc .tocit{border:2px solid #D8DFE8;border-radius:12px;padding:6px 8px;background:#fff}
+#toc .tocit.now{border-color:#1B6B7A;background:#EEF7F8}
+#toc .tocit button{display:block;width:100%;text-align:left;border:none;background:none;cursor:pointer;font:inherit;padding:4px 6px;border-radius:8px}
+#toc .tocit button:hover{background:#E6F2F4}
+#toc .toch{font-size:16px;font-weight:900;color:#1B6B7A}
+#toc .tocs{font-size:12.5px;font-weight:700;color:#4D6373;line-height:1.35}
+#toc .tocs::before{content:"→ ";color:#9AAAB8}
+@media (max-width:900px){#toc .tocgrid{grid-template-columns:repeat(2,1fr)}}.mobile #toc .tocgrid{grid-template-columns:1fr}
+.mobile #toc .toch{font-size:17px}.mobile #toc .tocs{font-size:14px}
+.hd .tocbtn{position:absolute;right:56px;top:34px;z-index:3}
+.mobile .hd .tocbtn{position:static;margin-top:8px;align-self:flex-start}
+</style>
+<script>
+(function(){
+  function init(tries){
+    var D=window.deck;
+    if(!D||!D.slides){ if((tries||0)<50) setTimeout(function(){init((tries||0)+1)},100); return; }
+    var slides=[].slice.call(D.slides), groups=[], last=null;
+    slides.forEach(function(s,i){
+      var c=s.querySelector('.hd .chap'); var t=c?c.textContent.trim():(i===0?'表紙':'');
+      var h=s.querySelector('.hd h2')||s.querySelector('h1'); var ht=h?h.textContent.trim():'';
+      if(i===0&&!c) t='表紙';
+      if(t!==last||!groups.length){ groups.push({t:t||('p.'+(i+1)),pages:[]}); last=t; }
+      groups[groups.length-1].pages.push({i:i,h:ht});
+    });
+    var esc=function(x){return x.replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})};
+    var box=document.createElement('div'); box.id='toc';
+    box.innerHTML='<div class="tocin" role="dialog" aria-label="目次"><div class="tochd"><b>目次</b><span>押すと、そのページへ飛びます（M キーでも開閉）</span><button class="tocx" aria-label="閉じる">✕</button></div><div class="tocgrid">'+
+      groups.map(function(g,k){return '<div class="tocit" data-k="'+k+'"><button class="toch" data-go="'+g.pages[0].i+'">'+esc(g.t)+'</button>'+
+        g.pages.map(function(p){return p.h?'<button class="tocs" data-go="'+p.i+'">'+esc(p.h)+'</button>':''}).join('')+'</div>'}).join('')+'</div></div>';
+    document.body.appendChild(box);
+    function mark(){ var cur=D.cur, a=0; groups.forEach(function(g,k){ if(g.pages[0].i<=cur) a=k; });
+      [].forEach.call(box.querySelectorAll('.tocit'),function(el,k){ el.classList.toggle('now',k===a); }); }
+    function open(){ mark(); box.classList.add('show'); }
+    function close(){ box.classList.remove('show'); }
+    box.addEventListener('click',function(e){ var b=e.target.closest('[data-go]'); if(b){ D.go(+b.dataset.go); close(); return; }
+      if(e.target===box||e.target.closest('.tocx')) close(); });
+    var nav=document.getElementById('nav');
+    if(nav){ var nb=document.createElement('button'); nb.className='wide'; nb.id='bToc'; nb.title='目次（M）'; nb.textContent='目次'; nb.onclick=open;
+      nav.insertBefore(nb, document.getElementById('bNotes')); }
+    slides.forEach(function(s,i){
+      var sb=s.querySelector('.stepbar'), b=document.createElement('button'); b.className='btn'; b.type='button'; b.textContent='目次'; b.onclick=open;
+      if(sb){ sb.insertBefore(b, sb.firstChild); }
+      else { var hd=s.querySelector('.hd'); if(hd&&i>0){ b.className='btn tocbtn'; hd.appendChild(b); } }
+    });
+    document.addEventListener('keydown',function(e){
+      if(e.target&&e.target.tagName==='INPUT') return;
+      if(e.key==='m'||e.key==='M'){ e.preventDefault(); e.stopPropagation(); box.classList.contains('show')?close():open(); }
+      else if(e.key==='Escape'&&box.classList.contains('show')){ close(); }
+      else if(box.classList.contains('show')&&['ArrowRight','ArrowLeft',' ','Enter','PageDown','PageUp'].indexOf(e.key)>=0){ close(); }
+    },true);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){init(0)}); else init(0);
+})();
+</script></body>
 </html>
