@@ -1,7 +1,7 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>円の力を測る、2つの道具</title>
+<title>円が動くと、その先で何が起きるのか</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -511,8 +511,80 @@ b.c1,.c1t{color:var(--t1)} b.c2,.c2t{color:var(--t2)}
 .mobile .toolcard svg{max-height:190px}
 .mobile .sumi>svg{width:80px!important;height:80px!important}
 .mobile .chartc .mshow{display:block}
+
+/* ===== v2.0「その先」用 ===== */
+.mapw{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:center}
+.mapc{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:32px;font-weight:900;color:var(--ink)}
+.mapc small{font-size:24px;color:var(--ink2);font-weight:700}
+.mapc .mapcoin{width:250px;height:290px}
+.mapg{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dest{padding:18px 24px!important}
+.dh{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.dh .ico{width:44px;height:44px;color:var(--ink);flex:none}
+.dh h4{font-size:29px!important;margin:0!important;flex:1}
+.when{font-size:21px;font-weight:900;color:#B5500F;background:#FFF1E6;border-radius:40px;padding:4px 14px;white-space:nowrap}
+.dest p,.tl4 p{font-size:23.5px!important;line-height:1.55!important}
+.why3 .card{display:flex;flex-direction:column;gap:10px;padding:20px 24px}
+.why3 .tag{align-self:flex-start;font-size:23px;font-weight:900}
+.why3 .wic{width:64px;height:64px;color:var(--ink)}
+.why3 p{font-size:23.5px!important;line-height:1.55!important}
+.then{margin-top:auto!important;background:#F2F5F9;border-radius:12px;padding:10px 14px}
+.then b{display:block;font-size:19px;color:var(--ink2)}
+.th2{grid-template-columns:1fr 1fr!important;align-items:start}
+.cs{padding:14px 22px!important}
+.cs h4{font-size:26px!important;margin-bottom:4px!important}
+.cs p{font-size:22.5px!important;line-height:1.5!important}
+.tlaxis{display:grid;grid-template-columns:repeat(4,1fr);gap:21px;position:relative;padding-top:8px}
+.tlaxis::before{content:"";position:absolute;left:0;right:30px;top:24px;height:5px;background:linear-gradient(90deg,#F88039,#FEDA37 60%,#82D548);border-radius:3px}
+.tlaxis::after{content:"";position:absolute;right:8px;top:14px;border-left:26px solid #82D548;border-top:13px solid transparent;border-bottom:13px solid transparent}
+.tlaxis span{position:relative;font-size:22px;font-weight:900;color:var(--ink);padding-top:30px}
+.tlaxis span::before{content:"";position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:50%;background:#16233A}
+.tl4 .card{padding:16px 20px}
+.tl4 .dh h4{font-size:27px!important}
+.co{display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:center;padding:18px 26px!important}
+.co .cic{width:90px;height:90px;color:var(--ink)}
+.co p{font-size:23.5px!important;line-height:1.55!important}
+.itab{width:100%;border-collapse:collapse;margin-top:10px;font-size:22px}
+.itab th{font-size:18px;color:var(--ink2);text-align:left;font-weight:700;padding:4px 8px;border-bottom:2px solid var(--rule)}
+.itab td{padding:8px;border-bottom:1px solid var(--rule);font-weight:700;color:var(--ink);font-family:var(--mono)}
+.itab td:first-child{font-family:var(--font)}
+.chain4{position:relative}
+.chain4 .card{display:flex;flex-direction:column;gap:6px;padding:18px 22px;position:relative}
+.chain4 .card:not(:last-child)::after{content:"▶";position:absolute;right:-19px;top:50%;transform:translateY(-50%);font-size:20px;color:#8A9AB0}
+.chain4 p{font-size:23px!important;line-height:1.55!important}
+.chain4 .hot{border-color:#B5500F;border-width:2.25px}
+.chain4 .hot .big2{color:#B5500F!important}
+.ctab{display:flex;flex-direction:column;gap:10px}
+.ctab .hrow,.ctab .crow{display:grid;grid-template-columns:.82fr 1.25fr 1.15fr;gap:26px}
+.ctab .hrow{padding:0 26px;font-size:21px;font-weight:900;color:var(--ink2)}
+.ctab .crow{padding:14px 26px!important;align-items:start}
+.ctab .crow p{font-size:23px!important;line-height:1.5!important;margin:0!important}
+.ctab .crow p.sig{font-size:25px!important;font-weight:900;color:var(--ink)!important}
+.ctab .crow p.sig small{display:block;font-size:19px;font-weight:700;color:var(--ink2)}
+.ctab .crow p:last-child{font-weight:700;color:var(--ink)!important}
+.vs2 .card h4{font-size:30px!important}
+.vs2 .q{font-size:28px!important;font-weight:900;margin:6px 0 8px!important}
+.vsa{background:#F2F5F9!important;border-color:#C9D2DE!important}
+.vsa .q{color:#5A6B82!important}
+.vsb{border-color:#2B5FA8!important;border-width:2.25px!important}
+.vsb .q{color:#2B5FA8!important}
+/* v2.0 文字の大きさ調整 */
+.why3 p{font-size:25px!important}
+.tl4 p{font-size:24.5px!important}
+.chain4 p{font-size:25px!important}
+.ctab .crow{padding:18px 28px!important}
+.ctab .crow p{font-size:25.5px!important}
+.ctab .crow p.sig{font-size:28px!important}
+.ctab .crow p.sig small{font-size:20px}
+.ctab .hrow{font-size:22px}
+.m43{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;padding:12px 24px!important}
+.m43 .big2{margin:0!important}
+.m43 p:not(.big2){font-size:23px!important;line-height:1.5!important}
+.itab{font-size:24px}
+.vs2 p{font-size:25.5px!important}
+.dest p{font-size:25px!important}
 </style></head>
-<body class="theme-photo noimg" data-foot="円の力を測る、2つの道具（BIS 2026年10月分・強弱ランキング 2026年8月7日分） v1.2">
+<body class="theme-photo noimg" data-foot="円が動くと、その先で何が起きるのか（BIS 2026年10月分・強弱ランキング 2026年8月7日分・為替と金利は2026年12月7日時点） v2.0">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-user" viewBox="0 0 64 64"><circle cx="32" cy="18" r="9"/><path d="M14 58c0-13 8-22 18-22s18 9 18 22"/></symbol>
 <symbol id="i-users" viewBox="0 0 64 64"><circle cx="22" cy="20" r="8"/><path d="M6 54c0-11 7-19 16-19s16 8 16 19"/><circle cx="44" cy="22" r="7"/><path d="M36 37c3-2 5-3 8-3 8 0 14 7 14 17"/></symbol>
@@ -557,17 +629,17 @@ b.c1,.c1t{color:var(--t1)} b.c2,.c2t{color:var(--t2)}
 <div id="progress"></div>
 <section class="slide page" data-n="title">
 <div class="cover"><div class="cover-text">
- <p class="kicker">はじめての人向け ｜ 円安のニュースを、自分の判断に使う</p>
- <p class="cover-q">「円安」と聞いたとき、何を見れば、何を決められるのか</p>
- <h1 class="head">円の力を測る、2つの道具</h1>
- <p class="sub">毎日測る<b class="c1">体温計</b>＝世界通貨強弱ランキング。<br>長い記録と比べる<b class="c2">健康診断</b>＝BIS の実質実効為替レート。<br>暮らし・投資家・会社の3つの立場で、使い方を見ます。</p>
+ <p class="kicker">はじめての人向け ｜ 円安・円高のニュースを「その先」まで読む</p>
+ <p class="cover-q">「円安」のニュースのあと、自分に何が届くのか</p>
+ <h1 class="head">円が動くと、その先で何が起きるのか</h1>
+ <p class="sub">円の動きは、数か月〜数年先の値札・給料・会社の利益・金利の<b>予告</b>です。<br>毎日測る<b class="c1">体温計</b>（世界通貨強弱ランキング）と、長い記録と比べる<b class="c2">健康診断</b>（BIS の実質実効為替レート）で、その予告を読みます。</p>
  <div class="toc">
-  <button data-go="1"><span class="n">1</span>円の力とは</button>
-  <button data-go="2"><span class="n">2</span>2つの道具を一言で</button>
-  <button data-go="3"><span class="n">3</span>体温計（強弱ランキング）</button>
-  <button data-go="5"><span class="n">4</span>健康診断（BIS）</button>
-  <button data-go="7"><span class="n">5</span>暮らし・投資家・会社</button>
-  <button data-go="10"><span class="n">6</span>3つの習慣とまとめ</button>
+  <button data-go="1"><span class="n">1</span>円の力と、その先の地図</button>
+  <button data-go="3"><span class="n">2</span>円が売られる理由と体温計</button>
+  <button data-go="5"><span class="n">3</span>その先：値札・給料・会社・国</button>
+  <button data-go="9"><span class="n">4</span>急な円高のその先</button>
+  <button data-go="10"><span class="n">5</span>長い割安のその先（健康診断）</button>
+  <button data-go="11"><span class="n">6</span>家計・投資家・会社の備えとまとめ</button>
  </div>
  <button class="btn pr start" data-go="1">はじめる ▶</button>
 </div>
@@ -591,143 +663,171 @@ b.c1,.c1t{color:var(--t1)} b.c2,.c2t{color:var(--t2)}
   <path d="M30 250h140M30 226h100" stroke="#D8DFE8" stroke-width="8" stroke-linecap="round"/>
  </g>
  <text x="155" y="705" text-anchor="middle" font-size="36" font-weight="900" fill="#2B5FA8">体温計</text>
- <text x="155" y="742" text-anchor="middle" font-size="24" fill="#5A6B82">毎日、変化を測る</text>
+ <text x="155" y="742" text-anchor="middle" font-size="24" fill="#5A6B82">毎日、円の動きを測る</text>
  <text x="520" y="705" text-anchor="middle" font-size="36" font-weight="900" fill="#1F7A63">健康診断</text>
- <text x="520" y="742" text-anchor="middle" font-size="24" fill="#5A6B82">長い記録と比べる</text>
+ <text x="520" y="742" text-anchor="middle" font-size="24" fill="#5A6B82">長い記録と比べた割安度</text>
 </svg>
 <div class="brandbar"></div></div>
 </section>
 
 <section class="slide page hasbr" data-n="power" data-steps="3">
-<header class="hd"><span class="chap">1. 円の力とは</span><h2 class="head">円の力＝1万円で、外国の物がいくつ買えるか</h2><span class="num">02</span></header>
+<header class="hd"><span class="chap">1. 円の力と、その先の地図</span><h2 class="head">円の力＝1万円で、外国の物がいくつ買えるか</h2><span class="num">02</span></header>
 <p class="bridge"><span class="bk">分かったこと</span>（はじまり）<i class="ar">→</i><span class="bk now">このページ</span>円の力を「1万円で買える数」で見る</p>
 <div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-wallet"/></svg><b>あなたの1万円</b><small>日本円</small></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-shop"/></svg><b>アメリカのお店</b><small>5ドルのハンバーガー（たとえ）</small></span><span class="ci o"><svg class="ico"><use href="#i-bank"/></svg><b>両替</b><small>1ドル＝何円</small></span></div>
 <div class="body vc" style="display:flex;flex-direction:column;gap:14px">
  <div class="card brow sv" data-s="0"><div class="yr">2020年<small>1ドル＝106.8円・1個5ドル</small></div><div class="bgs"><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg class="ghost"><use href="#burger"/></svg><span class="clip" style="width:70%"><svg><use href="#burger"/></svg></span></span></div><div class="cnt">18.7<small>個</small></div></div>
  <div class="card brow sv" data-s="1"><div class="yr">2026年9月<small>1ドル＝156.4円・1個6.51ドル</small></div><div class="bgs"><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg class="ghost"><use href="#burger"/></svg><span class="clip" style="width:80%"><svg><use href="#burger"/></svg></span></span><span class="bgx"><svg class="ghost"><use href="#burger"/></svg></span><span class="bgx"><svg class="ghost"><use href="#burger"/></svg></span><span class="bgx"><svg class="ghost"><use href="#burger"/></svg></span><span class="bgx"><svg class="ghost"><use href="#burger"/></svg></span><span class="bgx"><svg class="ghost"><use href="#burger"/></svg></span><span class="bgx"><svg class="ghost"><use href="#burger"/></svg></span><span class="bgx"><svg class="ghost"><use href="#burger"/></svg></span><span class="bgx"><svg class="ghost"><use href="#burger"/></svg></span><span class="bgx"><svg class="ghost"><use href="#burger"/></svg></span></div><div class="cnt">9.8<small>個</small></div></div>
- <p class="ans sv" data-s="2"><b>ここで見ること</b>同じ1万円でも、外国の物を買う力はほぼ半分。輸入に頼るガソリンや小麦も、同じ仕組みで高くなる。</p>
- <div class="card sv" data-s="3" style="border-color:#2B5FA8;padding:16px 28px"><h4 style="color:#2B5FA8">今日の問い</h4><p style="font-weight:900;color:var(--ink)!important">円の力をどう測り、暮らし・投資・会社の判断にどう使うか。</p></div>
- <p class="mini">たとえの前提（仮定）：2020年にアメリカで5ドルのハンバーガーがあるとします。値上がりはハンバーガーの実際の値段ではなく、アメリカ全体の消費者物価の上がり方（2020年平均から+30%）で計算しました。為替と物価は BIS の月平均（2026年9月分）です。</p>
+ <p class="ans sv" data-s="2"><b>ここで見ること</b>同じ1万円でも、外国の物を買う力はほぼ半分。2026年12月7日は1ドル＝160円台後半で、さらに円安が進んでいる。</p>
+ <div class="card sv" data-s="3" style="border-color:#2B5FA8;padding:16px 28px"><h4 style="color:#2B5FA8">今日の問い</h4><p style="font-weight:900;color:var(--ink)!important">円が動くと、その先で何が、いつ、どれだけ起きるのか。自分はどう備えればいいのか。</p></div>
+ <p class="mini">たとえの前提（仮定）：2020年にアメリカで5ドルのハンバーガーがあるとします。値上がりはアメリカ全体の消費者物価の上がり方（2020年平均から+30%）で計算しました。為替と物価は BIS の月平均（2026年9月分）です。</p>
  <div class="stepbar"><button class="btn pr" data-next>次の段階 →</button><button class="btn" data-reset>最初から</button><span class="hint">→ キーでも進む</span></div>
 </div></section>
 
-<section class="slide page hasbr" data-n="tools" data-steps="2">
-<header class="hd"><span class="chap">2. 2つの道具</span><h2 class="head">道具は2つ。毎日測る体温計と、長い記録と比べる健康診断</h2><span class="num">03</span></header>
-<p class="bridge"><span class="bk">分かったこと</span>1万円で買えるハンバーガーは18.7個から9.8個に<i class="ar">→</i><span class="bk now">このページ</span>円の力を測る2つの道具</p>
-<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-yen"/></svg><b>円</b><small>日本のお金</small></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-thermo"/></svg><b>世界通貨強弱ランキング</b><small>体温計</small></span><span class="ci o"><svg class="ico"><use href="#i-clip"/></svg><b>BIS のページ</b><small>健康診断</small></span></div>
-<div class="body vc" style="display:flex;flex-direction:column;gap:20px">
- <div class="g2">
-  <div class="card c1 toolcard sv" data-s="0">
-   <svg viewBox="0 0 180 320" width="180" height="320"><rect x="55" y="10" width="70" height="220" rx="35" fill="#fff" stroke="#2B5FA8" stroke-width="8"/><rect x="78" y="90" width="24" height="160" rx="12" fill="#2B5FA8"/><circle cx="90" cy="255" r="50" fill="#2B5FA8"/><path d="M138 50h24M138 90h24M138 130h24M138 170h24" stroke="#2B5FA8" stroke-width="6" stroke-linecap="round"/><text x="90" y="268" text-anchor="middle" font-size="40" font-weight="900" fill="#fff">¥</text></svg>
-   <div><span class="tool t1"><svg class="ico"><use href="#i-thermo"/></svg>体温計</span><h4 style="margin-top:10px">世界通貨強弱ランキング</h4>
-   <dl class="kv"><dt>測る間隔</dt><dd>毎日</dd><dt>測るもの</dt><dd>為替レートだけ</dd><dt>見る期間</dt><dd>1週間〜1年</dd><dt>分かること</dt><dd>円が急に売られたり、買われたりしていないか</dd></dl></div>
-  </div>
-  <div class="card c2 toolcard sv" data-s="1">
-   <svg viewBox="0 0 180 320" width="180" height="320"><rect x="10" y="40" width="160" height="250" rx="16" fill="#fff" stroke="#1F7A63" stroke-width="8"/><rect x="55" y="20" width="70" height="42" rx="10" fill="#1F7A63"/><path d="M30 165H150" stroke="#1F7A63" stroke-width="4" stroke-dasharray="9 7" opacity=".55"/><path d="M30 110 L55 100 L80 135 L105 155 L130 175 L150 205" stroke="#1F7A63" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 255h120M30 233h84" stroke="#D8DFE8" stroke-width="7" stroke-linecap="round"/></svg>
-   <div><span class="tool t2"><svg class="ico"><use href="#i-clip"/></svg>健康診断</span><h4 style="margin-top:10px">BIS の実質実効為替レート</h4>
-   <dl class="kv"><dt>測る間隔</dt><dd>月に1回（BIS の発表）</dd><dt>測るもの</dt><dd>為替＋物価の差</dd><dt>見る期間</dt><dd>1994年から今まで</dd><dt>分かること</dt><dd>長い記録と比べて、円が割安か割高か</dd></dl></div>
+<section class="slide page hasbr" data-n="map" data-steps="4">
+<header class="hd"><span class="chap">1. 円の力と、その先の地図</span><h2 class="head">円の動きは「予告」。その先の4か所に、時間差で届く</h2><span class="num">03</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>1万円で買える数は18.7個から9.8個に<i class="ar">→</i><span class="bk now">このページ</span>円が売られたあと、どこに・いつ届くか</p>
+<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-yen"/></svg><b>円</b><small>売られる＝円安</small></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-house"/></svg><b>家計</b></span><span class="ci o"><svg class="ico"><use href="#i-factory"/></svg><b>会社</b></span><span class="ci o"><svg class="ico"><use href="#i-bank"/></svg><b>政府と日銀</b></span></div>
+<div class="body vc" style="display:flex;flex-direction:column;gap:14px">
+ <div class="mapw">
+  <div class="mapc"><svg viewBox="0 0 260 300" class="mapcoin"><circle cx="130" cy="110" r="96" fill="#FEDA37"/><circle cx="130" cy="110" r="76" fill="none" stroke="#E5B800" stroke-width="7"/><text x="130" y="152" text-anchor="middle" font-size="120" font-weight="900" fill="#8A6500">¥</text><path d="M130 214v54" stroke="#16233A" stroke-width="8"/><path d="M110 252l20 24 20-24" fill="none" stroke="#16233A" stroke-width="8"/></svg><b>円が売られる</b><small>＝円安</small></div>
+  <div class="mapg">
+   <div class="card dest sv" data-s="0"><div class="dh"><svg class="ico"><use href="#i-cart"/></svg><h4>① 値札</h4><span class="when">すぐ〜2年</span></div><p>ガソリンはすぐ、電気・ガスは2〜5か月後、パン・麺は半年ごと、食料品全体は1〜2年かけて上がる。</p></div>
+   <div class="card dest sv" data-s="1"><div class="dh"><svg class="ico"><use href="#i-wallet"/></svg><h4>② 給料</h4><span class="when">1〜3年遅れ</span></div><p>給料は物価を後から追いかける。追いつくまでの数年、家計が苦しくなる。</p></div>
+   <div class="card dest sv" data-s="2"><div class="dh"><svg class="ico"><use href="#i-stock"/></svg><h4>③ 会社の利益と株</h4><span class="when">すぐ</span></div><p>輸出する会社は利益がすぐ増え、株も上がりやすい。輸入する会社は仕入れ値が上がる。</p></div>
+   <div class="card dest sv" data-s="3"><div class="dh"><svg class="ico"><use href="#i-bank"/></svg><h4>④ 政府と日銀</h4><span class="when">数日〜数か月</span></div><p>急な円安には政府が介入し、物価が上がれば日銀が利上げ。住宅ローンや預金の金利に届く。</p></div>
   </div>
  </div>
- <p class="ans sv" data-s="2"><b>ここで見ること</b>体温計で変化に早く気づき、健康診断で前提を決める。どちらも「買う・売る」を決める道具ではなく、判断の材料。</p>
+ <p class="ans sv" data-s="4"><b>ここで見ること</b>「円が売られた」は出来事のはじまり。いつ・どこに・どれだけ届くかが分かれば、届く前に備えられる。</p>
  <div class="stepbar"><button class="btn pr" data-next>次の段階 →</button><button class="btn" data-reset>最初から</button><span class="hint">→ キーでも進む</span></div>
 </div></section>
 
-<section class="slide page hasbr" data-n="rankhow" data-steps="3">
-<header class="hd"><span class="chap">3. 体温計（世界通貨強弱ランキング）</span><h2 class="head">円とほかの49通貨を1対1で比べ、平均して点数にする</h2><span class="num">04</span></header>
-<p class="bridge"><span class="bk">分かったこと</span>道具は体温計と健康診断の2つ<i class="ar">→</i><span class="bk now">このページ</span>体温計の測り方</p>
-<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-yen"/></svg><b>円</b></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-globe"/></svg><b>ほかの49通貨</b><small>ドル・ユーロ・人民元など</small></span></div>
-<div class="body" style="display:flex;flex-direction:column;gap:14px">
- <div class="split">
-  <div class="card ill-card"><svg viewBox="0 0 900 600" style="width:100%;max-height:505px">
- <g stroke="#8A9AB0" stroke-width="3" stroke-dasharray="8 7"><line x1="450" y1="250" x2="450" y2="50"/><line x1="450" y1="250" x2="615" y2="77"/><line x1="450" y1="250" x2="736" y2="150"/><line x1="450" y1="250" x2="780" y2="250"/><line x1="450" y1="250" x2="736" y2="350"/><line x1="450" y1="250" x2="615" y2="423"/><line x1="450" y1="250" x2="450" y2="450"/><line x1="450" y1="250" x2="285" y2="423"/><line x1="450" y1="250" x2="164" y2="350"/><line x1="450" y1="250" x2="120" y2="250"/><line x1="450" y1="250" x2="164" y2="150"/><line x1="450" y1="250" x2="285" y2="77"/></g>
- <g><rect x="403" y="25" width="94" height="50" rx="25" fill="#fff" stroke="#8A9AB0" stroke-width="2.5"/><text x="450" y="59" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">ドル</text></g><g><rect x="554" y="52" width="123" height="50" rx="25" fill="#fff" stroke="#8A9AB0" stroke-width="2.5"/><text x="615" y="86" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">ユーロ</text></g><g><rect x="674" y="125" width="123" height="50" rx="25" fill="#fff" stroke="#8A9AB0" stroke-width="2.5"/><text x="736" y="159" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">人民元</text></g><g><rect x="718" y="225" width="123" height="50" rx="25" fill="#fff" stroke="#8A9AB0" stroke-width="2.5"/><text x="780" y="259" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">ポンド</text></g><g><rect x="674" y="325" width="123" height="50" rx="25" fill="#fff" stroke="#8A9AB0" stroke-width="2.5"/><text x="736" y="359" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">ウォン</text></g><g><rect x="554" y="398" width="123" height="50" rx="25" fill="#fff" stroke="#8A9AB0" stroke-width="2.5"/><text x="615" y="432" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">豪ドル</text></g><g><rect x="345" y="425" width="210" height="50" rx="25" fill="#fff" stroke="#8A9AB0" stroke-width="2.5"/><text x="450" y="459" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">スイスフラン</text></g><g><rect x="195" y="398" width="181" height="50" rx="25" fill="#fff" stroke="#8A9AB0" stroke-width="2.5"/><text x="285" y="432" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">カナダドル</text></g><g><rect x="59" y="325" width="210" height="50" rx="25" fill="#fff" stroke="#8A9AB0" stroke-width="2.5"/><text x="164" y="359" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">インドルピー</text></g><g><rect x="15" y="225" width="210" height="50" rx="25" fill="#fff" stroke="#8A9AB0" stroke-width="2.5"/><text x="120" y="259" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">メキシコペソ</text></g><g><rect x="74" y="125" width="181" height="50" rx="25" fill="#fff" stroke="#8A9AB0" stroke-width="2.5"/><text x="164" y="159" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">トルコリラ</text></g><g><rect x="180" y="52" width="210" height="50" rx="25" fill="#EEF2F7" stroke="#8A9AB0" stroke-width="2.5"/><text x="285" y="86" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">ほか38通貨</text></g>
- <circle cx="450" cy="250" r="66" fill="#FEDA37" stroke="#E5B800" stroke-width="6"/>
- <text x="450" y="278" text-anchor="middle" font-size="76" font-weight="900" fill="#8A6500">¥</text>
- <g class="sv" data-s="1"><rect x="280" y="330" width="340" height="58" rx="14" fill="#2B5FA8"/><text x="450" y="369" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">平均 ＝ 円の点数</text></g>
- <g class="sv" data-s="2">
-  <rect x="40" y="522" width="820" height="66" rx="14" fill="#fff" stroke="#D8DFE8" stroke-width="2.5"/>
-  <text x="66" y="566" font-size="26" font-weight="900" fill="#16233A">1位</text>
-  <circle cx="140.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="154.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="169.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="183.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="198.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="212.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="227.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="241.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="256.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="270.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="285.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="299.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="314.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="328.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="343.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="357.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="372.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="386.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="401.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="415.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="430.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="444.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="459.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="473.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="488.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="502.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="517.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="531.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="546.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="560.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="575.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="589.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="604.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="618.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="633.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="647.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="662.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="676.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="691.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="705.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="720.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="734.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="749.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="763.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="778.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="792.5" cy="555" r="5" fill="#D8DFE8"/>
-  <text x="834" y="566" text-anchor="end" font-size="26" font-weight="900" fill="#16233A">50位</text>
-  <circle cx="444.5" cy="555" r="20" fill="#2B5FA8"/><text x="444.5" y="563" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">¥</text>
-  <text x="474.5" y="512" font-size="24" font-weight="900" fill="#2B5FA8">円は何位？</text>
- </g>
-</svg></div>
-  <div class="col">
-   <div class="card stepc sv" data-s="0"><span class="no">1</span><div><h4>1対1で比べる</h4><p>円とドル、円とユーロ…のように、49通貨と1つずつ比べる。期間の始めより円が上がったか、下がったか。</p></div></div>
-   <div class="card stepc sv" data-s="1"><span class="no">2</span><div><h4>平均して、円の点数にする</h4><p>49個の上がり下がりを平均する。どの通貨も同じ重みで数える。</p></div></div>
-   <div class="card stepc sv" data-s="2"><span class="no">3</span><div><h4>50通貨を点数の順に並べる</h4><p>これがランキング。期間は1週間・1か月・3か月・6か月・年初来・1年の6つ。</p></div></div>
-  </div>
+<section class="slide page hasbr" data-n="why" data-steps="3">
+<header class="hd"><span class="chap">2. 円が売られる理由と体温計</span><h2 class="head">円が売られる理由は3つ。理由が違えば、その先も違う</h2><span class="num">04</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>円の動きは、値札・給料・会社・国に時間差で届く<i class="ar">→</i><span class="bk now">このページ</span>そもそも、なぜ円が売られるのか</p>
+<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-users"/></svg><b>円を売り買いする人たち</b></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-house"/></svg><b>日本の家計・会社</b><small>原油や外国の株を買う</small></span><span class="ci o"><svg class="ico"><use href="#i-globe"/></svg><b>外国の投資家</b></span><span class="ci o"><svg class="ico"><use href="#i-bank"/></svg><b>日銀とアメリカの中央銀行</b><small>金利を決める</small></span></div>
+<div class="body vc" style="display:flex;flex-direction:column;gap:16px">
+ <div class="g3 why3">
+  <div class="card sv" data-s="0"><span class="tag">① 金利の差</span><svg class="ico wic"><use href="#i-bank"/></svg>
+   <p>お金は金利の高い方へ動く。政策金利は日本1.25%、アメリカ3.75〜4.00%。差は2.5〜2.75ポイント。</p>
+   <p class="then"><b>その先</b>差が縮まらない限り、円安はじわじわ続きやすい。</p></div>
+  <div class="card sv" data-s="1"><span class="tag">② 日本から出ていくお金</span><svg class="ico wic"><use href="#i-fuel"/></svg>
+   <p>原油・食料の輸入代金や、外国の株・投資信託を買うお金。払うときに円を売る。2026年は2月末のイラン攻撃とホルムズ海峡の封鎖で原油が上がり、払う額が増えた。</p>
+   <p class="then"><b>その先</b>原油高と円安が重なると、輸入の値段に二重に効く。</p></div>
+  <div class="card sv" data-s="2"><span class="tag">③ 世界の不安</span><svg class="ico wic"><use href="#i-shield"/></svg>
+   <p>不安が強まると、金利の低い円を借りて外国で運用していた人が、一斉に円を買い戻す。</p>
+   <p class="then"><b>その先</b>一気に円高に振れ、株の急落と重なりやすい（2024年8月）。</p></div>
  </div>
- <p class="ans sv" data-s="3"><b>ここで見ること</b>ドル1つと比べるより、「円そのものが売られているのか」が分かる。</p>
+ <p class="ans sv" data-s="3"><b>ここで見ること</b>①②は円安を長く続ける理由、③は急な円高の理由。どの理由で動いたかで、その先が変わる。</p>
+ <p class="mini">政策金利は日銀（2026年9月18日決定）とアメリカの中央銀行 FRB（2026年9月17日決定）。2026年12月7日時点。</p>
  <div class="stepbar"><button class="btn pr" data-next>次の段階 →</button><button class="btn" data-reset>最初から</button><span class="hint">→ キーでも進む</span></div>
 </div></section>
 
-<section class="slide page hasbr" data-n="rankyen" data-steps="3">
-<header class="hd"><span class="chap">3. 体温計（世界通貨強弱ランキング）</span><h2 class="head">円は1週間では2位、1年では44位。期間で見え方が変わる</h2><span class="num">05</span></header>
-<p class="bridge"><span class="bk">分かったこと</span>50通貨を点数の順に並べたのがランキング<i class="ar">→</i><span class="bk now">このページ</span>体温計で見た円（2026年8月7日の分）</p>
-<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-yen"/></svg><b>円</b></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-coin"/></svg><b>米ドル</b><small>比べる相手</small></span><span class="ci o"><svg class="ico"><use href="#i-globe"/></svg><b>ほかの48通貨</b></span></div>
-<div class="body" style="display:flex;flex-direction:column;gap:12px">
- <div class="card chartc mhide"><svg class="ladder" viewBox="0 0 1720 400" style="width:100%"><text x="330.0" y="30" text-anchor="middle" font-size="24" font-weight="700" fill="#5A6B82">1位（強い）</text><text x="1640.0" y="30" text-anchor="middle" font-size="24" font-weight="700" fill="#5A6B82">50位（弱い）</text><text x="985.0" y="30" text-anchor="middle" font-size="24" fill="#5A6B82">← 50通貨の中の順位 →</text><g class="sv" data-s="0"><text x="20" y="111" font-size="31" font-weight="900" fill="#16233A">円・1週間</text><circle cx="330.0" cy="100" r="6" fill="#D8DFE8"/><circle cx="356.7" cy="100" r="6" fill="#D8DFE8"/><circle cx="383.5" cy="100" r="6" fill="#D8DFE8"/><circle cx="410.2" cy="100" r="6" fill="#D8DFE8"/><circle cx="436.9" cy="100" r="6" fill="#D8DFE8"/><circle cx="463.7" cy="100" r="6" fill="#D8DFE8"/><circle cx="490.4" cy="100" r="6" fill="#D8DFE8"/><circle cx="517.1" cy="100" r="6" fill="#D8DFE8"/><circle cx="543.9" cy="100" r="6" fill="#D8DFE8"/><circle cx="570.6" cy="100" r="6" fill="#D8DFE8"/><circle cx="597.3" cy="100" r="6" fill="#D8DFE8"/><circle cx="624.1" cy="100" r="6" fill="#D8DFE8"/><circle cx="650.8" cy="100" r="6" fill="#D8DFE8"/><circle cx="677.6" cy="100" r="6" fill="#D8DFE8"/><circle cx="704.3" cy="100" r="6" fill="#D8DFE8"/><circle cx="731.0" cy="100" r="6" fill="#D8DFE8"/><circle cx="757.8" cy="100" r="6" fill="#D8DFE8"/><circle cx="784.5" cy="100" r="6" fill="#D8DFE8"/><circle cx="811.2" cy="100" r="6" fill="#D8DFE8"/><circle cx="838.0" cy="100" r="6" fill="#D8DFE8"/><circle cx="864.7" cy="100" r="6" fill="#D8DFE8"/><circle cx="891.4" cy="100" r="6" fill="#D8DFE8"/><circle cx="918.2" cy="100" r="6" fill="#D8DFE8"/><circle cx="944.9" cy="100" r="6" fill="#D8DFE8"/><circle cx="971.6" cy="100" r="6" fill="#D8DFE8"/><circle cx="998.4" cy="100" r="6" fill="#D8DFE8"/><circle cx="1025.1" cy="100" r="6" fill="#D8DFE8"/><circle cx="1051.8" cy="100" r="6" fill="#D8DFE8"/><circle cx="1078.6" cy="100" r="6" fill="#D8DFE8"/><circle cx="1105.3" cy="100" r="6" fill="#D8DFE8"/><circle cx="1132.0" cy="100" r="6" fill="#D8DFE8"/><circle cx="1158.8" cy="100" r="6" fill="#D8DFE8"/><circle cx="1185.5" cy="100" r="6" fill="#D8DFE8"/><circle cx="1212.2" cy="100" r="6" fill="#D8DFE8"/><circle cx="1239.0" cy="100" r="6" fill="#D8DFE8"/><circle cx="1265.7" cy="100" r="6" fill="#D8DFE8"/><circle cx="1292.4" cy="100" r="6" fill="#D8DFE8"/><circle cx="1319.2" cy="100" r="6" fill="#D8DFE8"/><circle cx="1345.9" cy="100" r="6" fill="#D8DFE8"/><circle cx="1372.7" cy="100" r="6" fill="#D8DFE8"/><circle cx="1399.4" cy="100" r="6" fill="#D8DFE8"/><circle cx="1426.1" cy="100" r="6" fill="#D8DFE8"/><circle cx="1452.9" cy="100" r="6" fill="#D8DFE8"/><circle cx="1479.6" cy="100" r="6" fill="#D8DFE8"/><circle cx="1506.3" cy="100" r="6" fill="#D8DFE8"/><circle cx="1533.1" cy="100" r="6" fill="#D8DFE8"/><circle cx="1559.8" cy="100" r="6" fill="#D8DFE8"/><circle cx="1586.5" cy="100" r="6" fill="#D8DFE8"/><circle cx="1613.3" cy="100" r="6" fill="#D8DFE8"/><circle cx="1640.0" cy="100" r="6" fill="#D8DFE8"/><circle cx="356.7" cy="100" r="26" fill="#2B5FA8"/><text x="356.7" y="111" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">¥</text><text x="392.7" y="112" text-anchor="start" font-size="32" font-weight="900" fill="#2B5FA8" stroke="#F7F9FC" stroke-width="16" stroke-linejoin="round" paint-order="stroke">2位　+1.5%</text></g><g class="sv" data-s="1"><text x="20" y="199" font-size="31" font-weight="900" fill="#16233A">円・1か月</text><circle cx="330.0" cy="188" r="6" fill="#D8DFE8"/><circle cx="356.7" cy="188" r="6" fill="#D8DFE8"/><circle cx="383.5" cy="188" r="6" fill="#D8DFE8"/><circle cx="410.2" cy="188" r="6" fill="#D8DFE8"/><circle cx="436.9" cy="188" r="6" fill="#D8DFE8"/><circle cx="463.7" cy="188" r="6" fill="#D8DFE8"/><circle cx="490.4" cy="188" r="6" fill="#D8DFE8"/><circle cx="517.1" cy="188" r="6" fill="#D8DFE8"/><circle cx="543.9" cy="188" r="6" fill="#D8DFE8"/><circle cx="570.6" cy="188" r="6" fill="#D8DFE8"/><circle cx="597.3" cy="188" r="6" fill="#D8DFE8"/><circle cx="624.1" cy="188" r="6" fill="#D8DFE8"/><circle cx="650.8" cy="188" r="6" fill="#D8DFE8"/><circle cx="677.6" cy="188" r="6" fill="#D8DFE8"/><circle cx="704.3" cy="188" r="6" fill="#D8DFE8"/><circle cx="731.0" cy="188" r="6" fill="#D8DFE8"/><circle cx="757.8" cy="188" r="6" fill="#D8DFE8"/><circle cx="784.5" cy="188" r="6" fill="#D8DFE8"/><circle cx="811.2" cy="188" r="6" fill="#D8DFE8"/><circle cx="838.0" cy="188" r="6" fill="#D8DFE8"/><circle cx="864.7" cy="188" r="6" fill="#D8DFE8"/><circle cx="891.4" cy="188" r="6" fill="#D8DFE8"/><circle cx="918.2" cy="188" r="6" fill="#D8DFE8"/><circle cx="944.9" cy="188" r="6" fill="#D8DFE8"/><circle cx="971.6" cy="188" r="6" fill="#D8DFE8"/><circle cx="998.4" cy="188" r="6" fill="#D8DFE8"/><circle cx="1025.1" cy="188" r="6" fill="#D8DFE8"/><circle cx="1051.8" cy="188" r="6" fill="#D8DFE8"/><circle cx="1078.6" cy="188" r="6" fill="#D8DFE8"/><circle cx="1105.3" cy="188" r="6" fill="#D8DFE8"/><circle cx="1132.0" cy="188" r="6" fill="#D8DFE8"/><circle cx="1158.8" cy="188" r="6" fill="#D8DFE8"/><circle cx="1185.5" cy="188" r="6" fill="#D8DFE8"/><circle cx="1212.2" cy="188" r="6" fill="#D8DFE8"/><circle cx="1239.0" cy="188" r="6" fill="#D8DFE8"/><circle cx="1265.7" cy="188" r="6" fill="#D8DFE8"/><circle cx="1292.4" cy="188" r="6" fill="#D8DFE8"/><circle cx="1319.2" cy="188" r="6" fill="#D8DFE8"/><circle cx="1345.9" cy="188" r="6" fill="#D8DFE8"/><circle cx="1372.7" cy="188" r="6" fill="#D8DFE8"/><circle cx="1399.4" cy="188" r="6" fill="#D8DFE8"/><circle cx="1426.1" cy="188" r="6" fill="#D8DFE8"/><circle cx="1452.9" cy="188" r="6" fill="#D8DFE8"/><circle cx="1479.6" cy="188" r="6" fill="#D8DFE8"/><circle cx="1506.3" cy="188" r="6" fill="#D8DFE8"/><circle cx="1533.1" cy="188" r="6" fill="#D8DFE8"/><circle cx="1559.8" cy="188" r="6" fill="#D8DFE8"/><circle cx="1586.5" cy="188" r="6" fill="#D8DFE8"/><circle cx="1613.3" cy="188" r="6" fill="#D8DFE8"/><circle cx="1640.0" cy="188" r="6" fill="#D8DFE8"/><circle cx="436.9" cy="188" r="26" fill="#2B5FA8"/><text x="436.9" y="199" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">¥</text><text x="472.9" y="200" text-anchor="start" font-size="32" font-weight="900" fill="#2B5FA8" stroke="#F7F9FC" stroke-width="16" stroke-linejoin="round" paint-order="stroke">5位　+2.0%</text></g><g class="sv" data-s="2"><text x="20" y="287" font-size="31" font-weight="900" fill="#16233A">円・1年</text><circle cx="330.0" cy="276" r="6" fill="#D8DFE8"/><circle cx="356.7" cy="276" r="6" fill="#D8DFE8"/><circle cx="383.5" cy="276" r="6" fill="#D8DFE8"/><circle cx="410.2" cy="276" r="6" fill="#D8DFE8"/><circle cx="436.9" cy="276" r="6" fill="#D8DFE8"/><circle cx="463.7" cy="276" r="6" fill="#D8DFE8"/><circle cx="490.4" cy="276" r="6" fill="#D8DFE8"/><circle cx="517.1" cy="276" r="6" fill="#D8DFE8"/><circle cx="543.9" cy="276" r="6" fill="#D8DFE8"/><circle cx="570.6" cy="276" r="6" fill="#D8DFE8"/><circle cx="597.3" cy="276" r="6" fill="#D8DFE8"/><circle cx="624.1" cy="276" r="6" fill="#D8DFE8"/><circle cx="650.8" cy="276" r="6" fill="#D8DFE8"/><circle cx="677.6" cy="276" r="6" fill="#D8DFE8"/><circle cx="704.3" cy="276" r="6" fill="#D8DFE8"/><circle cx="731.0" cy="276" r="6" fill="#D8DFE8"/><circle cx="757.8" cy="276" r="6" fill="#D8DFE8"/><circle cx="784.5" cy="276" r="6" fill="#D8DFE8"/><circle cx="811.2" cy="276" r="6" fill="#D8DFE8"/><circle cx="838.0" cy="276" r="6" fill="#D8DFE8"/><circle cx="864.7" cy="276" r="6" fill="#D8DFE8"/><circle cx="891.4" cy="276" r="6" fill="#D8DFE8"/><circle cx="918.2" cy="276" r="6" fill="#D8DFE8"/><circle cx="944.9" cy="276" r="6" fill="#D8DFE8"/><circle cx="971.6" cy="276" r="6" fill="#D8DFE8"/><circle cx="998.4" cy="276" r="6" fill="#D8DFE8"/><circle cx="1025.1" cy="276" r="6" fill="#D8DFE8"/><circle cx="1051.8" cy="276" r="6" fill="#D8DFE8"/><circle cx="1078.6" cy="276" r="6" fill="#D8DFE8"/><circle cx="1105.3" cy="276" r="6" fill="#D8DFE8"/><circle cx="1132.0" cy="276" r="6" fill="#D8DFE8"/><circle cx="1158.8" cy="276" r="6" fill="#D8DFE8"/><circle cx="1185.5" cy="276" r="6" fill="#D8DFE8"/><circle cx="1212.2" cy="276" r="6" fill="#D8DFE8"/><circle cx="1239.0" cy="276" r="6" fill="#D8DFE8"/><circle cx="1265.7" cy="276" r="6" fill="#D8DFE8"/><circle cx="1292.4" cy="276" r="6" fill="#D8DFE8"/><circle cx="1319.2" cy="276" r="6" fill="#D8DFE8"/><circle cx="1345.9" cy="276" r="6" fill="#D8DFE8"/><circle cx="1372.7" cy="276" r="6" fill="#D8DFE8"/><circle cx="1399.4" cy="276" r="6" fill="#D8DFE8"/><circle cx="1426.1" cy="276" r="6" fill="#D8DFE8"/><circle cx="1452.9" cy="276" r="6" fill="#D8DFE8"/><circle cx="1479.6" cy="276" r="6" fill="#D8DFE8"/><circle cx="1506.3" cy="276" r="6" fill="#D8DFE8"/><circle cx="1533.1" cy="276" r="6" fill="#D8DFE8"/><circle cx="1559.8" cy="276" r="6" fill="#D8DFE8"/><circle cx="1586.5" cy="276" r="6" fill="#D8DFE8"/><circle cx="1613.3" cy="276" r="6" fill="#D8DFE8"/><circle cx="1640.0" cy="276" r="6" fill="#D8DFE8"/><circle cx="1479.6" cy="276" r="26" fill="#2B5FA8"/><text x="1479.6" y="287" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">¥</text><text x="1443.6" y="288" text-anchor="end" font-size="32" font-weight="900" fill="#2B5FA8" stroke="#F7F9FC" stroke-width="16" stroke-linejoin="round" paint-order="stroke">44位　−7.4%</text></g><g class="sv" data-s="3"><text x="20" y="375" font-size="31" font-weight="900" fill="#16233A">ドル・1年</text><circle cx="330.0" cy="364" r="6" fill="#D8DFE8"/><circle cx="356.7" cy="364" r="6" fill="#D8DFE8"/><circle cx="383.5" cy="364" r="6" fill="#D8DFE8"/><circle cx="410.2" cy="364" r="6" fill="#D8DFE8"/><circle cx="436.9" cy="364" r="6" fill="#D8DFE8"/><circle cx="463.7" cy="364" r="6" fill="#D8DFE8"/><circle cx="490.4" cy="364" r="6" fill="#D8DFE8"/><circle cx="517.1" cy="364" r="6" fill="#D8DFE8"/><circle cx="543.9" cy="364" r="6" fill="#D8DFE8"/><circle cx="570.6" cy="364" r="6" fill="#D8DFE8"/><circle cx="597.3" cy="364" r="6" fill="#D8DFE8"/><circle cx="624.1" cy="364" r="6" fill="#D8DFE8"/><circle cx="650.8" cy="364" r="6" fill="#D8DFE8"/><circle cx="677.6" cy="364" r="6" fill="#D8DFE8"/><circle cx="704.3" cy="364" r="6" fill="#D8DFE8"/><circle cx="731.0" cy="364" r="6" fill="#D8DFE8"/><circle cx="757.8" cy="364" r="6" fill="#D8DFE8"/><circle cx="784.5" cy="364" r="6" fill="#D8DFE8"/><circle cx="811.2" cy="364" r="6" fill="#D8DFE8"/><circle cx="838.0" cy="364" r="6" fill="#D8DFE8"/><circle cx="864.7" cy="364" r="6" fill="#D8DFE8"/><circle cx="891.4" cy="364" r="6" fill="#D8DFE8"/><circle cx="918.2" cy="364" r="6" fill="#D8DFE8"/><circle cx="944.9" cy="364" r="6" fill="#D8DFE8"/><circle cx="971.6" cy="364" r="6" fill="#D8DFE8"/><circle cx="998.4" cy="364" r="6" fill="#D8DFE8"/><circle cx="1025.1" cy="364" r="6" fill="#D8DFE8"/><circle cx="1051.8" cy="364" r="6" fill="#D8DFE8"/><circle cx="1078.6" cy="364" r="6" fill="#D8DFE8"/><circle cx="1105.3" cy="364" r="6" fill="#D8DFE8"/><circle cx="1132.0" cy="364" r="6" fill="#D8DFE8"/><circle cx="1158.8" cy="364" r="6" fill="#D8DFE8"/><circle cx="1185.5" cy="364" r="6" fill="#D8DFE8"/><circle cx="1212.2" cy="364" r="6" fill="#D8DFE8"/><circle cx="1239.0" cy="364" r="6" fill="#D8DFE8"/><circle cx="1265.7" cy="364" r="6" fill="#D8DFE8"/><circle cx="1292.4" cy="364" r="6" fill="#D8DFE8"/><circle cx="1319.2" cy="364" r="6" fill="#D8DFE8"/><circle cx="1345.9" cy="364" r="6" fill="#D8DFE8"/><circle cx="1372.7" cy="364" r="6" fill="#D8DFE8"/><circle cx="1399.4" cy="364" r="6" fill="#D8DFE8"/><circle cx="1426.1" cy="364" r="6" fill="#D8DFE8"/><circle cx="1452.9" cy="364" r="6" fill="#D8DFE8"/><circle cx="1479.6" cy="364" r="6" fill="#D8DFE8"/><circle cx="1506.3" cy="364" r="6" fill="#D8DFE8"/><circle cx="1533.1" cy="364" r="6" fill="#D8DFE8"/><circle cx="1559.8" cy="364" r="6" fill="#D8DFE8"/><circle cx="1586.5" cy="364" r="6" fill="#D8DFE8"/><circle cx="1613.3" cy="364" r="6" fill="#D8DFE8"/><circle cx="1640.0" cy="364" r="6" fill="#D8DFE8"/><circle cx="864.7" cy="364" r="26" fill="#5A6B82"/><text x="864.7" y="375" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">$</text><text x="900.7" y="376" text-anchor="start" font-size="32" font-weight="900" fill="#5A6B82" stroke="#F7F9FC" stroke-width="16" stroke-linejoin="round" paint-order="stroke">21位　−0.5%</text></g></svg></div>
- <div class="mshow">
-  <div class="card sv" data-s="0"><p class="note">円・1週間</p><p class="big2">2位 <small>50通貨中　+1.5%</small></p></div>
-  <div class="card sv" data-s="1"><p class="note">円・1か月</p><p class="big2">5位 <small>50通貨中　+2.0%</small></p></div>
-  <div class="card sv" data-s="2"><p class="note">円・1年</p><p class="big2">44位 <small>50通貨中　−7.4%</small></p></div>
-  <div class="card sv" data-s="3"><p class="note">ドル・1年（比べる相手）</p><p class="big2">21位 <small>50通貨中　−0.5%</small></p></div>
- </div>
- <div class="g2">
-  <div class="card sv" data-s="2" style="padding:16px 24px"><h4>短い動きと、長い流れは別もの</h4><p>この1週間・1か月は強い側。それでも1年で見ると、50通貨の中で弱い側にいる。</p></div>
-  <p class="ans sv" data-s="3" style="align-self:stretch"><b>ここで見ること</b>この1年の円安は、ドルが強くなったからではない。円が多くの通貨に対して売られたから。</p>
- </div>
- <p class="mini">点数はほかの49通貨に対する上がり下がりの平均（名目の為替レート）。数字は2026年8月7日の分です。このランキングは手で動かす作りのため、そこから更新が止まっています。</p>
- <div class="stepbar"><button class="btn pr" data-next>次の段階 →</button><button class="btn" data-reset>最初から</button><span class="hint">→ キーでも進む</span></div>
-</div></section>
-
-<section class="slide page hasbr" data-n="bishow" data-steps="3">
-<header class="hd"><span class="chap">4. 健康診断（BIS の実質実効為替レート）</span><h2 class="head">為替に物価の差も入れ、64か国分をまとめて1つの点数にする</h2><span class="num">06</span></header>
-<p class="bridge"><span class="bk">分かったこと</span>体温計は為替だけを毎日測る<i class="ar">→</i><span class="bk now">このページ</span>健康診断の測り方（ハンバーガーで）</p>
-<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-yen"/></svg><b>円</b></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-globe"/></svg><b>64か国・地域</b><small>アメリカ・中国・ユーロ圏など</small></span><span class="ci o"><svg class="ico"><use href="#i-bank"/></svg><b>BIS（国際決済銀行）</b><small>各国の中央銀行が集まる組織</small></span></div>
-<div class="body" style="display:flex;flex-direction:column;gap:16px">
+<section class="slide page hasbr" data-n="thermo" data-steps="3">
+<header class="hd"><span class="chap">2. 円が売られる理由と体温計</span><h2 class="head">体温計で見分ける：円だけが売られているか、続いているか</h2><span class="num">05</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>理由が違えば、その先も違う<i class="ar">→</i><span class="bk now">このページ</span>世界通貨強弱ランキングで、理由の手がかりをつかむ</p>
+<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-yen"/></svg><b>円</b></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-thermo"/></svg><b>体温計</b><small>円をほかの49通貨と比べ、毎日順位をつける</small></span><span class="ci o"><svg class="ico"><use href="#i-coin"/></svg><b>米ドル</b><small>比べる相手</small></span></div>
+ <div class="body" style="display:flex;flex-direction:column;gap:12px">
+ <div class="card chartc mhide" style="padding:10px 22px 6px!important"><svg class="ladder" viewBox="0 0 1720 300" style="width:100%"><text x="330.0" y="30" text-anchor="middle" font-size="24" font-weight="700" fill="#5A6B82">1位（強い）</text><text x="1640.0" y="30" text-anchor="middle" font-size="24" font-weight="700" fill="#5A6B82">50位（弱い）</text><text x="985.0" y="30" text-anchor="middle" font-size="24" fill="#5A6B82">← 50通貨の中の順位 →</text><g class="sv" data-s="0"><text x="20" y="89" font-size="31" font-weight="900" fill="#16233A">円・1週間</text><circle cx="330.0" cy="78" r="6" fill="#D8DFE8"/><circle cx="356.7" cy="78" r="6" fill="#D8DFE8"/><circle cx="383.5" cy="78" r="6" fill="#D8DFE8"/><circle cx="410.2" cy="78" r="6" fill="#D8DFE8"/><circle cx="436.9" cy="78" r="6" fill="#D8DFE8"/><circle cx="463.7" cy="78" r="6" fill="#D8DFE8"/><circle cx="490.4" cy="78" r="6" fill="#D8DFE8"/><circle cx="517.1" cy="78" r="6" fill="#D8DFE8"/><circle cx="543.9" cy="78" r="6" fill="#D8DFE8"/><circle cx="570.6" cy="78" r="6" fill="#D8DFE8"/><circle cx="597.3" cy="78" r="6" fill="#D8DFE8"/><circle cx="624.1" cy="78" r="6" fill="#D8DFE8"/><circle cx="650.8" cy="78" r="6" fill="#D8DFE8"/><circle cx="677.6" cy="78" r="6" fill="#D8DFE8"/><circle cx="704.3" cy="78" r="6" fill="#D8DFE8"/><circle cx="731.0" cy="78" r="6" fill="#D8DFE8"/><circle cx="757.8" cy="78" r="6" fill="#D8DFE8"/><circle cx="784.5" cy="78" r="6" fill="#D8DFE8"/><circle cx="811.2" cy="78" r="6" fill="#D8DFE8"/><circle cx="838.0" cy="78" r="6" fill="#D8DFE8"/><circle cx="864.7" cy="78" r="6" fill="#D8DFE8"/><circle cx="891.4" cy="78" r="6" fill="#D8DFE8"/><circle cx="918.2" cy="78" r="6" fill="#D8DFE8"/><circle cx="944.9" cy="78" r="6" fill="#D8DFE8"/><circle cx="971.6" cy="78" r="6" fill="#D8DFE8"/><circle cx="998.4" cy="78" r="6" fill="#D8DFE8"/><circle cx="1025.1" cy="78" r="6" fill="#D8DFE8"/><circle cx="1051.8" cy="78" r="6" fill="#D8DFE8"/><circle cx="1078.6" cy="78" r="6" fill="#D8DFE8"/><circle cx="1105.3" cy="78" r="6" fill="#D8DFE8"/><circle cx="1132.0" cy="78" r="6" fill="#D8DFE8"/><circle cx="1158.8" cy="78" r="6" fill="#D8DFE8"/><circle cx="1185.5" cy="78" r="6" fill="#D8DFE8"/><circle cx="1212.2" cy="78" r="6" fill="#D8DFE8"/><circle cx="1239.0" cy="78" r="6" fill="#D8DFE8"/><circle cx="1265.7" cy="78" r="6" fill="#D8DFE8"/><circle cx="1292.4" cy="78" r="6" fill="#D8DFE8"/><circle cx="1319.2" cy="78" r="6" fill="#D8DFE8"/><circle cx="1345.9" cy="78" r="6" fill="#D8DFE8"/><circle cx="1372.7" cy="78" r="6" fill="#D8DFE8"/><circle cx="1399.4" cy="78" r="6" fill="#D8DFE8"/><circle cx="1426.1" cy="78" r="6" fill="#D8DFE8"/><circle cx="1452.9" cy="78" r="6" fill="#D8DFE8"/><circle cx="1479.6" cy="78" r="6" fill="#D8DFE8"/><circle cx="1506.3" cy="78" r="6" fill="#D8DFE8"/><circle cx="1533.1" cy="78" r="6" fill="#D8DFE8"/><circle cx="1559.8" cy="78" r="6" fill="#D8DFE8"/><circle cx="1586.5" cy="78" r="6" fill="#D8DFE8"/><circle cx="1613.3" cy="78" r="6" fill="#D8DFE8"/><circle cx="1640.0" cy="78" r="6" fill="#D8DFE8"/><circle cx="356.7" cy="78" r="26" fill="#2B5FA8"/><text x="356.7" y="89" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">¥</text><text x="392.7" y="90" text-anchor="start" font-size="32" font-weight="900" fill="#2B5FA8" stroke="#F7F9FC" stroke-width="16" stroke-linejoin="round" paint-order="stroke">2位　+1.5%</text></g><g class="sv" data-s="0"><text x="20" y="157" font-size="31" font-weight="900" fill="#16233A">円・1か月</text><circle cx="330.0" cy="146" r="6" fill="#D8DFE8"/><circle cx="356.7" cy="146" r="6" fill="#D8DFE8"/><circle cx="383.5" cy="146" r="6" fill="#D8DFE8"/><circle cx="410.2" cy="146" r="6" fill="#D8DFE8"/><circle cx="436.9" cy="146" r="6" fill="#D8DFE8"/><circle cx="463.7" cy="146" r="6" fill="#D8DFE8"/><circle cx="490.4" cy="146" r="6" fill="#D8DFE8"/><circle cx="517.1" cy="146" r="6" fill="#D8DFE8"/><circle cx="543.9" cy="146" r="6" fill="#D8DFE8"/><circle cx="570.6" cy="146" r="6" fill="#D8DFE8"/><circle cx="597.3" cy="146" r="6" fill="#D8DFE8"/><circle cx="624.1" cy="146" r="6" fill="#D8DFE8"/><circle cx="650.8" cy="146" r="6" fill="#D8DFE8"/><circle cx="677.6" cy="146" r="6" fill="#D8DFE8"/><circle cx="704.3" cy="146" r="6" fill="#D8DFE8"/><circle cx="731.0" cy="146" r="6" fill="#D8DFE8"/><circle cx="757.8" cy="146" r="6" fill="#D8DFE8"/><circle cx="784.5" cy="146" r="6" fill="#D8DFE8"/><circle cx="811.2" cy="146" r="6" fill="#D8DFE8"/><circle cx="838.0" cy="146" r="6" fill="#D8DFE8"/><circle cx="864.7" cy="146" r="6" fill="#D8DFE8"/><circle cx="891.4" cy="146" r="6" fill="#D8DFE8"/><circle cx="918.2" cy="146" r="6" fill="#D8DFE8"/><circle cx="944.9" cy="146" r="6" fill="#D8DFE8"/><circle cx="971.6" cy="146" r="6" fill="#D8DFE8"/><circle cx="998.4" cy="146" r="6" fill="#D8DFE8"/><circle cx="1025.1" cy="146" r="6" fill="#D8DFE8"/><circle cx="1051.8" cy="146" r="6" fill="#D8DFE8"/><circle cx="1078.6" cy="146" r="6" fill="#D8DFE8"/><circle cx="1105.3" cy="146" r="6" fill="#D8DFE8"/><circle cx="1132.0" cy="146" r="6" fill="#D8DFE8"/><circle cx="1158.8" cy="146" r="6" fill="#D8DFE8"/><circle cx="1185.5" cy="146" r="6" fill="#D8DFE8"/><circle cx="1212.2" cy="146" r="6" fill="#D8DFE8"/><circle cx="1239.0" cy="146" r="6" fill="#D8DFE8"/><circle cx="1265.7" cy="146" r="6" fill="#D8DFE8"/><circle cx="1292.4" cy="146" r="6" fill="#D8DFE8"/><circle cx="1319.2" cy="146" r="6" fill="#D8DFE8"/><circle cx="1345.9" cy="146" r="6" fill="#D8DFE8"/><circle cx="1372.7" cy="146" r="6" fill="#D8DFE8"/><circle cx="1399.4" cy="146" r="6" fill="#D8DFE8"/><circle cx="1426.1" cy="146" r="6" fill="#D8DFE8"/><circle cx="1452.9" cy="146" r="6" fill="#D8DFE8"/><circle cx="1479.6" cy="146" r="6" fill="#D8DFE8"/><circle cx="1506.3" cy="146" r="6" fill="#D8DFE8"/><circle cx="1533.1" cy="146" r="6" fill="#D8DFE8"/><circle cx="1559.8" cy="146" r="6" fill="#D8DFE8"/><circle cx="1586.5" cy="146" r="6" fill="#D8DFE8"/><circle cx="1613.3" cy="146" r="6" fill="#D8DFE8"/><circle cx="1640.0" cy="146" r="6" fill="#D8DFE8"/><circle cx="436.9" cy="146" r="26" fill="#2B5FA8"/><text x="436.9" y="157" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">¥</text><text x="472.9" y="158" text-anchor="start" font-size="32" font-weight="900" fill="#2B5FA8" stroke="#F7F9FC" stroke-width="16" stroke-linejoin="round" paint-order="stroke">5位　+2.0%</text></g><g class="sv" data-s="0"><text x="20" y="225" font-size="31" font-weight="900" fill="#16233A">円・1年</text><circle cx="330.0" cy="214" r="6" fill="#D8DFE8"/><circle cx="356.7" cy="214" r="6" fill="#D8DFE8"/><circle cx="383.5" cy="214" r="6" fill="#D8DFE8"/><circle cx="410.2" cy="214" r="6" fill="#D8DFE8"/><circle cx="436.9" cy="214" r="6" fill="#D8DFE8"/><circle cx="463.7" cy="214" r="6" fill="#D8DFE8"/><circle cx="490.4" cy="214" r="6" fill="#D8DFE8"/><circle cx="517.1" cy="214" r="6" fill="#D8DFE8"/><circle cx="543.9" cy="214" r="6" fill="#D8DFE8"/><circle cx="570.6" cy="214" r="6" fill="#D8DFE8"/><circle cx="597.3" cy="214" r="6" fill="#D8DFE8"/><circle cx="624.1" cy="214" r="6" fill="#D8DFE8"/><circle cx="650.8" cy="214" r="6" fill="#D8DFE8"/><circle cx="677.6" cy="214" r="6" fill="#D8DFE8"/><circle cx="704.3" cy="214" r="6" fill="#D8DFE8"/><circle cx="731.0" cy="214" r="6" fill="#D8DFE8"/><circle cx="757.8" cy="214" r="6" fill="#D8DFE8"/><circle cx="784.5" cy="214" r="6" fill="#D8DFE8"/><circle cx="811.2" cy="214" r="6" fill="#D8DFE8"/><circle cx="838.0" cy="214" r="6" fill="#D8DFE8"/><circle cx="864.7" cy="214" r="6" fill="#D8DFE8"/><circle cx="891.4" cy="214" r="6" fill="#D8DFE8"/><circle cx="918.2" cy="214" r="6" fill="#D8DFE8"/><circle cx="944.9" cy="214" r="6" fill="#D8DFE8"/><circle cx="971.6" cy="214" r="6" fill="#D8DFE8"/><circle cx="998.4" cy="214" r="6" fill="#D8DFE8"/><circle cx="1025.1" cy="214" r="6" fill="#D8DFE8"/><circle cx="1051.8" cy="214" r="6" fill="#D8DFE8"/><circle cx="1078.6" cy="214" r="6" fill="#D8DFE8"/><circle cx="1105.3" cy="214" r="6" fill="#D8DFE8"/><circle cx="1132.0" cy="214" r="6" fill="#D8DFE8"/><circle cx="1158.8" cy="214" r="6" fill="#D8DFE8"/><circle cx="1185.5" cy="214" r="6" fill="#D8DFE8"/><circle cx="1212.2" cy="214" r="6" fill="#D8DFE8"/><circle cx="1239.0" cy="214" r="6" fill="#D8DFE8"/><circle cx="1265.7" cy="214" r="6" fill="#D8DFE8"/><circle cx="1292.4" cy="214" r="6" fill="#D8DFE8"/><circle cx="1319.2" cy="214" r="6" fill="#D8DFE8"/><circle cx="1345.9" cy="214" r="6" fill="#D8DFE8"/><circle cx="1372.7" cy="214" r="6" fill="#D8DFE8"/><circle cx="1399.4" cy="214" r="6" fill="#D8DFE8"/><circle cx="1426.1" cy="214" r="6" fill="#D8DFE8"/><circle cx="1452.9" cy="214" r="6" fill="#D8DFE8"/><circle cx="1479.6" cy="214" r="6" fill="#D8DFE8"/><circle cx="1506.3" cy="214" r="6" fill="#D8DFE8"/><circle cx="1533.1" cy="214" r="6" fill="#D8DFE8"/><circle cx="1559.8" cy="214" r="6" fill="#D8DFE8"/><circle cx="1586.5" cy="214" r="6" fill="#D8DFE8"/><circle cx="1613.3" cy="214" r="6" fill="#D8DFE8"/><circle cx="1640.0" cy="214" r="6" fill="#D8DFE8"/><circle cx="1479.6" cy="214" r="26" fill="#2B5FA8"/><text x="1479.6" y="225" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">¥</text><text x="1443.6" y="226" text-anchor="end" font-size="32" font-weight="900" fill="#2B5FA8" stroke="#F7F9FC" stroke-width="16" stroke-linejoin="round" paint-order="stroke">44位　−7.4%</text></g><g class="sv" data-s="0"><text x="20" y="293" font-size="31" font-weight="900" fill="#16233A">ドル・1年</text><circle cx="330.0" cy="282" r="6" fill="#D8DFE8"/><circle cx="356.7" cy="282" r="6" fill="#D8DFE8"/><circle cx="383.5" cy="282" r="6" fill="#D8DFE8"/><circle cx="410.2" cy="282" r="6" fill="#D8DFE8"/><circle cx="436.9" cy="282" r="6" fill="#D8DFE8"/><circle cx="463.7" cy="282" r="6" fill="#D8DFE8"/><circle cx="490.4" cy="282" r="6" fill="#D8DFE8"/><circle cx="517.1" cy="282" r="6" fill="#D8DFE8"/><circle cx="543.9" cy="282" r="6" fill="#D8DFE8"/><circle cx="570.6" cy="282" r="6" fill="#D8DFE8"/><circle cx="597.3" cy="282" r="6" fill="#D8DFE8"/><circle cx="624.1" cy="282" r="6" fill="#D8DFE8"/><circle cx="650.8" cy="282" r="6" fill="#D8DFE8"/><circle cx="677.6" cy="282" r="6" fill="#D8DFE8"/><circle cx="704.3" cy="282" r="6" fill="#D8DFE8"/><circle cx="731.0" cy="282" r="6" fill="#D8DFE8"/><circle cx="757.8" cy="282" r="6" fill="#D8DFE8"/><circle cx="784.5" cy="282" r="6" fill="#D8DFE8"/><circle cx="811.2" cy="282" r="6" fill="#D8DFE8"/><circle cx="838.0" cy="282" r="6" fill="#D8DFE8"/><circle cx="864.7" cy="282" r="6" fill="#D8DFE8"/><circle cx="891.4" cy="282" r="6" fill="#D8DFE8"/><circle cx="918.2" cy="282" r="6" fill="#D8DFE8"/><circle cx="944.9" cy="282" r="6" fill="#D8DFE8"/><circle cx="971.6" cy="282" r="6" fill="#D8DFE8"/><circle cx="998.4" cy="282" r="6" fill="#D8DFE8"/><circle cx="1025.1" cy="282" r="6" fill="#D8DFE8"/><circle cx="1051.8" cy="282" r="6" fill="#D8DFE8"/><circle cx="1078.6" cy="282" r="6" fill="#D8DFE8"/><circle cx="1105.3" cy="282" r="6" fill="#D8DFE8"/><circle cx="1132.0" cy="282" r="6" fill="#D8DFE8"/><circle cx="1158.8" cy="282" r="6" fill="#D8DFE8"/><circle cx="1185.5" cy="282" r="6" fill="#D8DFE8"/><circle cx="1212.2" cy="282" r="6" fill="#D8DFE8"/><circle cx="1239.0" cy="282" r="6" fill="#D8DFE8"/><circle cx="1265.7" cy="282" r="6" fill="#D8DFE8"/><circle cx="1292.4" cy="282" r="6" fill="#D8DFE8"/><circle cx="1319.2" cy="282" r="6" fill="#D8DFE8"/><circle cx="1345.9" cy="282" r="6" fill="#D8DFE8"/><circle cx="1372.7" cy="282" r="6" fill="#D8DFE8"/><circle cx="1399.4" cy="282" r="6" fill="#D8DFE8"/><circle cx="1426.1" cy="282" r="6" fill="#D8DFE8"/><circle cx="1452.9" cy="282" r="6" fill="#D8DFE8"/><circle cx="1479.6" cy="282" r="6" fill="#D8DFE8"/><circle cx="1506.3" cy="282" r="6" fill="#D8DFE8"/><circle cx="1533.1" cy="282" r="6" fill="#D8DFE8"/><circle cx="1559.8" cy="282" r="6" fill="#D8DFE8"/><circle cx="1586.5" cy="282" r="6" fill="#D8DFE8"/><circle cx="1613.3" cy="282" r="6" fill="#D8DFE8"/><circle cx="1640.0" cy="282" r="6" fill="#D8DFE8"/><circle cx="864.7" cy="282" r="26" fill="#5A6B82"/><text x="864.7" y="293" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">$</text><text x="900.7" y="294" text-anchor="start" font-size="32" font-weight="900" fill="#5A6B82" stroke="#F7F9FC" stroke-width="16" stroke-linejoin="round" paint-order="stroke">21位　−0.5%</text></g></svg><p class="mini" style="margin:0">2026年8月7日の分（名目の為替レート）。このランキングは手で動かす作りのため、そこから更新が止まっています。</p></div>
+ <div class="mshow"><div class="card"><p class="note">円・1週間／1か月／1年（50通貨中）</p><p class="big2" style="font-size:40px!important">2位／5位／44位</p><p class="note">ドル・1年は21位</p></div></div>
  <div class="g3">
-  <div class="card sv" data-s="0"><span class="tag">① 為替だけで見る</span>
-   <svg viewBox="0 0 420 120" style="width:100%;max-height:120px;margin:10px 0 4px">
- <rect x="10" y="22" width="150" height="80" rx="10" fill="#F3EBD9" stroke="#B9A57A" stroke-width="3"/><text x="85" y="72" text-anchor="middle" font-size="28" font-weight="900" fill="#6B5A33">1万円</text>
- <path d="M178 62h62" stroke="#8A9AB0" stroke-width="6"/><path d="M236 48l18 14-18 14z" fill="#8A9AB0"/>
- <g font-size="26" font-weight="900" text-anchor="middle"><circle cx="300" cy="44" r="26" fill="#E7F0FA" stroke="#2B5FA8" stroke-width="3"/><text x="300" y="53" fill="#2B5FA8">$</text>
- <circle cx="362" cy="44" r="26" fill="#E7F0FA" stroke="#2B5FA8" stroke-width="3"/><text x="362" y="53" fill="#2B5FA8">$</text>
- <circle cx="331" cy="92" r="26" fill="#E7F0FA" stroke="#2B5FA8" stroke-width="3"/><text x="331" y="101" fill="#2B5FA8">$</text></g>
-</svg>
-   <p class="big2">18.7<small>個</small><span class="arrowt">→</span>12.8<small>個</small></p>
-   <p>1ドル＝106.8円から156.4円に。値段が5ドルのままでも、1万円で買える数は減る。</p></div>
-  <div class="card sv" data-s="1"><span class="tag">② アメリカの値上がりも入れる</span>
-   <svg viewBox="0 0 470 120" style="width:100%;max-height:120px;margin:10px 0 4px">
- <path d="M20 40l30-26h110v86H50z" fill="#fff" stroke="#8A9AB0" stroke-width="3"/><circle cx="48" cy="57" r="7" fill="#8A9AB0"/><text x="108" y="70" text-anchor="middle" font-size="32" font-weight="900" fill="#5A6B82">5ドル</text>
- <path d="M178 57h62" stroke="#8A9AB0" stroke-width="6"/><path d="M236 43l18 14-18 14z" fill="#8A9AB0"/>
- <path d="M262 40l30-26h170v86H292z" fill="#fff" stroke="#16233A" stroke-width="3"/><circle cx="290" cy="57" r="7" fill="#16233A"/><text x="378" y="70" text-anchor="middle" font-size="32" font-weight="900" fill="#16233A">6.51ドル</text>
-</svg>
-   <p class="big2">12.8<small>個</small><span class="arrowt">→</span>9.8<small>個</small></p>
-   <p>アメリカの物価は2020年から+30%。5ドルの物が6.51ドルになった。</p></div>
-  <div class="card sv" data-s="2"><span class="tag">③ 日本の値段と比べる</span>
-   <svg viewBox="0 0 480 150" style="width:100%;max-height:130px;margin:10px 0 4px">
- <path d="M230 22v108M170 134h120" stroke="#5A6B82" stroke-width="6" stroke-linecap="round"/>
- <path d="M70 30L390 62" stroke="#5A6B82" stroke-width="6" stroke-linecap="round"/><circle cx="230" cy="46" r="8" fill="#5A6B82"/>
- <path d="M70 30L38 72M70 30l32 42M390 62l-32 42M390 62l32 42" stroke="#8A9AB0" stroke-width="2.5"/>
- <path d="M30 72h80a40 13 0 0 1-80 0z" fill="#EEF2F7" stroke="#5A6B82" stroke-width="3"/><path d="M350 104h80a40 13 0 0 1-80 0z" fill="#EEF2F7" stroke="#5A6B82" stroke-width="3"/>
- <text x="70" y="114" text-anchor="middle" font-size="23" font-weight="900" fill="#16233A">日本 611円</text>
- <text x="380" y="146" text-anchor="middle" font-size="21" font-weight="900" fill="#16233A">アメリカ 約1,018円</text>
-</svg>
-   <p class="big2">約6<small>割</small></p>
-   <p>同じハンバーガーが日本では611円、アメリカで買うと約1,018円。日本の物はアメリカの約6割の値段。</p></div>
+  <div class="card pt cs sv" data-s="0"><h4>円が多くの通貨に対して下位</h4><p><b>理由は日本側</b>（金利の低さ・出ていくお金）。その先：輸入品が幅広く上がる。日本だけの問題なので、介入や利上げの理由になる。</p></div>
+  <div class="card pt cs sv" data-s="1"><h4>ドルだけが上位で、円は真ん中</h4><p><b>理由はアメリカ側</b>。その先：多くの通貨が同じように下がる。ドルで買う原油・小麦には効くが、日本だけが不利になるわけではない。</p></div>
+  <div class="card pt cs sv" data-s="2"><h4>1週間だけ大きく動いた</h4><p><b>値札には届きにくい</b>。電気は3か月、小麦は6か月の平均で値段を決めるため。ただし急な円高は、株の急落の合図のことがある。</p></div>
  </div>
- <p class="ans sv" data-s="3"><b>ここで見ること</b>これを64か国・地域について、取引の多い国ほど重く数えてまとめた点数が「実質実効為替レート」。2020年＝100で、2026年10月の円は66.8。</p>
- <p class="mini">たとえの前提（仮定）：2020年は日本でもアメリカでも同じ値段（534円＝5ドル）とし、日本の値段は日本全体の消費者物価の上がり方（2020年平均から+14%）で計算しました。為替と物価は BIS の2026年9月分です。</p>
+ <p class="ans sv" data-s="3"><b>この日の円は</b>1年44位・ドル21位＝円だけの事情。1週間2位は、7月30日〜8月3日の円買い介入の直後の短い動き。</p>
  <div class="stepbar"><button class="btn pr" data-next>次の段階 →</button><button class="btn" data-reset>最初から</button><span class="hint">→ キーでも進む</span></div>
 </div></section>
 
-<section class="slide page hasbr" data-n="bisyen" data-steps="3">
-<header class="hd"><span class="chap">4. 健康診断（BIS の実質実効為替レート）</span><h2 class="head">円は長い平均より43%低い。64か国でいちばんの割安</h2><span class="num">07</span></header>
-<p class="bridge"><span class="bk">分かったこと</span>物価まで入れた円の点数は66.8（2020年＝100）<i class="ar">→</i><span class="bk now">このページ</span>長い記録と比べる</p>
-<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-yen"/></svg><b>円</b></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-globe"/></svg><b>64か国・地域の通貨</b></span><span class="ci o"><svg class="ico"><use href="#i-factory"/></svg><b>日本の会社と働く人</b><small>給料と値段を決める</small></span></div>
+<section class="slide page hasbr" data-n="price" data-steps="4">
+<header class="hd"><span class="chap">3. その先：値札・給料・会社・国</span><h2 class="head">その先① 値札：ガソリンはすぐ、電気は2〜5か月後、パンは半年ごと</h2><span class="num">06</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>この1年の円安は、円だけの事情<i class="ar">→</i><span class="bk now">このページ</span>円安が、いつ値札に届くか</p>
+<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-house"/></svg><b>あなたの家計</b></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-fuel"/></svg><b>石油の元売り会社</b></span><span class="ci o"><svg class="ico"><use href="#i-plug"/></svg><b>電力・ガス会社</b></span><span class="ci o"><svg class="ico"><use href="#i-bread"/></svg><b>政府</b><small>輸入小麦を売り渡す</small></span><span class="ci o"><svg class="ico"><use href="#i-factory"/></svg><b>食品メーカー</b></span></div>
+<div class="body" style="display:flex;flex-direction:column;gap:12px">
+ <div class="tlaxis"><span>いま</span><span>2〜5か月後</span><span>半年ごと</span><span>1〜2年</span></div>
+ <div class="g4 tl4">
+  <div class="card sv" data-s="0"><div class="dh"><svg class="ico"><use href="#i-fuel"/></svg><h4>ガソリン</h4><span class="when">すぐ</span></div><p>卸の値段は毎週水曜に決まる。2026年は補助金で約170円に抑えてきた。補助金なしなら222円（11月2日）。12月中に175円まで上げる。</p></div>
+  <div class="card sv" data-s="1"><div class="dh"><svg class="ico"><use href="#i-plug"/></svg><h4>電気・ガス</h4><span class="when">2〜5か月後</span></div><p>3か月分の平均の燃料価格を、2か月後の料金に入れる。例：12〜2月の燃料の値段は、5月の料金に出る。</p></div>
+  <div class="card sv" data-s="2"><div class="dh"><svg class="ico"><use href="#i-bread"/></svg><h4>パン・麺</h4><span class="when">半年ごと</span></div><p>輸入小麦の売渡価格は、直近6か月の買付価格で決まる。2026年10月は+12.0%。いまの円安は2027年4月の値段に出る。</p></div>
+  <div class="card sv" data-s="3"><div class="dh"><svg class="ico"><use href="#i-cart"/></svg><h4>食料品全体</h4><span class="when">1〜2年</span></div><p>10%の円安で、食料品の物価は5四半期後に+1.5%程度、8四半期後に+2.7%程度（内閣府の担当者の試算）。</p></div>
+ </div>
+ <p class="ans sv" data-s="4"><b>ここで見ること</b>値札に届くのは、何か月も続いた動き。円安が3か月続いたら、半年〜1年先の食費と光熱費に入れておく。</p>
+ <p class="mini">ガソリンの補助金は原油高と円安の両方の分を抑えている。出典：資源エネルギー庁（燃料費調整制度）、農林水産省（2026年9月9日発表）、内閣府 月例経済報告 参考資料（2026年2月）、nippon.com（2026年11月17日）。</p>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 →</button><button class="btn" data-reset>最初から</button><span class="hint">→ キーでも進む</span></div>
+</div></section>
+
+<section class="slide page hasbr" data-n="wage" data-steps="3">
+<header class="hd"><span class="chap">3. その先：値札・給料・会社・国</span><h2 class="head">その先② 給料：物価を1〜3年遅れで追いかける。その「すき間」が負担</h2><span class="num">07</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>値札には、すぐ〜2年かけて届く<i class="ar">→</i><span class="bk now">このページ</span>給料は追いつくのか、家計の負担はいくらか</p>
+<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-user"/></svg><b>働く人と家計</b></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-factory"/></svg><b>会社</b><small>給料を決める</small></span><span class="ci o"><svg class="ico"><use href="#i-handshake"/></svg><b>春闘</b><small>毎年の賃上げの話し合い</small></span></div>
+<div class="body" style="display:flex;flex-direction:column;gap:12px">
+ <div class="split">
+  <div class="card chartc sv" data-s="0"><svg viewBox="0 0 900 430" style="width:100%"><text x="0" y="34" font-size="29" font-weight="900" fill="#16233A">10%の円安のあと：給料は物価を後から追いかけ、3年後にほぼ並ぶ</text><rect x="0" y="56" width="26" height="22" rx="4" fill="#F88039"/><text x="36" y="76" font-size="24" font-weight="700" fill="#16233A">物価</text><rect x="130" y="56" width="26" height="22" rx="4" fill="#2B5FA8"/><text x="166" y="76" font-size="24" font-weight="700" fill="#16233A">給料（名目）</text><line x1="40" y1="370" x2="880" y2="370" stroke="#8A9AB0" stroke-width="3"/><rect class="grow g0" x="100" y="244" width="76" height="127" rx="6" fill="#F88039"/><text x="138" y="232" text-anchor="middle" font-size="28" font-weight="900" fill="#B5500F">+1.1%</text><rect class="grow g0" x="200" y="255" width="76" height="115" rx="6" fill="#2B5FA8"/><text x="238" y="243" text-anchor="middle" font-size="28" font-weight="900" fill="#2B5FA8">+1.0%</text><text x="188" y="404" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">1年後</text><rect class="grow g0" x="370" y="198" width="76" height="172" rx="6" fill="#F88039"/><text x="408" y="186" text-anchor="middle" font-size="28" font-weight="900" fill="#B5500F">+1.5%</text><rect class="grow g0" x="470" y="220" width="76" height="150" rx="6" fill="#2B5FA8"/><text x="508" y="208" text-anchor="middle" font-size="28" font-weight="900" fill="#2B5FA8">+1.3%</text><text x="458" y="404" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">2年後</text><rect class="grow g0" x="640" y="163" width="76" height="207" rx="6" fill="#F88039"/><text x="678" y="151" text-anchor="middle" font-size="28" font-weight="900" fill="#B5500F">+1.8%</text><rect class="grow g0" x="740" y="163" width="76" height="207" rx="6" fill="#2B5FA8"/><text x="778" y="151" text-anchor="middle" font-size="28" font-weight="900" fill="#2B5FA8">+1.8%</text><text x="728" y="404" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">3年後</text><text x="0" y="428" font-size="19" fill="#5A6B82">大和総研の試算（2026年9月30日）。物価は物価の水準、給料は名目賃金。</text></svg></div>
+  <div class="col">
+   <div class="card pt sv" data-s="1"><h4>すき間の大きさ</h4><p>10%の円安で、4人世帯の負担は年1万2,082円。2022年初の115円から160円への円安で、2026年の負担増は4万7,241円。<span class="sub2">（野村総研 木内登英氏の試算）</span></p></div>
+   <div class="card pt sv" data-s="2"><h4>もう起きていること</h4><p>物価を差し引いた給料（実質賃金）は2025年に−1.3%。4年続けてマイナス。<span class="sub2">（厚生労働省 毎月勤労統計）</span></p></div>
+  </div>
+ </div>
+ <p class="ans sv" data-s="3"><b>ここで見ること</b>円安は、給料が追いつくまでの数年、家計にじわじわ効く。苦しくなりやすいのは所得の低い世帯と40・50代。</p>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 →</button><button class="btn" data-reset>最初から</button><span class="hint">→ キーでも進む</span></div>
+</div></section>
+
+<section class="slide page hasbr" data-n="company" data-steps="3">
+<header class="hd"><span class="chap">3. その先：値札・給料・会社・国</span><h2 class="head">その先③ 会社と株：輸出する会社の利益はすぐ増え、輸入する会社は値上げへ</h2><span class="num">08</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>給料は物価を1〜3年遅れで追いかける<i class="ar">→</i><span class="bk now">このページ</span>会社の利益と株価</p>
+<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-factory"/></svg><b>日本の会社</b><small>輸出する会社・輸入する会社</small></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-stock"/></svg><b>株を持つ人</b></span><span class="ci o"><svg class="ico"><use href="#i-users"/></svg><b>海外のお客さん</b></span><span class="ci o"><svg class="ico"><use href="#i-box"/></svg><b>海外の仕入れ先</b></span></div>
+<div class="body vc" style="display:flex;flex-direction:column;gap:14px">
+ <div class="g2">
+  <div class="card pt co sv" data-s="0"><svg class="ico cic"><use href="#i-ship"/></svg><div><h4>輸出する会社：利益がすぐ増える</h4><p>トヨタは1円の円安で、年間の営業利益が約500億円増える（対ドル、2026年3月期の想定）。2026年3月期は、為替が営業利益を約3,100億円押し上げる見通しだった。今年度の計画は1ドル＝150円で組んでいる。</p></div></div>
+  <div class="card pt co sv" data-s="1"><svg class="ico cic"><use href="#i-box"/></svg><div><h4>輸入する会社：仕入れ値が上がる</h4><p>原料や商品の仕入れ値が上がり、値上げで売値に乗せる。食料品では、円安から値札まで1年ほど遅れる（内閣府）。乗せきれない分は、その会社の利益が減る。</p></div></div>
+ </div>
+ <div class="card pt co sv" data-s="2"><svg class="ico cic"><use href="#i-stock"/></svg><div><h4>株：円安で上がりやすく、急な円高で下がりやすい</h4><p>日経平均には、海外で稼ぐ大きな会社が多く入っている。円安で利益が増える会社が多いため。</p></div></div>
+ <p class="ans sv" data-s="3"><b>ここで見ること</b>円安の「得」は会社と株に先に、「損」は家計に後から出る。株は上がるのに暮らしは苦しい、と感じる理由の一つ。</p>
+ <p class="mini">トヨタの数字：ニュースイッチ（2025年12月15日・2026年2月10日）、共同通信（2026年2月6日）、2026年5月8日の決算発表。</p>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 →</button><button class="btn" data-reset>最初から</button><span class="hint">→ キーでも進む</span></div>
+</div></section>
+
+<section class="slide page hasbr" data-n="state" data-steps="3">
+<header class="hd"><span class="chap">3. その先：値札・給料・会社・国</span><h2 class="head">その先④ 国：急な円安には介入、物価が上がれば利上げ</h2><span class="num">09</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>円安の得は会社に先に、損は家計に後から<i class="ar">→</i><span class="bk now">このページ</span>政府と日銀の動きと、家計に届く先</p>
+<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-bank"/></svg><b>政府（財務省）と日銀</b></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-house"/></svg><b>住宅ローンを借りている人</b></span><span class="ci o"><svg class="ico"><use href="#i-wallet"/></svg><b>預金する人</b></span><span class="ci o"><svg class="ico"><use href="#i-globe"/></svg><b>為替を売り買いする投資家</b></span></div>
+<div class="body" style="display:flex;flex-direction:column;gap:12px">
+ <div class="split even">
+  <div class="card sv" data-s="0" style="padding:18px 26px"><span class="tag">介入＝政府が円を買う</span>
+   <p class="big2">27兆1,341<small>億円</small></p><p>2026年は6日間の円買いで、1991年以降の年間最大。</p>
+   <table class="itab"><tr><th>日付</th><th>1日の額</th><th>その日のドル円</th></tr>
+    <tr><td>4月30日</td><td>6兆2,787億円</td><td>160.72→155.56円</td></tr>
+    <tr><td>7月30日</td><td>7兆9,756億円</td><td>163.74→157.97円</td></tr></table>
+   <p class="mini" style="margin-top:6px">2024年も160〜161円台で介入した。ドル円はその日の高値→安値。</p></div>
+  <div class="col">
+   <div class="card pt sv" data-s="1"><h4>介入はブレーキ。理由が残れば戻る</h4><p>4〜5月の介入のあとは、約1か月半で元の高値を超えた。7〜8月のあとは9月8日に152.89円まで戻したが、12月7日は160円台後半。</p></div>
+   <div class="card pt sv" data-s="2"><h4>利上げ。でも相手も動く</h4><p>日銀は2026年6月に1.0%、9月18日に1.25%へ（31年ぶりの水準）。アメリカも9月17日に利上げし、金利の差は縮まらず。日銀の利上げのあとも、1円ほど円安が進んだ。</p></div>
+  </div>
+ </div>
+ <p class="ans sv" data-s="3"><b>家計に届く先</b>変動金利の住宅ローンと預金の金利は、日銀の金利に合わせて動きやすい。次の日銀の会合は12月17〜18日。</p>
+ <p class="mini">出典：OANDA「為替介入」（2026年11月9日、財務省公表の額をもとに作成）、マネックス証券、共同通信、ロイター、三菱総合研究所。</p>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 →</button><button class="btn" data-reset>最初から</button><span class="hint">→ キーでも進む</span></div>
+</div></section>
+
+<section class="slide page hasbr" data-n="surge" data-steps="4">
+<header class="hd"><span class="chap">4. 急な円高のその先</span><h2 class="head">急な円高の先には、株の急落があった：2024年8月5日</h2><span class="num">10</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>急な円安には介入、物価が上がれば利上げ<i class="ar">→</i><span class="bk now">このページ</span>逆に、円が急に買われたら</p>
+<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-globe"/></svg><b>円を借りて外国で運用していた投資家</b><small>円キャリートレード</small></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-stock"/></svg><b>日本株・外国株を持つ人</b></span><span class="ci o"><svg class="ico"><use href="#i-bank"/></svg><b>日銀とアメリカの中央銀行</b></span></div>
+<div class="body vc" style="display:flex;flex-direction:column;gap:16px">
+ <div class="g4 chain4">
+  <div class="card sv" data-s="0"><span class="tag">2024年7月</span><p class="big2" style="font-size:44px!important">161<small>円台</small></p><p>金利の低い円を借りて、外国で運用する取引がふくらむ。</p></div>
+  <div class="card sv" data-s="1"><span class="tag">7月31日〜8月2日</span><p class="big2" style="font-size:44px!important">差が縮む</p><p>日銀が利上げ。アメリカは利下げを示し、雇用の数字も弱かった。</p></div>
+  <div class="card sv hot" data-s="2"><span class="tag">8月5日</span><p class="big2" style="font-size:44px!important">−12.4<small>%</small></p><p>借りた円を返すため、一斉に円を買う。一時141円台。日経平均は4,451円安、過去最大の下げ幅。</p></div>
+  <div class="card sv" data-s="3"><span class="tag">8月6日</span><p class="big2" style="font-size:44px!important">+10.2<small>%</small></p><p>日経平均は3,217円高、過去最大の上げ幅。急な動きは、急に戻ることもある。</p></div>
+ </div>
+ <p class="ans sv" data-s="4"><b>ここで見ること</b>急な円高は「世界の不安」の合図。外国の株・投資信託は、株の下落と円高の二重で目減りする。慌てて売る前に、何が動いたかを分けて見る。</p>
+ <p class="mini">出典：SBI証券 マーケット速報（2024年8月5日）、PRESIDENT Online。8月5日の下げ幅は1987年のブラックマンデー（3,836円安）を上回った。</p>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 →</button><button class="btn" data-reset>最初から</button><span class="hint">→ キーでも進む</span></div>
+</div></section>
+
+<section class="slide page hasbr" data-n="health" data-steps="3">
+<header class="hd"><span class="chap">5. 長い割安のその先（健康診断）</span><h2 class="head">健康診断：円は長い平均より43%割安。その先は「戻るまで長い」</h2><span class="num">11</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>急な円高は、世界の不安の合図<i class="ar">→</i><span class="bk now">このページ</span>長い目で見た円の位置と、その先</p>
+<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-yen"/></svg><b>円</b></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-clip"/></svg><b>健康診断</b><small>BIS の実質実効為替レート：物価の差まで入れて64か国・地域と比べた円の点数</small></span><span class="ci o"><svg class="ico"><use href="#i-factory"/></svg><b>日本の会社と働く人</b></span></div>
 <div class="body" style="display:flex;flex-direction:column;gap:12px">
  <div class="split">
   <div class="card chartc"><div class="mhide"><svg viewBox="0 0 1000 515" style="width:100%">
@@ -755,107 +855,66 @@ b.c1,.c1t{color:var(--t1)} b.c2,.c2t{color:var(--t2)}
  </g>
 </svg></div></div>
   <div class="col">
-   <div class="card sv" data-s="0" style="padding:14px 24px"><h4>円の点数の、30年の記録</h4><p>2020年＝100。高いほど、外国の物を買う力が強い。</p></div>
-   <div class="card c2 sv" data-s="1" style="padding:14px 24px"><p class="big2 g">−43<small>%</small></p><p>1994年からの平均117.1より43%低い。64か国・地域でいちばん大きい（2番目はアルゼンチンの−37%）。</p></div>
-   <div class="card sv" data-s="2" style="padding:14px 24px"><h4>なぜ？ 約30年、給料と値段が上がらなかった</h4><svg viewBox="0 0 700 138" style="width:100%;margin-top:4px"><text x="0" y="28" font-size="25" font-weight="700" fill="#16233A">日本</text><rect class="growx" data-s="2" x="120" y="4" width="24" height="28" rx="6" fill="#2B5FA8"/><text x="156" y="29" font-size="26" font-weight="900" fill="#2B5FA8">+4%</text><text x="0" y="64" font-size="25" font-weight="700" fill="#16233A">アメリカ</text><rect class="growx" data-s="2" x="120" y="40" width="440" height="28" rx="6" fill="#8A9AB0"/><text x="572" y="65" font-size="26" font-weight="900" fill="#5A6B82">+74%</text><text x="0" y="100" font-size="25" font-weight="700" fill="#16233A">ドイツ</text><rect class="growx" data-s="2" x="120" y="76" width="398" height="28" rx="6" fill="#8A9AB0"/><text x="530" y="101" font-size="26" font-weight="900" fill="#5A6B82">+67%</text><text x="0" y="132" font-size="19" fill="#5A6B82">製造業の時給の伸び（1997→2020年、OECD）</text></svg></div>
+   <div class="card c2 sv m43" data-s="0"><p class="big2 g">−43<small>%</small></p><p>1994年からの平均117.1に対し、2026年10月は66.8（2020年＝100）。64か国・地域でいちばんの割安（2番目はアルゼンチンの−37%）。</p></div>
+   <div class="card sv" data-s="1" style="padding:12px 24px"><h4>なぜ？ 約30年、給料と値段が上がらなかった</h4><svg viewBox="0 0 700 138" style="width:100%;margin-top:4px"><text x="0" y="28" font-size="25" font-weight="700" fill="#16233A">日本</text><rect class="growx" data-s="2" x="120" y="4" width="24" height="28" rx="6" fill="#2B5FA8"/><text x="156" y="29" font-size="26" font-weight="900" fill="#2B5FA8">+4%</text><text x="0" y="64" font-size="25" font-weight="700" fill="#16233A">アメリカ</text><rect class="growx" data-s="2" x="120" y="40" width="440" height="28" rx="6" fill="#8A9AB0"/><text x="572" y="65" font-size="26" font-weight="900" fill="#5A6B82">+74%</text><text x="0" y="100" font-size="25" font-weight="700" fill="#16233A">ドイツ</text><rect class="growx" data-s="2" x="120" y="76" width="398" height="28" rx="6" fill="#8A9AB0"/><text x="530" y="101" font-size="26" font-weight="900" fill="#5A6B82">+67%</text><text x="0" y="132" font-size="19" fill="#5A6B82">製造業の時給の伸び（1997→2020年、OECD）</text></svg></div>
+   <div class="card sv" data-s="2" style="padding:12px 24px"><h4>その先：外国から見ると、日本は安い</h4><p>訪日客や輸出には追い風。輸入に頼る暮らしは高いまま。</p></div>
   </div>
  </div>
- <p class="ans sv" data-s="3"><b>ここで見ること</b>「弱い」ではなく「割安」。外国に売る会社や日本に来る旅行者は得をし、輸入品を買う人は損をする。</p>
+ <p class="ans sv" data-s="3"><b>ここで見ること</b>割安が戻る道は2つ。円高になるか、日本の給料と値段が外国より速く上がるか。どちらも時間がかかるので「輸入品は高い」を長い前提にする。</p>
  <div class="stepbar"><button class="btn pr" data-next>次の段階 →</button><button class="btn" data-reset>最初から</button><span class="hint">→ キーでも進む</span></div>
 </div></section>
 
 <section class="slide page hasbr" data-n="life" data-steps="3">
-<header class="hd"><span class="chap">5. 暮らし・投資家・会社</span><h2 class="head">暮らし：輸入品は高い前提で予算を組み、時期は体温計で見る</h2><span class="num">08</span></header>
-<p class="bridge"><span class="bk">分かったこと</span>円は長い平均より43%割安<i class="ar">→</i><span class="bk now">このページ</span>家計での使い方</p>
-<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-house"/></svg><b>あなたの家計</b></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-fuel"/></svg><b>ガソリンスタンド・スーパー</b><small>輸入品を売る</small></span><span class="ci o"><svg class="ico"><use href="#i-plane"/></svg><b>海外旅行・海外通販</b></span></div>
-<div class="body vc" style="display:flex;flex-direction:column;gap:14px">
- <div class="split even">
-  <div class="col">
-   <div class="card c2 pt sv" data-s="0"><div class="who"><span class="tool t2"><svg class="ico"><use href="#i-clip"/></svg>健康診断で</span></div><h4>輸入に頼る物は、高い状態が続く前提で予算を組む</h4>
-    <div class="icrow"><span class="ib"><svg class="ico"><use href="#i-fuel"/></svg>ガソリン</span><span class="ib"><svg class="ico"><use href="#i-bread"/></svg>小麦・パン</span><span class="ib"><svg class="ico"><use href="#i-plug"/></svg>電気・ガス</span></div>
-    <p>どれも原料のほとんどを輸入に頼る。円の割安が続くあいだは、高くなりやすい。</p></div>
-   <div class="card pt sv" data-s="1"><h4>国内で作る物・サービスは、為替の影響が比べて小さい</h4><p>1万円で買えるハンバーガー（たとえ）は、<b>日本なら16.4個</b>、アメリカなら9.8個。<span class="sub2">日本の値段は、日本の物価で決まる部分が大きい。</span></p></div>
-  </div>
-  <div class="card c1 pt sv" data-s="2"><div class="who"><span class="tool t1"><svg class="ico"><use href="#i-thermo"/></svg>体温計で</span></div><h4>海外旅行・海外通販の前に、円の急な動きを見る</h4>
-   <div class="icrow"><span class="ib"><svg class="ico"><use href="#i-suit"/></svg>海外旅行</span><span class="ib"><svg class="ico"><use href="#i-cart"/></svg>海外通販</span><span class="ib"><svg class="ico"><use href="#i-bank"/></svg>両替</span></div>
-   <p>円が1か月で多くの通貨に対して急に弱くなっていたら、予算に余裕を持たせる、両替を何回かに分ける、などを考える（一例）。</p>
-   <p class="mini" style="margin-top:8px">先の為替の動きは、誰にも分かりません。体温計は「いま急に動いているか」を知るためのものです。</p></div>
- </div>
- <p class="ans sv" data-s="3"><b>ここで見ること</b>長い前提は健康診断で決め、両替や大きな買い物の時期は体温計で見る。</p>
+<header class="hd"><span class="chap">6. 備えとまとめ</span><h2 class="head">家計の備え：合図を見たら、その先を予算に入れる</h2><span class="num">12</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>割安は長く続く前提<i class="ar">→</i><span class="bk now">このページ</span>家計は、どの合図で何をするか</p>
+<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-house"/></svg><b>あなたの家計</b></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-plug"/></svg><b>電力・ガス会社</b></span><span class="ci o"><svg class="ico"><use href="#i-basket"/></svg><b>スーパー</b></span><span class="ci o"><svg class="ico"><use href="#i-bank"/></svg><b>銀行</b><small>住宅ローン・預金</small></span></div>
+<div class="body vc ctab">
+ <div class="hrow"><span>合図</span><span>その先</span><span>備え（一例）</span></div>
+ <div class="card crow sv" data-s="0"><p class="sig">円安が3か月以上続く<small>体温計で円が下位のまま</small></p><p>2〜5か月後に電気・ガス代、半年ごとにパン・麺、1〜2年で食料品全体が上がる。</p><p>半年〜1年先の食費と光熱費を、上がる前提で予算に入れる。</p></div>
+ <div class="card crow sv" data-s="1"><p class="sig">160円台など急な円安<small>過去に介入が入った水準</small></p><p>政府の介入や日銀の利上げ。変動金利の住宅ローンと預金の金利が上がりやすい。</p><p>住宅ローンの金利の見直し時期と、上がったときの毎月の返済額を確かめておく。</p></div>
+ <div class="card crow sv" data-s="2"><p class="sig">長い割安<small>健康診断で−43%</small></p><p>輸入品と海外旅行は高いまま。国内で作る物・サービスは為替の影響が小さい。</p><p>海外の予定は、いまの為替で予算を組む。円が戻るのを待って先延ばしにしない。</p></div>
+ <p class="ans sv" data-s="3"><b>ここで見ること</b>「円急落」のニュースは、不安ではなく予算を直す合図。届くまでの時間が、備える時間になる。</p>
  <div class="stepbar"><button class="btn pr" data-next>次の段階 →</button><button class="btn" data-reset>最初から</button><span class="hint">→ キーでも進む</span></div>
 </div></section>
 
 <section class="slide page hasbr" data-n="invest" data-steps="3">
-<header class="hd"><span class="chap">5. 暮らし・投資家・会社</span><h2 class="head">投資家：外国の株は「株の値動き」と「為替」の2つで動く</h2><span class="num">09</span></header>
-<p class="bridge"><span class="bk">分かったこと</span>家計は輸入品が高い前提で、時期は体温計で<i class="ar">→</i><span class="bk now">このページ</span>外国の株や投資信託を持つ人の使い方</p>
-<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-stock"/></svg><b>外国の株・投資信託を持つ人</b></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-build"/></svg><b>外国の会社</b><small>株の値段が動く</small></span><span class="ci o"><svg class="ico"><use href="#i-bank"/></svg><b>為替</b><small>1ドル＝何円</small></span></div>
-<div class="body" style="display:flex;flex-direction:column;gap:14px">
- <div class="split even">
-  <div class="card sv" data-s="0" style="padding:18px 24px"><div class="who"><svg class="ico" style="width:52px;height:52px;color:var(--ink)"><use href="#i-stock"/></svg><span style="font-size:27px;font-weight:900">100ドルの外国の株</span><span class="tag">例（仮の数字）</span></div>
-   <svg viewBox="0 0 800 380" style="width:100%;margin-top:6px">
- <line x1="40" y1="330" x2="560" y2="330" stroke="#8A9AB0" stroke-width="3"/>
- <rect class="grow g0" x="80" y="70" width="180" height="260" rx="10" fill="#5A6B82"/>
- <text x="170" y="52" text-anchor="middle" font-size="40" font-weight="900" fill="#16233A">15,000円</text>
- <text x="170" y="368" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">1ドル＝150円</text>
- <g class="sv" data-s="1">
-  <rect x="380" y="122" width="180" height="208" rx="10" fill="#5A6B82"/>
-  <text x="470" y="104" text-anchor="middle" font-size="40" font-weight="900" fill="#16233A">12,000円</text>
-  <text x="470" y="368" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">1ドル＝120円に戻ると</text>
-  <line x1="260" y1="70" x2="610" y2="70" stroke="#B5500F" stroke-width="3" stroke-dasharray="10 8"/>
-  <line x1="600" y1="70" x2="600" y2="122" stroke="#B5500F" stroke-width="4"/><path d="M590 110l10 12 10-12" fill="none" stroke="#B5500F" stroke-width="4"/>
-  <text x="622" y="92" font-size="28" font-weight="900" fill="#B5500F">為替の分</text>
-  <text x="622" y="128" font-size="30" font-weight="900" fill="#B5500F">−3,000円</text>
-  <text x="622" y="162" font-size="26" font-weight="700" fill="#B5500F">（−20%）</text>
- </g>
-</svg>
-   <p class="sv" data-s="1" style="margin-top:4px">株の値段は100ドルのままでも、円で見ると2割減る。これが為替の分。</p></div>
-  <div class="col">
-   <div class="card c2 pt sv" data-s="2"><div class="who"><span class="tool t2"><svg class="ico"><use href="#i-clip"/></svg>健康診断で</span></div><h4>円がいま、どの位置にいるかを知る</h4><p>円は長い平均より43%割安。円高に戻るときは、円で見た外国の資産が目減りする。<span class="sub2">ただし割安が必ず戻るとは限らない。円の点数は1995年ごろから、戻る時期をはさみながら約30年下がってきた。</span></p></div>
-   <div class="card c1 pt sv" data-s="3"><div class="who"><span class="tool t1"><svg class="ico"><use href="#i-thermo"/></svg>体温計で</span></div><h4>損益のうち、為替の分を分けて見る</h4><p>円が多くの通貨に対して急に強くなり始めたら、すぐ気づける。株の値動きと為替の動きを分けて考えられる。</p></div>
-  </div>
- </div>
- <p class="mini">どちらの道具も、何を買う・売るかを決めるものではなく、判断の材料です。</p>
+<header class="hd"><span class="chap">6. 備えとまとめ</span><h2 class="head">投資家の備え：株の分と、為替の分を分けて見る</h2><span class="num">13</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>家計は、届くまでの時間で備える<i class="ar">→</i><span class="bk now">このページ</span>外国の株・投資信託を持つ人は、どの合図で何をするか</p>
+<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-stock"/></svg><b>外国の株・投資信託を持つ人</b></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-build"/></svg><b>外国の会社</b><small>株の値段が動く</small></span><span class="ci o"><svg class="ico"><use href="#i-coin"/></svg><b>為替</b><small>1ドル＝何円</small></span></div>
+<div class="body vc ctab">
+ <div class="hrow"><span>合図</span><span>その先</span><span>備え（考え方の一例）</span></div>
+ <div class="card crow sv" data-s="0"><p class="sig">円安が続く<small>体温計で円が下位のまま</small></p><p>外国の株・投資信託は、円で見ると増える。増えた分の一部は為替の分。</p><p>損益を「株の値動きの分」と「為替の分」に分けて記録する。</p></div>
+ <div class="card crow sv" data-s="1"><p class="sig">急な円高<small>1週間で円が上位へ</small></p><p>株の下落と円高が重なりやすい（2024年8月5日）。円で見た資産は二重に減る。</p><p>慌てて売る前に、何が動いたかを分けて見る。外貨の割合は先に決めておく。</p></div>
+ <div class="card crow sv" data-s="2"><p class="sig">長い割安<small>健康診断で−43%</small></p><p>円高に戻れば、円で見た外国の資産は目減り。ただし戻る時期は分からない。</p><p>「円が戻るか」に賭けず、円と外貨の割合を決めて保つ。</p></div>
+ <p class="ans sv" data-s="3"><b>例</b>100ドルの株は、1ドル＝150円なら1万5,000円、120円なら1万2,000円。株の値段が同じでも、為替だけで2割減る。</p>
+ <p class="mini">投資の判断を勧めるものではありません。</p>
  <div class="stepbar"><button class="btn pr" data-next>次の段階 →</button><button class="btn" data-reset>最初から</button><span class="hint">→ キーでも進む</span></div>
 </div></section>
 
 <section class="slide page hasbr" data-n="biz" data-steps="3">
-<header class="hd"><span class="chap">5. 暮らし・投資家・会社</span><h2 class="head">会社：同じ円安が、輸出する会社と輸入する会社に逆に効く</h2><span class="num">10</span></header>
-<p class="bridge"><span class="bk">分かったこと</span>外国の株は為替でも値段が動く<i class="ar">→</i><span class="bk now">このページ</span>会社での使い方</p>
-<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-factory"/></svg><b>日本の会社</b><small>輸出する会社・輸入する会社</small></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-users"/></svg><b>海外のお客さん</b></span><span class="ci o"><svg class="ico"><use href="#i-box"/></svg><b>海外の仕入れ先</b></span><span class="ci o"><svg class="ico"><use href="#i-bank"/></svg><b>銀行</b><small>為替予約の相手</small></span></div>
-<div class="body vc" style="display:flex;flex-direction:column;gap:14px">
- <div class="who"><span class="tool t2"><svg class="ico"><use href="#i-clip"/></svg>健康診断で分かる前提：円は長い平均より43%割安</span></div>
- <div class="g2">
-  <div class="card pt sv" data-s="0" style="display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center"><svg class="ico" style="width:110px;height:110px;color:var(--ink)"><use href="#i-ship"/></svg><div><h4>輸出する会社</h4><p>海外で値段の勝負がしやすい。外国で売ったお金を円に替えると、売上が増える。</p></div></div>
-  <div class="card pt sv" data-s="1" style="display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center"><svg class="ico" style="width:110px;height:110px;color:var(--ink)"><use href="#i-box"/></svg><div><h4>輸入する会社</h4><p>仕入れ値が高い状態が続く前提で、値上げ（仕入れ値が上がった分を売値に乗せる）や、仕入れ先の見直しを考える。</p></div></div>
- </div>
- <div class="card c1 pt sv" data-s="2"><div class="who"><span class="tool t1"><svg class="ico"><use href="#i-thermo"/></svg>体温計で</span><h4 style="margin:0">取引相手の通貨が急に動いたら、すぐ気づく</h4></div><p>ドルや人民元など、取引相手の通貨が急に動いたら、為替予約（先の両替のレートを、いまのうちに銀行と決めておく約束）を見直すきっかけにする。</p></div>
- <p class="ans sv" data-s="3"><b>ここで見ること</b>同じ円安でも、輸出と輸入で効き方が逆。自分の会社がどちら側かを先に確かめる。</p>
- <div class="stepbar"><button class="btn pr" data-next>次の段階 →</button><button class="btn" data-reset>最初から</button><span class="hint">→ キーでも進む</span></div>
-</div></section>
-
-<section class="slide page hasbr" data-n="habits" data-steps="3">
-<header class="hd"><span class="chap">6. 3つの習慣とまとめ</span><h2 class="head">生き残るための3つの習慣：前提・見張り・合図の線</h2><span class="num">11</span></header>
-<p class="bridge"><span class="bk">分かったこと</span>同じ円安でも、立場で効き方が違う<i class="ar">→</i><span class="bk now">このページ</span>3つの立場に共通する使い方</p>
-<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-user"/></svg><b>あなた</b><small>家計・投資・会社</small></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-clip"/></svg><b>健康診断</b><small>BIS のページ</small></span><span class="ci o"><svg class="ico"><use href="#i-thermo"/></svg><b>体温計</b><small>強弱ランキング</small></span></div>
-<div class="body hab3" style="display:flex;flex-direction:column;gap:12px">
- <div class="card c2 sv" data-s="0"><div class="hn"><svg class="ico"><use href="#i-cal"/></svg>月に1回</div><div><h4>健康診断で、円の位置を確かめる</h4><p>長い平均より何%割安かを見て、「輸入品は高い」などの前提を見直す。BIS のページは毎週金曜に自動で取り直す。</p></div></div>
- <div class="card c1 sv" data-s="1"><div class="hn"><svg class="ico"><use href="#i-eye"/></svg>毎日</div><div><h4>体温計で、急な動きを見張る</h4><p>円と取引相手の通貨が急に動いていないかを見る。いまは2026年8月7日で止まっていて、毎日自動にする作業が要る。</p></div></div>
- <div class="card sv" data-s="2"><div class="hn"><svg class="ico"><use href="#i-flag"/></svg>先に</div><div><h4>合図の線を決めておく</h4><p>例：「円が1か月で多くの通貨に対して3%以上動いたら、仕入れ・為替予約・外貨の割合を見直す」。3%は例。</p></div></div>
- <p class="keymsg sv" data-s="3">数字を見てから慌てるのではなく、動く線を先に決めておく。</p>
+<header class="hd"><span class="chap">6. 備えとまとめ</span><h2 class="head">会社の備え：輸出側か輸入側かで、その先が逆になる</h2><span class="num">14</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>投資家は、株の分と為替の分を分けて見る<i class="ar">→</i><span class="bk now">このページ</span>会社は、どの合図で何をするか</p>
+<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-factory"/></svg><b>日本の会社</b></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-users"/></svg><b>海外のお客さん</b></span><span class="ci o"><svg class="ico"><use href="#i-box"/></svg><b>海外の仕入れ先</b></span><span class="ci o"><svg class="ico"><use href="#i-bank"/></svg><b>銀行</b><small>為替予約の相手</small></span></div>
+<div class="body vc ctab">
+ <div class="hrow"><span>合図</span><span>その先</span><span>備え（一例）</span></div>
+ <div class="card crow sv" data-s="0"><p class="sig">円安が続く<small>体温計で円が下位のまま</small></p><p>輸出する会社は利益が増える（トヨタは1円で約500億円）。輸入する会社は数か月遅れで仕入れ値が上がる。</p><p>想定の為替レートを決め、1円動くと利益がいくら動くかを計算しておく。</p></div>
+ <div class="card crow sv" data-s="1"><p class="sig">急な円安・急な円高<small>160円台・介入の前後</small></p><p>介入の日は1日で5円以上動いた（2026年7月30日 163.74→157.97円）。</p><p>為替予約（先の両替のレートを銀行と決めておく約束）を、何回かに分けて入れる。</p></div>
+ <div class="card crow sv" data-s="2"><p class="sig">長い割安<small>健康診断で−43%</small></p><p>外国から見ると、日本の物と人件費は安い。輸入する原料は高いまま。</p><p>輸出や訪日客向けの売り方を考える。輸入する会社は、値上げと仕入れ先の見直しを準備する。</p></div>
+ <p class="ans sv" data-s="3"><b>ここで見ること</b>同じ円安でも、輸出と輸入で効き方が逆。自分の会社がどちら側か、1円でいくら動くかを先に確かめる。</p>
  <div class="stepbar"><button class="btn pr" data-next>次の段階 →</button><button class="btn" data-reset>最初から</button><span class="hint">→ キーでも進む</span></div>
 </div></section>
 
 <section class="slide page hasbr" data-n="sum" data-steps="2">
-<header class="hd"><span class="chap">6. 3つの習慣とまとめ</span><h2 class="head">まとめ：健康診断で前提を決め、体温計で変わり目に気づく</h2><span class="num">12</span></header>
-<p class="bridge"><span class="bk">分かったこと</span>前提・見張り・合図の線の3つの習慣<i class="ar">→</i><span class="bk now">このページ</span>今日の問いへの答え</p>
+<header class="hd"><span class="chap">6. 備えとまとめ</span><h2 class="head">まとめ：円の動きは「予告」。その先まで読めば、不安は備えに変わる</h2><span class="num">15</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>家計・投資家・会社の、合図ごとの備え<i class="ar">→</i><span class="bk now">このページ</span>今日の問いへの答え</p>
 <div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-yen"/></svg><b>円</b></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-thermo"/></svg><b>体温計</b><small>世界通貨強弱ランキング</small></span><span class="ci o"><svg class="ico"><use href="#i-clip"/></svg><b>健康診断</b><small>BIS の実質実効為替レート</small></span></div>
-<div class="body vc" style="display:flex;flex-direction:column;gap:16px">
- <div class="g2">
-  <div class="card c1 pt sv sumi" data-s="0"><svg class="ico" style="width:120px;height:120px;color:var(--t1)"><use href="#i-thermo"/></svg><div><div class="who"><span class="tool t1">体温計</span></div><h4>毎日・為替だけ・1週間〜1年</h4><p>円が売られているのか、ドルが買われているだけなのか。急な動きに早く気づく。</p></div></div>
-  <div class="card c2 pt sv sumi" data-s="1"><svg class="ico" style="width:120px;height:120px;color:var(--t2)"><use href="#i-clip"/></svg><div><div class="who"><span class="tool t2">健康診断</span></div><h4>月に1回・為替＋物価の差・1994年から</h4><p>長い平均と比べた割安・割高と、その理由。家計・投資・会社の前提を決める。</p></div></div>
+<div class="body vc" style="display:flex;flex-direction:column;gap:14px">
+ <div class="g2 vs2">
+  <div class="card pt vsa sv" data-s="0"><h4>出来事だけ</h4><p class="q">「円が急落」「160円台」</p><p>何が、いつ、自分に届くのかが分からない。不安だけが残る。</p></div>
+  <div class="card pt vsb sv" data-s="1"><h4>その先まで</h4><p class="q">理由 → 届く先と時間 → 備え</p><p>理由：金利の差・出ていくお金・世界の不安。届く先：値札（すぐ〜2年）、給料（1〜3年遅れ）、会社の利益と株（すぐ）、国（介入と利上げ）。</p></div>
  </div>
- <p class="ans sv" data-s="2"><b>今日の問いへの答え</b>健康診断で長い前提を決め、体温計で変わり目に早く気づく。動いたときの線は先に決めておく。</p>
- <div class="card sv linkbox" data-s="2" style="padding:16px 24px"><b>置き場</b>　健康診断：<a href="https://icchy358.github.io/tse-stocks-dashboard/reer/" target="_blank" rel="noopener"><code>icchy358.github.io/tse-stocks-dashboard/reer/</code></a>（毎週金曜に自動更新）　体温計：社内の作業場にある世界通貨強弱ランキング（2026年8月7日で停止中）<br>数字は BIS（2026年10月分、2026年12月7日取得）と強弱ランキング v1.3（2026年8月7日分）。投資の判断を勧めるものではありません。</div>
+ <p class="ans sv" data-s="2"><b>今日の問いへの答え</b>円の動きは、数か月〜数年先の予告。体温計で「円だけの事情か・続いているか」を見分け、健康診断で長い前提を決め、届く前に備える。</p>
+ <div class="card sv linkbox" data-s="2" style="padding:14px 24px"><b>置き場</b>　健康診断：<a href="https://icchy358.github.io/tse-stocks-dashboard/reer/" target="_blank" rel="noopener"><code>icchy358.github.io/tse-stocks-dashboard/reer/</code></a>（毎週金曜に自動更新）　体温計：社内の作業場にある世界通貨強弱ランキング（2026年8月7日で停止中）<br>数字は BIS（2026年10月分）、強弱ランキング v1.3（2026年8月7日分）、為替と金利は2026年12月7日時点。投資の判断を勧めるものではありません。</div>
  <div class="stepbar"><button class="btn pr" data-next>次の段階 →</button><button class="btn" data-reset>最初から</button><span class="hint">→ キーでも進む</span></div>
 </div></section>
 
@@ -864,18 +923,21 @@ b.c1,.c1t{color:var(--t1)} b.c2,.c2t{color:var(--t2)}
 <div id="notes"><h4 id="notesHead">解説</h4><div id="notesBody"></div></div>
 <div id="help">← → でスライド移動・N で解説・F で全画面</div>
 
-<div class="notes-src" id="notes-title"><p>今日は、ニュースでよく聞く「円安」を、自分の暮らし・投資・会社の判断に使うための2つの道具を紹介します。</p><p>1つ目は毎日測る体温計にあたる「世界通貨強弱ランキング」。2つ目は長い記録と比べる健康診断にあたる「BIS の実質実効為替レート」です。</p><p>専門の言葉は使わず、ハンバーガーの数で説明します。</p></div>
-<div class="notes-src" id="notes-power"><p>まず「円の力」とは何かです。ここでは、1万円で外国の物がいくつ買えるかで考えます。</p><p>2020年の平均は1ドル＝106.8円でした。1万円は約93.6ドル。アメリカで5ドルのハンバーガーなら、18.7個買えました。</p><p>2026年9月は1ドル＝156.4円です。しかもアメリカの物価は2020年から約30%上がり、同じハンバーガーは6.51ドルになりました。1万円で買えるのは9.8個です。</p><p>同じ1万円でも、外国の物を買う力はほぼ半分になりました。ガソリンや小麦のように輸入に頼る物も、同じ仕組みで高くなります。</p><p>今日の問いは、この円の力をどう測り、暮らし・投資・会社の判断にどう使うか、です。</p><p>なお、5ドルのハンバーガーはたとえです。値上がりはハンバーガーの実際の値段ではなく、アメリカ全体の消費者物価で計算しています。</p></div>
-<div class="notes-src" id="notes-tools"><p>円の力を測る道具は2つあります。</p><p>1つ目は体温計にあたる「世界通貨強弱ランキング」です。毎日、為替レートだけを測ります。見る期間は1週間から1年。熱が急に出ていないか、つまり円が急に売られたり買われたりしていないかが分かります。</p><p>2つ目は健康診断にあたる「BIS の実質実効為替レート」です。BIS が月に1回発表する数字で、為替に加えて物価の差まで入れています。1994年から今までの長い記録と比べて、円が割安か割高かが分かります。</p><p>体温計で変化に早く気づき、健康診断で前提を決める。これが2つの組み合わせ方です。どちらも「この通貨を買う・売る」を決める道具ではなく、判断の材料です。</p></div>
-<div class="notes-src" id="notes-rankhow"><p>体温計の測り方です。</p><p>まず、円とドル、円とユーロ、円と人民元というように、ほかの49通貨と1つずつ比べます。期間の始めと比べて、円が上がったか下がったかを見ます。</p><p>次に、その49個の上がり下がりを平均して、円の点数にします。どの通貨も同じ重みで数えます。</p><p>同じことを50通貨すべてで行い、点数の高い順に並べたのがランキングです。期間は1週間、1か月、3か月、6か月、年初来、1年の6つから選べます。</p><p>ドル1つと比べるだけだと、円が弱いのかドルが強いのかが分かりません。49通貨と比べることで、円そのものが売られているのかが分かります。</p></div>
-<div class="notes-src" id="notes-rankyen"><p>体温計で見た円です。数字は2026年8月7日の分です。</p><p>1週間で見ると、円は50通貨の中で2位、上がり方は+1.5%でした。1か月で見ると5位で+2.0%です。</p><p>ところが1年で見ると44位、−7.4%です。この1週間や1か月は強い側でも、1年の流れでは弱い側にいます。短い動きと長い流れは別ものとして見ます。</p><p>同じ1年でドルを見ると21位で−0.5%、ほぼ真ん中です。つまりこの1年の円安は、ドルが強くなったからではありません。円が多くの通貨に対して売られたからです。</p><p>なお、このランキングは手で動かす作りのため、2026年8月7日から更新が止まっています。</p></div>
-<div class="notes-src" id="notes-bishow"><p>次は健康診断の測り方です。またハンバーガーで考えます。</p><p>1つ目は為替だけで見る方法です。1ドル＝106.8円から156.4円になったので、値段が5ドルのままでも、1万円で買える数は18.7個から12.8個に減ります。</p><p>2つ目に、アメリカの値上がりも入れます。アメリカの物価は2020年から30%上がり、5ドルの物が6.51ドルになりました。買える数は9.8個まで減ります。</p><p>3つ目に、日本の値段と比べます。2020年に534円だったハンバーガーは、日本の物価の上がり方で計算すると611円。同じ物をアメリカで買うと約1,018円です。日本の物は、アメリカの約6割の値段になっています。</p><p>これを64か国・地域について、取引の多い国ほど重く数えてまとめた点数が、実質実効為替レートです。2020年を100とした点数で、2026年10月の円は66.8でした。</p></div>
-<div class="notes-src" id="notes-bisyen"><p>健康診断で見た円です。グラフは1994年からの円の点数で、年ごとの平均です。高いほど、外国の物を買う力が強いことを表します。1995年ごろがいちばん高く、そこから戻る時期をはさみながら下がってきました。</p><p>1994年からの平均は117.1。いまの66.8は、平均より43%低い水準です。64か国・地域の中で、長い平均との差がいちばん大きいのが日本です。2番目はアルゼンチンの−37%でした。</p><p>なぜここまで下がったのか。大きな理由は、約30年、日本だけ給料と値段がほとんど上がらなかったことです。製造業の時給は1997年から2020年までに、日本は4%、アメリカは74%、ドイツは67%上がりました。</p><p>ただし、これは「弱い」ではなく「割安」と読みます。外国に物を売る会社や、日本に来る旅行者には得になります。輸入品を買う人や、海外へ行く人には損になります。</p></div>
-<div class="notes-src" id="notes-life"><p>ここから、立場ごとの使い方です。まず家計です。</p><p>健康診断で分かるのは、円が長い平均より43%割安だということです。ガソリン、小麦、電気やガスの燃料は、原料のほとんどを輸入に頼っています。円の割安が続くあいだは高くなりやすいので、その前提で予算を組みます。</p><p>一方で、国内で作る物やサービスは、為替の影響が比べて小さくなります。たとえのハンバーガーなら、1万円で日本では16.4個、アメリカでは9.8個買えます。</p><p>体温計は、海外旅行や海外通販の前に使います。円が1か月で多くの通貨に対して急に弱くなっていたら、予算に余裕を持たせたり、両替を何回かに分けたりすることを考えます。これは一例です。先の動きは誰にも分かりません。</p></div>
-<div class="notes-src" id="notes-invest"><p>次は、外国の株や投資信託を持つ人です。</p><p>外国の株の値段は、株そのものの値動きと為替の2つで動きます。仮の数字で、100ドルの株を考えます。1ドル＝150円なら、円で見ると1万5,000円です。</p><p>株の値段が100ドルのままでも、1ドル＝120円に戻ると1万2,000円。2割減ります。これが為替の分です。</p><p>健康診断では、円がいまどの位置にいるかが分かります。円は長い平均より43%割安な位置です。円高に戻るときは、円で見た外国の資産が目減りします。ただし、割安な通貨が必ず戻るとは限りません。円の点数は1995年ごろから、戻る時期をはさみながら約30年下がってきました。</p><p>体温計では、損益のうち為替の分を分けて見られます。円が急に強くなり始めたら、すぐ気づけます。</p><p>どちらも、何を買う・売るかを決めるものではなく、判断の材料です。</p></div>
-<div class="notes-src" id="notes-biz"><p>次は会社です。同じ円安でも、輸出する会社と輸入する会社では効き方が逆になります。</p><p>健康診断で分かる前提は、円が長い平均より43%割安だということです。</p><p>輸出する会社は、海外で値段の勝負がしやすくなります。外国で売ったお金を円に替えると、売上も増えます。</p><p>輸入する会社は、仕入れ値が高い状態が続く前提で考えます。仕入れ値が上がった分を売値に乗せる値上げや、仕入れ先の見直しです。</p><p>体温計は、ドルや人民元など取引相手の通貨が急に動いたときに、すぐ気づくために使います。為替予約、つまり先の両替のレートをいまのうちに銀行と決めておく約束を、見直すきっかけにします。</p><p>まず、自分の会社がどちら側かを確かめてください。</p></div>
-<div class="notes-src" id="notes-habits"><p>3つの立場に共通する使い方を、3つの習慣にまとめます。</p><p>1つ目は月に1回、健康診断で円の位置を確かめることです。長い平均より何%割安かを見て、輸入品は高い、外国の資産は円高で目減りし得る、といった前提を見直します。BIS のページは毎週金曜に自動で取り直しています。</p><p>2つ目は毎日、体温計で急な動きを見張ることです。円と取引相手の通貨が急に動いていないかを見ます。いまのランキングは2026年8月7日で止まっているので、毎日自動で動かす作業が要ります。</p><p>3つ目は、合図の線を先に決めておくことです。たとえば「円が1か月で多くの通貨に対して3%以上動いたら、仕入れ・為替予約・外貨の割合を見直す」。3%は例です。線は自分の立場で決めます。</p><p>数字を見てから慌てるのではなく、動く線を先に決めておく。これが早く動くためのコツです。</p></div>
-<div class="notes-src" id="notes-sum"><p>まとめです。</p><p>体温計、つまり世界通貨強弱ランキングは、毎日、為替だけを1週間から1年で見ます。円が売られているのか、ドルが買われているだけなのか、急な動きに早く気づくための道具です。</p><p>健康診断、つまり BIS の実質実効為替レートは、月に1回、物価の差まで入れて1994年からの記録と比べます。割安か割高か、その理由が分かり、家計・投資・会社の前提を決めるための道具です。</p><p>今日の問いへの答えは、健康診断で長い前提を決め、体温計で変わり目に早く気づくこと。そして動いたときの線を先に決めておくことです。</p><p>数字は BIS の2026年10月分と、強弱ランキングの2026年8月7日分です。投資の判断を勧めるものではありません。</p></div>
+<div class="notes-src" id="notes-title"><p>ニュースで「円が急落」「160円台」と聞いても、それだけでは不安になるだけです。大事なのは、その先で何が、いつ、どれだけ起きるかです。</p><p>今日は、円の動きを「数か月〜数年先の値札・給料・会社の利益・金利の予告」として読みます。</p><p>道具は2つです。毎日測る体温計にあたる「世界通貨強弱ランキング」は、円だけが売られているのか、その動きが続いているのかを見分けます。長い記録と比べる健康診断にあたる「BIS の実質実効為替レート」は、円が長い目で見てどれだけ割安かを見ます。</p></div>
+<div class="notes-src" id="notes-power"><p>まず「円の力」です。1万円で外国の物がいくつ買えるかで考えます。</p><p>2020年の平均は1ドル＝106.8円でした。1万円は約93.6ドル。アメリカで5ドルのハンバーガーなら、18.7個買えました。</p><p>2026年9月は1ドル＝156.4円です。アメリカの物価は2020年から約30%上がり、同じハンバーガーは6.51ドルになりました。1万円で買えるのは9.8個です。</p><p>同じ1万円で、外国の物を買う力はほぼ半分になりました。2026年12月7日は1ドル＝160円台後半で、円安はさらに進んでいます。</p><p>今日の問いは、円が動くと、その先で何が、いつ、どれだけ起きるのか。そして自分はどう備えればいいのか、です。</p><p>なお、5ドルのハンバーガーはたとえです。値上がりはアメリカ全体の消費者物価で計算しています。</p></div>
+<div class="notes-src" id="notes-map"><p>円が売られる、つまり円安になると、その先の4か所に時間差で届きます。</p><p>1つ目は値札です。ガソリンはすぐ、電気・ガスは2〜5か月後、パンや麺は半年ごと、食料品全体は1〜2年かけて上がります。</p><p>2つ目は給料です。給料は物価を後から追いかけます。追いつくまでの数年、家計が苦しくなります。</p><p>3つ目は会社の利益と株です。外国に売る会社は、円に替えたときの売上が増えるので、利益がすぐ増えます。株も上がりやすくなります。輸入する会社は仕入れ値が上がります。</p><p>4つ目は政府と日銀です。急な円安には政府が円を買う介入をし、物価が上がれば日銀が金利を上げます。それが住宅ローンや預金の金利に届きます。</p><p>「円が売られた」は出来事のはじまりにすぎません。いつ・どこに・どれだけ届くかが分かれば、届く前に備えられます。ここからの各ページで、それぞれの時間と大きさを数字で見ていきます。</p></div>
+<div class="notes-src" id="notes-why"><p>そもそも、なぜ円が売られるのか。理由は大きく3つです。</p><p>1つ目は金利の差です。お金は金利の高い方へ動きます。2026年12月時点の政策金利は、日本が1.25%、アメリカが3.75〜4.00%で、差は2.5〜2.75ポイントあります。日銀は9月に利上げしましたが、アメリカも同じ9月に利上げしたので、差は縮まっていません。差が縮まらない限り、円安はじわじわ続きやすくなります。</p><p>2つ目は日本から出ていくお金です。原油や食料の輸入代金、外国の株や投資信託を買うお金は、払うときに円を売ってドルなどに替えます。2026年は2月末にアメリカとイスラエルがイランを攻撃し、ホルムズ海峡が封鎖されて原油が上がりました。払う額が増えると、円を売る量も増えます。原油高と円安が重なると、輸入の値段には二重に効きます。</p><p>3つ目は世界の不安です。不安が強まると、金利の低い円を借りて外国で運用していた人が、一斉にやめて円を買い戻します。このときは一気に円高に振れ、株の急落と重なりやすくなります。2024年8月がその例です。</p><p>1つ目と2つ目は円安を長く続ける理由、3つ目は急な円高の理由です。どの理由で動いたかによって、その先が変わります。</p></div>
+<div class="notes-src" id="notes-thermo"><p>ここで体温計、世界通貨強弱ランキングを使います。円をほかの49通貨と1つずつ比べ、上がり下がりを平均して、50通貨の順位をつけたものです。</p><p>見分けたいことは2つです。円だけが売られているのか、そしてその動きが続いているのか。</p><p>円が多くの通貨に対して下位なら、理由は日本側です。金利の低さや、日本から出ていくお金です。その先は、ドルの物だけでなく輸入品が幅広く上がります。日本だけの問題なので、政府の介入や日銀の利上げの理由になります。</p><p>ドルだけが上位で円は真ん中なら、理由はアメリカ側です。多くの通貨が同じようにドルに対して下がります。ドルで値段が決まる原油や小麦には効きますが、日本だけが不利になるわけではありません。</p><p>1週間だけ大きく動いた場合は、値札には届きにくい動きです。電気は3か月、小麦は6か月の平均で値段を決めるので、短い動きはならされます。ただし急な円高は、株の急落の合図のことがあります。</p><p>2026年8月7日の分では、円は1年で44位、−7.4%。同じ1年でドルは21位、−0.5%でほぼ真ん中です。この1年の円安は、円だけの事情でした。1週間では2位でしたが、これは7月30日から8月3日に政府が円買い介入をした直後と重なる短い動きです。実際、9月には152円台まで戻したあと、12月7日には160円台後半まで円安に戻っています。</p><p>なお、このランキングは手で動かす作りのため、2026年8月7日で更新が止まっています。</p></div>
+<div class="notes-src" id="notes-price"><p>その先の1つ目、値札です。円安がいつ値札に届くかは、品目ごとの値段の決まり方で分かります。</p><p>ガソリンは、元売り会社の卸の値段が毎週水曜に決まるので、すぐ届きます。ただし2026年は、原油高と円安の分を政府の補助金で抑え、約170円を保ってきました。補助金がなければ11月2日時点で222円でした。政府は12月中に175円まで上げ、春に向けて補助金を減らす方針です。補助金は税金なので、ガソリンでは原油高と円安の分を税金が肩代わりしてきたことになります。</p><p>電気・ガスは、燃料費調整という仕組みで決まります。3か月分の平均の燃料価格を、2か月後の料金に入れます。たとえば12月から2月の燃料の値段は、5月の料金に出ます。つまり2〜5か月後です。</p><p>パンや麺の原料の輸入小麦は、政府が製粉会社に売り渡す値段を、直近6か月の買付価格で決めます。2026年10月は12.0%の値上げで、1トン7万20円でした。いまの円安は、2027年4月の値段に出ます。</p><p>食料品全体では、内閣府の担当者の試算で、10%の円安が食料品の物価を5四半期後に1.5%程度、8四半期後に2.7%程度押し上げます。</p><p>値札に届くのは、何か月も続いた動きです。円安が3か月続いたら、半年から1年先の食費と光熱費に入れておきましょう。</p></div>
+<div class="notes-src" id="notes-wage"><p>その先の2つ目、給料です。</p><p>大和総研の試算では、10%の円安のあと、物価は1年後に1.1%、2年後に1.5%、3年後に1.8%上がります。給料は1年後に1.0%、2年後に1.3%、3年後に1.8%です。給料は物価を後から追いかけ、3年後にほぼ並びます。</p><p>この追いかけている間の「すき間」が、家計の負担です。野村総研の木内登英さんの試算では、10%の円安で4人世帯の負担は年1万2,082円。2022年初の1ドル115円程度から160円程度への円安で、2026年の負担増は4万7,241円です。</p><p>実際、物価を差し引いた給料、つまり実質賃金は2025年に1.3%下がり、4年続けてマイナスでした。</p><p>大和総研によると、苦しくなりやすいのは所得の低い世帯と40代・50代です。20代以下は、かえって良くなる結果でした。</p><p>円安は家計を一気に壊すのではなく、給料が追いつくまでの数年、じわじわ効きます。</p></div>
+<div class="notes-src" id="notes-company"><p>その先の3つ目、会社の利益と株です。</p><p>外国に売る会社は、外国で売ったお金を円に替えると売上が増えるので、利益がすぐ増えます。トヨタは1円の円安で、年間の営業利益が約500億円増えると見込んでいます。これはドルに対する数字で、ユーロでは約100億円です。2026年3月期は、為替が営業利益を約3,100億円押し上げる見通しでした。今年度の計画は1ドル＝150円で組んでいます。なお、今年度は中東情勢の影響で減益の見通しです。</p><p>輸入する会社は、原料や商品の仕入れ値が上がり、値上げで売値に乗せます。食料品では、円安から値札まで1年ほど遅れます。乗せきれない分は、その会社の利益が減ります。</p><p>株では、日経平均に海外で稼ぐ大きな会社が多く入っているので、円安で上がりやすく、急な円高で下がりやすい傾向があります。</p><p>まとめると、円安の「得」は会社の利益と株に先に出て、「損」は家計に後から出ます。株は上がるのに暮らしは苦しい、と感じる理由の一つです。</p></div>
+<div class="notes-src" id="notes-state"><p>その先の4つ目、政府と日銀です。</p><p>急な円安には、政府が円を買う為替介入をします。2026年は6日間で合計27兆1,341億円の円買いをしました。1991年以降で、1年の額としては最大です。4月30日は1日で6兆2,787億円、7月30日は7兆9,756億円でした。7月30日は、ドル円が163.74円から157.97円まで動きました。2024年も160円から161円台で介入しています。</p><p>ただ、介入はブレーキです。円が売られる理由が残っていると戻ります。4月から5月の介入のあとは、約1か月半で元の高値を超えました。7月から8月のあとは9月8日に152.89円まで戻しましたが、12月7日は160円台後半です。</p><p>物価が上がれば、日銀は金利を上げます。2026年6月に1.0%、9月18日に1.25%へ上げ、31年ぶりの水準になりました。ただ、アメリカも9月17日に利上げしたため、金利の差は縮まらず、日銀の利上げのあとも1円ほど円安が進みました。</p><p>家計に届く先は、変動金利の住宅ローンと預金の金利です。どちらも日銀の金利に合わせて動きやすくなります。次の日銀の会合は12月17日から18日です。</p></div>
+<div class="notes-src" id="notes-surge"><p>ここまでは円安の話でした。逆に、円が急に買われたらどうなるか。2024年8月の例です。</p><p>2024年7月、円は1ドル＝161円台まで安くなっていました。このころ、金利の低い円を借りて、金利の高いドルなどで運用する取引がふくらんでいました。円キャリートレードと呼ばれます。</p><p>7月31日に日銀が利上げし、アメリカは利下げを示しました。8月2日にはアメリカの雇用の数字も弱く出ました。日米の金利の差が縮む見通しになり、この取引をやめる人が一斉に出ました。借りた円を返すために円を買うので、急な円高になります。8月5日には一時141円台まで円高が進みました。</p><p>同じ8月5日、日経平均は4,451円安、12.4%下がりました。1987年のブラックマンデーの3,836円安を上回り、下げ幅は過去最大です。翌日の8月6日には3,217円高、10.2%上がり、上げ幅も過去最大でした。急な動きは、急に戻ることもあります。</p><p>急な円高は「世界の不安」の合図です。外国の株や投資信託を持つ人は、株の下落と円高の二重で、円で見た資産が目減りします。慌てて売る前に、株の分と為替の分のどちらが動いたのかを分けて見ることが大事です。</p></div>
+<div class="notes-src" id="notes-health"><p>ここで健康診断、BIS の実質実効為替レートです。為替だけでなく物価の差まで入れて、64か国・地域と比べた円の点数です。2020年を100とします。</p><p>2026年10月の円は66.8。1994年からの平均117.1より43%低く、64か国・地域でいちばんの割安です。2番目はアルゼンチンの−37%でした。</p><p>なぜここまで下がったのか。大きな理由は、約30年、日本だけ給料と値段がほとんど上がらなかったことです。製造業の時給は1997年から2020年までに、日本は4%、アメリカは74%、ドイツは67%上がりました。</p><p>その先にあるのは、外国から見ると日本が安い、という状態です。訪日客や輸出には追い風になります。一方で、輸入に頼る暮らしは高いままです。</p><p>割安が戻る道は2つです。為替が円高になるか、日本の給料と値段が外国より速く上がるか。どちらも時間がかかります。円の点数は1995年ごろから約30年、戻る時期をはさみながら下がってきました。なので「輸入品は高い」を長い前提にして考えます。</p></div>
+<div class="notes-src" id="notes-life"><p>ここから、立場ごとの備えです。合図、その先、備えの順に見ます。まず家計です。</p><p>合図の1つ目は、円安が3か月以上続くことです。体温計で円が下位のまま動かない状態です。その先は、2〜5か月後に電気・ガス代、半年ごとにパンや麺、1〜2年で食料品全体が上がります。備えは、半年から1年先の食費と光熱費を、上がる前提で予算に入れることです。</p><p>2つ目は、160円台のような急な円安です。2024年と2026年に政府が介入した水準です。その先は介入や日銀の利上げで、変動金利の住宅ローンと預金の金利が上がりやすくなります。備えは、住宅ローンの金利の見直し時期と、上がったときの毎月の返済額を確かめておくことです。</p><p>3つ目は、健康診断で見える長い割安です。輸入品と海外旅行は高いままです。国内で作る物やサービスは為替の影響が小さくなります。備えは、海外の予定をいまの為替で予算に組み、円が戻るのを待って先延ばしにしないことです。</p><p>どれも一例です。「円急落」のニュースは、不安ではなく予算を直す合図です。届くまでの時間が、備える時間になります。</p></div>
+<div class="notes-src" id="notes-invest"><p>次は、外国の株や投資信託を持つ人です。</p><p>円安が続くと、外国の株や投資信託は円で見ると増えます。ただし増えた分の一部は為替の分です。損益を「株の値動きの分」と「為替の分」に分けて記録しておくと、円高に振れたときに何が起きたかが分かります。</p><p>急な円高のときは、2024年8月5日のように株の下落と円高が重なりやすく、円で見た資産は二重に減ります。慌てて売る前に、何が動いたかを分けて見ます。円と外貨の割合を先に決めておくと、慌てずに済みます。</p><p>長い割安から円高に戻れば、円で見た外国の資産は目減りします。ただし戻る時期は誰にも分かりません。「円が戻るか」に賭けるのではなく、円と外貨の割合を自分で決めて保つ、という考え方があります。</p><p>たとえば100ドルの株は、1ドル＝150円なら1万5,000円、120円なら1万2,000円です。株の値段が同じでも、為替だけで2割減ります。</p><p>どれも考え方の一例で、投資の判断を勧めるものではありません。</p></div>
+<div class="notes-src" id="notes-biz"><p>最後は会社です。同じ円安でも、輸出する会社と輸入する会社では効き方が逆になります。</p><p>円安が続くと、輸出する会社は利益が増えます。トヨタは1円で約500億円です。輸入する会社は、数か月遅れで仕入れ値が上がります。備えは、想定の為替レートを決め、1円動くと利益がいくら動くかを計算しておくことです。</p><p>急な円安や円高のときは、介入の日のように1日で5円以上動くことがあります。2026年7月30日は163.74円から157.97円まで動きました。備えは、為替予約、つまり先の両替のレートをいまのうちに銀行と決めておく約束を、何回かに分けて入れることです。</p><p>長い割安のもとでは、外国から見ると日本の物や人件費は安く、輸入する原料は高いままです。輸出や訪日客向けの売り方を考える一方、輸入する会社は値上げと仕入れ先の見直しを準備します。</p><p>まず、自分の会社がどちら側か、1円でいくら動くかを確かめてください。</p></div>
+<div class="notes-src" id="notes-sum"><p>まとめです。</p><p>「円が急落」「160円台」という出来事だけを聞くと、何が、いつ、自分に届くのかが分からず、不安だけが残ります。</p><p>その先まで読むと見え方が変わります。理由は、金利の差、日本から出ていくお金、世界の不安の3つ。届く先は、値札がすぐから2年、給料は1〜3年遅れ、会社の利益と株はすぐ、国は介入と利上げです。</p><p>今日の問いへの答えです。円の動きは、数か月から数年先の予告です。体温計で「円だけの事情か、続いているか」を見分け、健康診断で長い前提を決め、届く前に備えます。</p><p>数字は BIS の2026年10月分、強弱ランキングの2026年8月7日分、為替と金利は2026年12月7日時点です。投資の判断を勧めるものではありません。</p></div>
 <script>
 /* ===== 【骨組み】書き換えない。案件ごとの仕掛けは、下の「案件ごとの仕掛け」の script に書く ===== */
 (function(){
@@ -1006,7 +1068,7 @@ b.c1,.c1t{color:var(--t1)} b.c2,.c2t{color:var(--t2)}
 // 表紙の目次ボタン（data-go）でそのページへ
 document.querySelectorAll('.cover [data-go]').forEach(function(b){b.addEventListener('click',function(){deck.go(+b.dataset.go)})});
 // 数字の台帳（点検の道具が読む）
-const DATA = {pages: 12};
+const DATA = {pages: 15};
 </script>
 <style>
 #toc{position:fixed;inset:0;z-index:200;background:rgba(15,27,45,.55);display:none;align-items:center;justify-content:center}
