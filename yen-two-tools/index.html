@@ -1,0 +1,970 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>円の力を測る、2つの道具</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+
+/* ===== TriFuse brand tokens (05_ブランド資産/build_template.py の実測値) ===== */
+:root{
+  --navy:#0F1B2D; --ink:#16233A; --ink2:#5A6B82; --paper:#F7F9FC; --white:#FFFFFF;
+  --sky:#65CCFE; --muted:#8A9AB0; --rule:#D8DFE8;
+  --b1:#2B5FA8; --b2:#65CCFE; --b3:#40B69A; --b4:#82D548; --b5:#FEDA37; --b6:#F88039;
+  --warn:#F88039; --warnT:#B5500F; --safe:#2B5FA8; --ok:#2E9A7F; --okT:#1F7A63;
+  --brand:linear-gradient(90deg,#2B5FA8,#65CCFE,#40B69A,#82D548,#FEDA37,#F88039);
+  --font:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --mono:"Roboto Mono",ui-monospace,monospace;
+  --bg:var(--paper); --card:#FFFFFF; --cardline:var(--rule);
+}
+.theme-photo{--bg:#FFFFFF; --card:#F7F9FC}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#E9EDF3;color:var(--ink);font-family:var(--font);overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+.theme-trifuse .only-b{display:none!important}
+.theme-photo .only-a{display:none!important}
+
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1920px;height:1080px;position:relative;transform-origin:center center;background:var(--bg);overflow:hidden;box-shadow:0 15px 75px rgba(15,27,45,.18)}
+.slide{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease;transform:translateX(39px)}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+.slide.prev{transform:translateX(-39px)}
+
+/* ----- header band ----- */
+.hd{position:absolute;left:0;top:0;right:0;height:156px;background:var(--navy);color:#fff;padding:0 84px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;isolation:isolate}
+.hd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;background:var(--brand)}
+.hd .chap{font-size:22.5px;font-weight:700;color:var(--sky);letter-spacing:.12em;margin-bottom:6px}
+.hd h2{font-size:46.5px;font-weight:900;line-height:1.25;letter-spacing:.01em}
+.hd .hbg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:-2}
+.hd .hbg.mono{filter:grayscale(1) contrast(1.1)}
+.theme-photo .hd{background:linear-gradient(100deg,#0F1B2D,#2B5FA8)}
+.theme-photo .hd .hbg+.shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,27,45,.92) 0%,rgba(15,27,45,.78) 45%,rgba(15,27,45,.35) 100%)}
+.credit{position:absolute;right:21px;bottom:15px;font-size:15px;color:rgba(255,255,255,.7);letter-spacing:.02em;z-index:3}
+.body{position:absolute;left:84px;right:84px;top:192px;bottom:87px}
+.ft{position:absolute;left:0;right:0;bottom:0;height:66px;border-top:1.5px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding:0 84px;font-size:18px;color:var(--muted);background:var(--bg)}
+.ft .no{font-family:var(--mono)}
+
+/* ----- common parts ----- */
+.card{background:var(--card);border:1.5px solid var(--cardline);border-radius:21px;padding:27px 30px}
+.theme-trifuse .card{box-shadow:0 3px 15px rgba(15,27,45,.05)}
+.lead{font-size:25.5px;color:var(--ink2);line-height:1.75}
+.hl{color:var(--safe);font-weight:900}
+.wt{color:var(--warnT);font-weight:900}
+.okt{color:var(--okT);font-weight:900}
+.mono{font-family:var(--mono)}
+.t3{font-size:28.5px;font-weight:900;margin-bottom:12px;display:flex;align-items:center;gap:15px}
+.tag{display:inline-block;font-size:19.5px;font-weight:700;padding:4.5px 15px;border-radius:45px;background:#EAF4FF;color:var(--safe)}
+.tag.w{background:#FFF1E6;color:var(--warnT)}
+.tag.g{background:#E7F6F1;color:var(--okT)}
+.row{display:flex;gap:27px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:27px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:21px}
+.fade{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.slide.active .fade{opacity:1;transform:none}
+.slide.active .d1{transition-delay:.1s}.slide.active .d2{transition-delay:.25s}.slide.active .d3{transition-delay:.4s}
+.slide.active .d4{transition-delay:.55s}.slide.active .d5{transition-delay:.7s}.slide.active .d6{transition-delay:.85s}
+.ico{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible;flex:none}
+.btn{background:#fff;color:var(--ink);border:2.25px solid var(--rule);border-radius:12px;padding:10.5px 21px;font-size:21px;font-weight:700}
+.btn:hover{border-color:var(--safe)}
+.btn.pr{background:var(--safe);color:#fff;border-color:var(--safe)}
+.hint{font-size:18px;color:var(--muted)}
+.quote{border-left:7.5px solid var(--safe);background:var(--card);border-radius:0 18px 18px 0;padding:21px 30px;font-size:27px;font-weight:700;line-height:1.7}
+.theme-trifuse .quote{background:#fff}
+
+/* step flows (advance with →) */
+.flow{display:flex;align-items:stretch}
+.fs{flex:1;background:var(--card);border:2.25px solid var(--cardline);border-radius:18px;padding:18px 15px;text-align:center;font-size:24px;font-weight:700;line-height:1.5;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:.32;transform:scale(.96);transition:all .45s ease;min-height:198px}
+.fs .n{font-family:var(--mono);font-size:18px;color:var(--muted);margin-bottom:6px}
+.fs .ico{width:51px;height:51px;color:var(--muted);margin-bottom:9px;transition:color .4s}
+.fs.on{opacity:1;transform:none;border-color:var(--c,var(--safe));box-shadow:0 12px 36px -18px var(--c,var(--safe))}
+.fs.on .ico,.fs.on .n{color:var(--c,var(--safe))}
+.fs.last.on{background:color-mix(in srgb,var(--c,var(--safe)) 12%,#fff)}
+.fa{width:42px;display:flex;align-items:center;justify-content:center;color:var(--rule);font-size:30px;transition:color .4s}
+.fa.on{color:var(--c,var(--safe))}
+.stepbar{display:flex;align-items:center;gap:15px;margin-bottom:15px}
+
+
+
+/* ===== chrome ===== */
+#progress{position:absolute;left:0;top:0;height:6px;background:var(--sky);transition:width .4s ease;z-index:20}
+#nav{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;z-index:50;opacity:.3;transition:opacity .3s}
+#nav:hover{opacity:1}
+#nav button{background:#fff;color:var(--ink);border:1px solid var(--rule);border-radius:8px;width:40px;height:34px;font-size:14px}
+#nav button.wide{width:auto;padding:0 12px;font-size:13px}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:rgba(255,255,255,.98);border-top:4px solid var(--sky);padding:16px 32px 60px;font-size:16px;line-height:1.95;color:var(--ink);transform:translateY(100%);transition:transform .35s ease;z-index:40;box-shadow:0 -10px 30px rgba(15,27,45,.12)}
+#notes.show{transform:none}
+#notes h4{font-size:13px;color:var(--safe);letter-spacing:.12em;margin-bottom:6px}
+#notes p{margin-bottom:8px}
+#notes .dir{display:block;color:var(--warnT);font-size:14px;background:#FFF5EC;border-radius:6px;padding:2px 10px;margin:6px 0}
+#notes ul,#notes ol{margin:4px 0 10px 1.6em}
+#help{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;font-size:12px;color:var(--ink2);z-index:50;transition:opacity .6s;background:rgba(255,255,255,.9);padding:4px 10px;border-radius:6px}
+#help.hide{opacity:0;pointer-events:none}
+.notes-src{display:none}
+/* ===== smartphone (portrait): reflow each slide into a vertical scrolling page ===== */
+.mobile,.mobile body{height:auto;overflow:auto}
+.mobile #viewport{position:static;display:block}
+.mobile #stage{width:100%;height:auto;min-height:100vh;transform:none!important;box-shadow:none;overflow:visible}
+.mobile .slide{position:relative;inset:auto;display:none;transform:none;transition:none;opacity:1;padding-bottom:138px}
+.mobile .slide.active{display:block}
+.mobile .hd{position:relative;height:auto;padding:24px 24px 27px}
+.mobile .hd h2{font-size:31.5px}
+.mobile .hd .chap{font-size:18px}
+.mobile .body{position:relative;left:auto;right:auto;top:auto;bottom:auto;padding:24px 21px 12px;display:flex!important;flex-direction:column;gap:21px!important}
+.mobile .body>*{margin-top:0!important;margin-bottom:0!important}
+.mobile .ft{position:relative;height:auto;padding:18px 21px;font-size:16.5px;gap:12px}
+.mobile .g2,.mobile .g3,.mobile .sim,.mobile .sale,.mobile .waves,.mobile .checks,.mobile .pillars,.mobile .drop2,.mobile .lamps{grid-template-columns:1fr!important}
+.mobile .g4{grid-template-columns:1fr 1fr}
+.mobile .row,.mobile .crises{flex-direction:column}
+.mobile .card{padding:21px}
+.mobile .lead,.mobile p{font-size:22.5px!important}
+.mobile .quote{font-size:24px!important}
+.mobile .t3{font-size:25.5px}
+.mobile svg:not(.ico){max-width:100%;height:auto!important}
+/* step flows stack vertically */
+.mobile .flow{flex-direction:column;gap:3px}
+.mobile .fs{min-height:0;flex-direction:row;gap:15px;text-align:left;justify-content:flex-start;padding:15px 18px;font-size:22.5px}
+.mobile .fs br{display:none}
+.mobile .fs .ico{margin:0;width:45px;height:45px}
+.mobile .fs .n{margin:0;min-width:72px}
+.mobile .fa{width:auto;height:24px;transform:rotate(90deg);font-size:21px}
+.mobile .stepbar{flex-wrap:wrap}
+.mobile .dominos{margin-left:0}
+.mobile .landing{flex-basis:100%;margin:6px 0 0;height:90px}
+/* cover */
+.mobile .cover{position:relative;inset:auto;padding-bottom:30px}
+.mobile .cover-photos{position:relative;height:300px}
+.mobile .cover-vs{top:105px;width:69px;height:69px;font-size:22.5px}
+.mobile .cover-text{position:relative!important;left:auto!important;right:auto!important;top:auto!important;width:auto!important;padding:33px 27px 15px;gap:18px!important}
+.mobile .cover h1{font-size:45px!important}
+.mobile .cover .sub{font-size:22.5px!important}
+.mobile .cover-ill{position:relative;right:auto;top:auto;display:block;width:calc(100% - 54px);height:auto;margin:9px 27px 0}
+.mobile .cover .brandbar{position:relative;margin-top:27px}
+.mobile .cph .lbl{font-size:19.5px;left:15px;bottom:15px}
+
+.mobile #progress{position:fixed}
+.mobile #nav{opacity:1;left:0;right:0;bottom:0;justify-content:center;gap:10px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--rule)}
+.mobile #nav button{height:44px;width:64px;font-size:17px}
+.mobile #nav button.wide{width:auto;padding:0 18px;font-size:15px}
+.mobile #bFull{display:none}
+.mobile #notes{max-height:60vh;padding:14px 16px 90px;font-size:15px;z-index:60}
+.mobile #help{display:none}
+
+
+/* ===== F1 live-slides 共通（oil100 の部品に足した分） ===== */
+.hd{background:linear-gradient(100deg,#0F1B2D,#2B5FA8)}
+.hd .num{position:absolute;right:84px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:66px;font-weight:700;color:rgba(255,255,255,.14)}
+.ft{justify-content:space-between}
+.ex{font-size:18px;font-weight:700;color:var(--ink2);background:#EEF2F7;border-radius:6px;padding:1.5px 9px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+svg .ex-t{font-size:18px;fill:#5A6B82;font-family:var(--font)}
+.big{font-family:var(--mono);font-weight:700;color:var(--safe);font-size:69px;line-height:1.1}
+.big small{font-family:var(--font);font-size:27px;color:var(--ink2);margin-left:6px}
+.big.w{color:var(--warnT)}.big.g{color:var(--okT)}
+.kp{display:flex;flex-direction:column;gap:18px}
+.kp .card h4{font-size:25.5px;margin-bottom:6px}
+.kp .card p{font-size:22.5px;color:var(--ink2);line-height:1.65}
+.stepbar{display:flex;align-items:center;gap:15px}
+.swap{position:relative}
+.swap>*{transition:opacity .45s ease}
+svg text{font-family:var(--font)}
+svg .mono{font-family:var(--mono)}
+.grow{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.grow.on,.slide.active .grow.g0{transform:scaleY(1)}
+.slide.active .grow.g0{transition-delay:.3s}
+svg .sv{transition:opacity .5s ease}
+.gone{transition:opacity .5s ease}
+.note{font-size:19.5px;color:var(--ink2);line-height:1.6}
+.pill{display:inline-flex;align-items:center;gap:9px;font-size:21px;font-weight:900;padding:7.5px 18px;border-radius:45px;background:#EAF4FF;color:var(--safe)}
+.pill.w{background:#FFF1E6;color:var(--warnT)}
+.pill.g{background:#E7F6F1;color:var(--okT)}
+.vs-row{display:grid;grid-template-columns:1fr 1fr;gap:21px}
+.keymsg{text-align:center;font-size:39px;font-weight:900;line-height:1.5;padding:27px;border-radius:21px;background:linear-gradient(90deg,#EAF4FF,#FFF3E3)}
+.keymsg::after{content:"";display:block;width:330px;height:9px;margin:15px auto 0;border-radius:4.5px;background:var(--brand)}
+
+/* ===== 表紙（目次つき） ===== */
+.cover{position:absolute;inset:0;background:linear-gradient(90deg,#EAF4FF,#FFF3E3)}
+.cover .brandbar{position:absolute;left:0;right:0;bottom:0;height:21px;background:var(--brand)}
+.cover-text{position:absolute;left:96px;top:96px;width:960px;display:flex;flex-direction:column;gap:24px}
+.cover .kicker{font-size:22.5px;color:var(--ink2);font-weight:700;letter-spacing:.06em}
+.cover h1{font-size:69px;font-weight:900;line-height:1.25;color:var(--ink)}
+.cover h1 .hl2{color:var(--safe)}
+.cover h1 small{display:block;font-size:33px;color:var(--ink2);font-weight:700;margin-bottom:9px}
+.cover .sub{font-size:25.5px;color:var(--ink2);line-height:1.75;font-weight:500}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin-top:6px}
+.toc button{display:flex;gap:15px;align-items:center;text-align:left;background:#fff;border:1.5px solid var(--rule);border-radius:15px;padding:12px 18px;font-size:21px;font-weight:700;color:var(--ink);line-height:1.4}
+.toc button:hover{border-color:var(--safe)}
+.toc button .n{font-family:var(--mono);color:var(--safe);font-size:19.5px;min-width:30px}
+.cover .start{align-self:flex-start;margin-top:9px;font-size:24px;padding:15px 33px}
+.cover-ill{position:absolute;right:84px;top:144px;width:690px;height:750px}
+
+/* ===== スマホ縦向き ===== */
+.mobile .cover{position:relative;inset:auto;padding-bottom:36px}
+.mobile .cover-text{position:relative;left:auto;top:auto;width:auto;padding:33px 24px 9px}
+.mobile .cover h1{font-size:42px}
+.mobile .cover h1 small{font-size:24px}
+.mobile .cover .sub{font-size:22.5px}
+.mobile .toc{grid-template-columns:1fr}
+.mobile .cover-ill{position:relative;right:auto;top:auto;display:block;width:calc(100% - 48px);height:auto;margin:12px 24px 0}
+.mobile .cover .brandbar{position:relative;margin-top:27px}
+.mobile .hd .num{display:none}
+.mobile .big{font-size:51px}
+.mobile .vs-row{grid-template-columns:1fr}
+.mobile .keymsg{font-size:28.5px;padding:21px}
+.mobile .g2,.mobile .g3{grid-template-columns:1fr!important}
+.mobile .row{flex-direction:column}
+.mobile .card{padding:21px}
+.mobile .lead,.mobile p{font-size:22.5px!important}
+.mobile .t3{font-size:25.5px}
+.mobile svg:not(.ico){max-width:100%;height:auto!important}
+.mobile .stepbar{flex-wrap:wrap}
+.mobile .flow{flex-direction:column;gap:3px}
+.mobile .fs{min-height:0;flex-direction:row;gap:15px;text-align:left;justify-content:flex-start;padding:15px 18px;font-size:22.5px}
+.mobile .fs br{display:none}
+.mobile .fs .ico{margin:0;width:45px;height:45px}
+.mobile .fs .n{margin:0;min-width:72px}
+.mobile .fa{width:auto;height:24px;transform:rotate(90deg);font-size:21px}
+.mobile .ft span:first-child{display:none}
+.sv{opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease}
+.sv.on{opacity:1;transform:none}
+svg .sv{transform:none}
+.swap{display:grid}
+.swap>*{grid-area:1/1}
+.ft{padding-right:510px}
+.mobile .ft{padding-right:21px}
+#notes:not(.show){visibility:hidden}
+
+/* ===== v4.0：表紙の見出しを1行に（点検の道具：1ページ1つの .head・1行） ===== */
+.cover .cover-q{font-size:33px;color:var(--ink2);font-weight:700;margin-bottom:-15px}
+.cover h1.head{font-size:48px;white-space:nowrap}
+.mobile .cover h1.head{white-space:normal}
+.mobile .cover .cover-q{font-size:24px}
+/* ===== v4.0：台紙は 1920x1080 で組む（build.py が px を 1.5 倍にする）。スマホでは台紙を 2/3 に縮めて元の大きさに戻す ===== */
+.mobile #stage{zoom:calc(2/3);min-height:150vh}
+/* 台紙は縮めない（#viewport は flex。画面が 1920 より狭いと、台紙の幅が画面の幅まで縮んでしまう） */
+#stage{flex:none}
+
+/* ===== F1-10 だけの部品 ===== */
+/* 線を段階ごとに描く（長さ1400まで描き切る） */
+.drawline{stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.4s ease}
+.drawline.on,.slide.active .drawline.g0{stroke-dashoffset:0}
+.slide.active .drawline.g0{transition:stroke-dashoffset 2.2s ease .4s}
+/* 横向きに伸びる棒 */
+.growx{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.growx.on,.slide.active .growx.g0{transform:scaleX(1)}
+/* 流れ図は、まだの段階を薄く見せずに隠す（段階ごとにフェードイン） */
+.fs:not(.on),.fa:not(.on){opacity:0}
+.fa.on{opacity:1}
+/* 72の法則：答えが出たら「？」を消す */
+.q6{transition:opacity .4s ease}
+.slide.s4 .q6{opacity:0}
+.mobile .keymsg{font-size:25.5px!important}
+.sumb .kp .card h4{font-size:30px}
+.sumb .kp .card p{font-size:25.5px;line-height:1.8}
+.sumb .note{font-size:21px;line-height:1.75}
+.sumb>.card h4{font-size:27px!important}
+.mobile .r72{grid-template-columns:93px 1fr 114px!important;gap:15px!important;padding:24px 21px!important}
+.mobile .r72 .big{font-size:42px!important}
+/* ===== v3.0：橋渡しの1行（前で分かったこと → ここで見ること） ===== */
+.bridge{position:absolute;left:84px;right:84px;top:168px;margin:0;display:flex;align-items:center;gap:12px;font-size:22.5px;font-weight:700;color:var(--ink);line-height:1.4;white-space:nowrap}
+.bridge .bk{font-size:18px;font-weight:700;color:#5A6B82;background:#EEF2F7;border-radius:6px;padding:3px 12px;flex:none}
+.bridge .bk.now{color:#fff;background:#2B5FA8}
+.bridge .ar{font-style:normal;color:#8A9AB0;padding:0 6px}
+.slide.hasbr .body{top:219px}
+.mobile .bridge{position:static;flex-wrap:wrap;white-space:normal;padding:18px 21px 0;font-size:21px;row-gap:6px}
+/* 問いへの答え */
+.ans{margin:0;display:flex;align-items:center;gap:18px;padding:15px 24px;border-radius:18px;background:#EAF4FF;border:2.25px solid #2B5FA8;font-size:27px;font-weight:900;color:#16233A;line-height:1.4}
+.ans b{flex:none;font-size:19.5px;font-weight:700;color:#fff;background:#2B5FA8;border-radius:6px;padding:4.5px 12px}
+.mobile .ans{font-size:24px}
+.a3{display:flex;gap:21px;align-items:center;padding:18px 27px!important}
+.a3 .no{flex:none;width:51px;height:51px;border-radius:50%;background:#2B5FA8;color:#fff;font-family:var(--mono);font-weight:700;font-size:27px;display:flex;align-items:center;justify-content:center}
+.a3 h4{margin-bottom:3px!important}
+.tight .card{padding:15px 27px}
+.tight .card h4{font-size:24px;margin-bottom:3px}
+.tight .card p{font-size:21.75px;line-height:1.55}
+.tight .note{font-size:19.5px;line-height:1.6}
+.mobile .slide.hasbr .body{top:auto}
+/* ===== S1-01：攻撃の形の表は、スマホでは3列目を隠して折り返す ===== */
+.mobile .atk th:nth-child(3),.mobile .atk td:nth-child(3){display:none}
+.mobile .atk td{white-space:normal!important;padding:15px 12px!important;font-size:22.5px!important}
+.mobile .atk td:first-child{width:62%}
+/* ===== 文字だけのページは字を大きくして余白を埋める ===== */
+.bt .card p{font-size:25.5px!important;line-height:1.8}
+.bt .card h4{font-size:28.5px!important;margin-bottom:9px}
+.bt .card{padding:27px 33px}
+.bt .fs{min-height:255px;font-size:27px}
+.bt .note{font-size:22.5px}
+.bt .atk td{padding:27px 24px!important;font-size:27px!important}
+.mobile .bt .card p{font-size:22.5px!important}
+.mobile .bt .fs{min-height:0;font-size:22.5px}
+.mobile .bt .atk td{padding:15px 12px!important;font-size:22.5px!important}
+.bt.tight .card p{font-size:24px!important;line-height:1.65}
+.bt.tight .fs{min-height:195px;font-size:24px}
+.bt.tight{gap:15px!important}
+/* S1-02 p6：4列表。スマホでは列3（入口の数）を残し、列4（ひとこと）を隠す */
+.mobile .atk4 th:nth-child(3),.mobile .atk4 td:nth-child(3){display:table-cell}
+.mobile .atk4 th:nth-child(4),.mobile .atk4 td:nth-child(4){display:none}
+.mobile .atk4 td:first-child{width:38%}
+.mobile .atk4 td{font-size:21px!important}
+
+
+.castbar{position:absolute;left:84px;right:84px;top:208px;display:flex;align-items:center;gap:10px;white-space:nowrap;overflow:hidden;font-size:23px;color:var(--ink)}
+.castbar .ck{flex:none;font-size:18px;font-weight:700;color:#fff;background:#5A6B82;border-radius:6px;padding:3px 12px}
+.castbar .ck.main{background:#F88039}
+.castbar .ck:not(.main){margin-left:12px}
+.castbar .ci{display:inline-flex;align-items:center;gap:8px;border-radius:30px;padding:5px 16px 5px 10px;background:#EEF2F7}
+.castbar .ci.m{background:#FFF1E6;border:2px solid #F88039}
+.castbar .ci .ico{width:30px;height:30px;color:#2B5FA8}
+.castbar .ci.m .ico{color:#B5500F}
+.castbar .ci b{font-weight:900}
+.castbar .ci small{font-size:19px;color:#5A6B82}
+.slide.hasbr .body{top:286px}
+.mobile .castbar{position:static;flex-wrap:wrap;white-space:normal;padding:12px 21px 0;row-gap:8px}
+.mobile .castbar .ck:not(.main){margin-left:0}
+.m-only{display:none}
+.mobile .m-only{display:block;font-size:22.5px!important;font-weight:700;color:var(--ink)!important;margin-top:10px;line-height:1.6}
+.mobile .card p.big,.mobile .kp .card p.big{font-size:45px!important}
+.kp .card p.big,.card p.big{font-size:66px;line-height:1.1}
+.kp .card p.big.w{color:var(--warnT)}.kp .card p.big.g{color:var(--okT)}
+.kp .card p.big:not(.w):not(.g){color:var(--safe)}
+.mobile .card p.big{font-size:45px}
+.vc{justify-content:center}
+.vc>.stepbar{margin-top:6px}
+.card.fill>svg{width:100%!important;height:auto!important}
+.flow.mini .fs{min-height:80px;padding:8px}
+.flow.mini .fs .ico{width:40px;height:40px;margin-bottom:4px}
+.fundp .body{gap:10px!important}
+.fundp .card p.big{font-size:52px}
+.prosp .kp{gap:12px}
+.vc .flow .fs{min-height:160px}
+.habits .card{min-height:210px}
+.habits h4{font-size:34px!important}
+.habits p{font-size:29px!important}
+.vc .keymsg{font-size:44px}
+.sumcards .card{min-height:220px}
+.vc .flow .fs{font-size:29px}
+#notes .dir{display:block}
+
+.card h4{font-size:30px;margin-bottom:8px;line-height:1.4}
+.card p:not(.big):not(.note){font-size:26px;line-height:1.65;color:var(--ink2)}
+.card .note{font-size:22px;line-height:1.55}
+.kp .card p:not(.big):not(.note){font-size:25px}
+.card .big{margin:4px 0}
+.habits{gap:22px!important}
+.habits .card{display:grid;grid-template-columns:110px 1fr;grid-template-rows:auto 1fr;column-gap:22px;padding:24px 30px}
+.habits .hn{grid-row:1/3;display:flex;flex-direction:column;align-items:center;gap:6px;color:#2B5FA8}
+.habits .hn span{font-family:var(--mono);font-size:44px;font-weight:700}
+.habits .hn .ico{width:64px;height:64px;color:#F88039}
+.habits h4{font-size:32px!important}
+.habits p{font-size:27px!important}
+.sumcards .card h4{font-size:30px!important}
+.sumcards .card .note{font-size:24px}
+.donut{stroke-dashoffset:0}
+.mobile .habits .card{grid-template-columns:70px 1fr;padding:18px}
+.mobile .habits .hn span{font-size:32px}
+.mobile .habits .hn .ico{width:44px;height:44px}
+.wf{fill:#2B5FA8;transition:fill .5s ease}
+.slide.s2 .wf.bad{fill:#F88039}
+.slide.s2 .wf.bad:nth-child(n+40){transition-delay:.15s}
+.meter .needle{transform:translateX(var(--x0));transition:transform 1.4s cubic-bezier(.3,.8,.3,1)}
+.slide.active .meter .needle{transform:translateX(var(--x1))}
+.dot{fill:#D8DFE8;transition:fill .5s ease}
+.slide.s1 .dot.pass{fill:#F88039}
+.dot.ex{fill:#8A9AB0}
+.kp .card h4{font-size:28px}
+.body svg:not(.ico){max-width:100%;height:auto}
+.bt .card h4{font-size:27px!important}
+.bt .card p{font-size:24px!important}
+.flow .fs{min-height:170px;font-size:25px}
+.ver{position:absolute;right:28px;bottom:22px;font-size:16px;color:#8A9AB0;font-family:var(--mono)}
+.mobile .g4{grid-template-columns:1fr!important}
+.mobile .big{font-size:45px}
+.mobile .ans{flex-direction:column;align-items:flex-start;gap:8px}
+
+.sink{transition:transform 1s ease}
+.slide.s2 .sink{transform:scaleY(.55)}
+.slide.s3 .sink{transform:scaleY(.55)}
+
+.tlg{gap:14px!important}
+.tl h4{font-size:28px!important;margin:2px 0 4px}
+.tl .note{font-size:21px!important}
+.kp3 .card{padding:14px 18px}
+.kp3 .big{font-size:56px}
+.ftab{width:100%;border-collapse:collapse;font-size:32px}
+.ftab th{font-size:22px;color:#5A6B82;text-align:left;padding:8px 14px;border-bottom:2px solid #D8DFE8}
+.ftab td{padding:14px;border-bottom:1px solid #D8DFE8;font-weight:700}
+.dropb{display:inline-block;color:#fff;font-weight:900;border-radius:10px;padding:4px 16px}
+.ftab tr.sv{opacity:.12;transition:opacity .5s}
+.ftab tr.sv.on{opacity:1}
+.slide.active .draw{animation:drawl 2.4s ease forwards}
+@keyframes drawl{to{stroke-dashoffset:0}}
+.cover-q{font-size:30px;font-weight:900;color:#2B5FA8}
+.mobile .ftab{font-size:22px}
+.mshow{display:none}
+.mobile .mshow{display:flex;flex-direction:column;gap:12px}
+.mobile .mhide{display:none}
+.mobile .mlist .big{font-size:40px!important}
+.mobile .ftab td,.mobile .ftab th{padding:8px 6px}
+
+/* ===== 円の力を測る2つの道具：この資料だけの部品 ===== */
+:root{--bun:#E6A23C;--leaf:#6BBF59;--meat:#7A4A2A;--t1:#2B5FA8;--t1bg:#EAF4FF;--t2:#1F7A63;--t2bg:#E7F6F1}
+.tool{display:inline-flex;align-items:center;gap:8px;font-size:21px;font-weight:900;padding:5px 16px 5px 10px;border-radius:40px;white-space:nowrap}
+.tool .ico{width:30px;height:30px}
+.tool.t1{background:var(--t1bg);color:var(--t1)}
+.tool.t2{background:var(--t2bg);color:var(--t2)}
+.card.c1{border-color:var(--t1);border-width:2.25px}
+.card.c2{border-color:var(--t2);border-width:2.25px}
+b.c1,.c1t{color:var(--t1)} b.c2,.c2t{color:var(--t2)}
+.split{display:grid;grid-template-columns:1.12fr .88fr;gap:27px;align-items:stretch}
+.split.even{grid-template-columns:1fr 1fr}
+.col{display:flex;flex-direction:column;gap:14px}
+.illu{display:block;width:100%;height:auto}
+.illu text{font-family:var(--font)}
+.ill-card{display:flex;align-items:center;justify-content:center;padding:12px 18px}
+
+/* ハンバーガー */
+.bgs{display:flex;gap:5px;flex-wrap:nowrap}
+.bgx{position:relative;width:52px;height:52px;flex:none}
+.bgx svg{position:absolute;left:0;top:0;width:52px!important;height:52px!important;max-width:none!important}
+.bgx .ghost{opacity:.16;filter:grayscale(1)}
+.bgx .clip{position:absolute;left:0;top:0;height:52px;overflow:hidden}
+.brow{display:grid!important;grid-template-columns:330px 1fr 190px;align-items:center;gap:18px;padding:16px 24px!important}
+.brow .yr{font-size:27px;font-weight:900;line-height:1.3}
+.brow .yr small{display:block;font-size:21px;font-weight:700;color:var(--ink2)}
+.brow .cnt{font-family:var(--mono);font-weight:700;font-size:60px;text-align:right;color:var(--ink)}
+.brow .cnt small{font-family:var(--font);font-size:26px;margin-left:4px;color:var(--ink2)}
+.mobile .brow{grid-template-columns:1fr;gap:8px}
+.mobile .brow .cnt{text-align:left;font-size:44px}
+.mobile .bgs{flex-wrap:wrap}
+.mobile .bgx,.mobile .bgx .clip{width:38px;height:38px}
+.mobile .bgx svg{width:38px!important;height:38px!important}
+
+/* 道具の表 */
+.kv{display:grid;grid-template-columns:150px 1fr;gap:10px 16px;font-size:25px;line-height:1.45;margin-top:6px}
+.kv dt{color:var(--ink2);font-weight:700}
+.kv dd{font-weight:700;color:var(--ink)}
+.toolcard{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center}
+.toolcard h4{font-size:31px!important}
+.mobile .toolcard{grid-template-columns:1fr}
+.mobile .toolcard svg{max-width:160px!important;margin:0 auto}
+.mobile .kv{grid-template-columns:1fr;gap:2px;font-size:22px}
+.mobile .kv dd{margin-bottom:8px}
+
+/* 番号つきの手順カード */
+.stepc{display:grid;grid-template-columns:58px 1fr;gap:16px;align-items:start;padding:18px 24px!important}
+.stepc .no{width:52px;height:52px;border-radius:50%;background:var(--t1);color:#fff;font-family:var(--mono);font-weight:700;font-size:27px;display:flex;align-items:center;justify-content:center}
+.stepc.g .no{background:var(--t2)}
+.stepc h4{font-size:28px!important;margin-bottom:4px!important}
+.stepc p{font-size:24px!important;line-height:1.55!important}
+
+/* 順位のはしご */
+.mobile .ladder text{font-size:30px}
+
+/* 立場のページ */
+.who{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.who .tool{font-size:22px}
+.pt p{font-size:25px!important;line-height:1.6!important;color:var(--ink)!important}
+.pt p .sub2{color:var(--ink2)}
+.icrow{display:flex;gap:14px;margin:4px 0 8px}
+.icrow .ib{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:19px;font-weight:700;color:var(--ink2);width:104px}
+.icrow .ib svg{width:64px;height:64px;color:var(--ink)}
+.mobile .icrow{flex-wrap:wrap}
+
+.mini{font-size:19.5px;color:var(--ink2);line-height:1.55}
+.big2,.card p.big2{font-family:var(--mono);font-weight:700;font-size:54px!important;line-height:1.15!important;color:var(--ink)!important;margin:6px 0}
+.big2 small{font-family:var(--font);font-size:24px;color:var(--ink2);margin-left:4px}
+.arrowt{font-size:34px;color:var(--muted);font-weight:900;padding:0 6px}
+.calc{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mobile .big2,.mobile .card p.big2{font-size:40px!important}
+.mobile .arrowt{font-size:26px}
+
+/* 3つの習慣（このページ用） */
+.hab3 .card{display:grid;grid-template-columns:150px 1fr;column-gap:24px;align-items:center;padding:20px 28px}
+.hab3 .hn{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:900;font-size:26px;color:var(--ink)}
+.hab3 .hn svg{width:70px;height:70px;color:var(--ink)}
+.hab3 h4{font-size:30px!important;margin-bottom:4px}
+.hab3 p{font-size:24.5px!important;line-height:1.6!important}
+.mobile .hab3 .card{grid-template-columns:84px 1fr;padding:16px}
+.mobile .hab3 .hn{font-size:20px}
+.mobile .hab3 .hn svg{width:48px;height:48px}
+
+.linkbox{font-size:20px;color:var(--ink2);line-height:1.7}
+.linkbox b{color:var(--ink)}
+.linkbox code{font-family:var(--mono);font-size:18px;background:#EEF2F7;border-radius:6px;padding:1px 8px;word-break:break-all}
+.mobile .linkbox{font-size:19px}
+
+/* グラフ */
+.chartc{padding:14px 18px!important}
+.yl{font-size:24px;fill:#5A6B82}
+
+.big2.g{color:var(--t2)!important}
+.icrow .ib svg{width:54px!important;height:54px!important}
+.pt h4{font-size:28px!important}
+.hab3 .card{padding:16px 28px}
+.hab3 .keymsg{padding:18px;font-size:32px!important}
+.sumi{display:grid;grid-template-columns:130px 1fr;gap:22px;align-items:center}
+.mobile .sumi{grid-template-columns:1fr}
+.mobile .sumi>svg{max-width:110px!important}
+
+.mobile .split,.mobile .split.even{grid-template-columns:1fr!important}
+.mobile .who{flex-wrap:wrap}
+.mobile .tool{white-space:normal}
+.mobile .toolcard svg{max-height:190px}
+.mobile .sumi>svg{width:80px!important;height:80px!important}
+.mobile .chartc .mshow{display:block}
+</style></head>
+<body class="theme-photo noimg">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-user" viewBox="0 0 64 64"><circle cx="32" cy="18" r="9"/><path d="M14 58c0-13 8-22 18-22s18 9 18 22"/></symbol>
+<symbol id="i-users" viewBox="0 0 64 64"><circle cx="22" cy="20" r="8"/><path d="M6 54c0-11 7-19 16-19s16 8 16 19"/><circle cx="44" cy="22" r="7"/><path d="M36 37c3-2 5-3 8-3 8 0 14 7 14 17"/></symbol>
+<symbol id="i-shop" viewBox="0 0 64 64"><path d="M8 26h48v30H8z"/><path d="M4 26l6-16h44l6 16"/><path d="M26 56V40h12v16"/></symbol>
+<symbol id="i-bank" viewBox="0 0 64 64"><path d="M6 24 32 8l26 16z"/><path d="M12 28v20M24 28v20M40 28v20M52 28v20M6 54h52"/></symbol>
+<symbol id="i-coin" viewBox="0 0 64 64"><ellipse cx="32" cy="18" rx="20" ry="8"/><path d="M12 18v12c0 4 9 8 20 8s20-4 20-8V18"/><path d="M12 30v12c0 4 9 8 20 8s20-4 20-8V30"/></symbol>
+<symbol id="i-chip" viewBox="0 0 64 64"><rect x="16" y="16" width="32" height="32" rx="4"/><rect x="25" y="25" width="14" height="14"/><path d="M24 8v8M32 8v8M40 8v8M24 48v8M32 48v8M40 48v8M8 24h8M8 32h8M8 40h8M48 24h8M48 32h8M48 40h8"/></symbol>
+<symbol id="i-build" viewBox="0 0 64 64"><path d="M10 56V14h26v42M36 26h18v30M6 56h52"/><path d="M17 22h4M27 22h2M17 31h4M27 31h2M17 40h4M27 40h2M43 34h4M43 43h4"/></symbol>
+<symbol id="i-ai" viewBox="0 0 64 64"><rect x="10" y="14" width="44" height="30" rx="5"/><path d="M22 54h20M32 44v10"/><path d="M22 34l5-12 5 12M24 30h6M38 22v12"/></symbol>
+<symbol id="i-paper" viewBox="0 0 64 64"><path d="M14 6h26l12 12v40H14z"/><path d="M40 6v12h12M22 30h22M22 40h22M22 50h14"/></symbol>
+<symbol id="i-shield" viewBox="0 0 64 64"><path d="M32 6l22 8v16c0 14-9 24-22 28C19 54 10 44 10 30V14z"/></symbol>
+<symbol id="i-chart" viewBox="0 0 64 64"><path d="M8 8v48h48"/><path d="M16 40l12-12 10 8 16-18"/></symbol>
+<symbol id="i-news" viewBox="0 0 64 64"><rect x="8" y="10" width="48" height="44" rx="4"/><path d="M16 20h32M16 30h14M16 38h14M16 46h14M36 30h12v16H36z"/></symbol>
+<symbol id="i-vote" viewBox="0 0 64 64"><path d="M10 34h44v22H10z"/><path d="M22 34V8h20v26"/><path d="M27 18l4 4 7-8"/></symbol>
+<symbol id="i-basket" viewBox="0 0 64 64"><path d="M6 24h52l-6 30H12z"/><path d="M20 24l10-16M44 24 34 8"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 64 64"><path d="M8 44a24 24 0 0 1 48 0"/><path d="M32 44l12-14"/><circle cx="32" cy="44" r="3"/></symbol>
+<symbol id="i-scale2" viewBox="0 0 64 64"><path d="M32 8v48M18 56h28M10 18h44"/><path d="M10 18l-7 16h14zM54 18l-7 16h14z"/></symbol>
+<symbol id="i-door" viewBox="0 0 64 64"><path d="M14 58V8h36v50M8 58h48"/><circle cx="42" cy="34" r="2.5"/></symbol>
+<symbol id="i-yen" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24"/><path d="M22 18l10 14 10-14M32 32v16M24 34h16M24 41h16"/></symbol>
+<symbol id="i-thermo" viewBox="0 0 64 64"><path d="M27 12a5 5 0 0 1 10 0v28a10 10 0 1 1-10 0z"/><path d="M32 24v22"/><path d="M42 16h6M42 24h6M42 32h6"/></symbol>
+<symbol id="i-clip" viewBox="0 0 64 64"><rect x="12" y="10" width="40" height="48" rx="5"/><rect x="23" y="5" width="18" height="10" rx="3"/><path d="M19 44l9-9 7 6 11-13"/></symbol>
+<symbol id="i-globe" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24"/><path d="M8 32h48M32 8c8 8 8 40 0 48M32 8c-8 8-8 40 0 48"/></symbol>
+<symbol id="i-house" viewBox="0 0 64 64"><path d="M8 30 32 10l24 20"/><path d="M14 26v30h36V26"/><path d="M27 56V40h10v16"/></symbol>
+<symbol id="i-plane" viewBox="0 0 64 64"><path d="M6 36l12 2 10-6-14-14 6-2 20 10 12-6c4-2 8 2 4 6l-12 8-4 20-6 2-2-18-12 6-6 8-4 0z"/></symbol>
+<symbol id="i-ship" viewBox="0 0 64 64"><path d="M6 40h52l-7 14H13z"/><path d="M14 40V26h28v14"/><path d="M22 26V16h10v10"/><path d="M4 60c5 0 5-3 10-3s5 3 10 3 5-3 10-3 5 3 10 3 5-3 10-3"/></symbol>
+<symbol id="i-box" viewBox="0 0 64 64"><path d="M8 20 32 9l24 11v26L32 57 8 46z"/><path d="M8 20l24 11 24-11M32 31v26"/></symbol>
+<symbol id="i-factory" viewBox="0 0 64 64"><path d="M6 56V30l14 8v-8l14 8v-8l14 8V12h8v44z"/><path d="M4 56h56"/><path d="M14 46h4M26 46h4M38 46h4"/></symbol>
+<symbol id="i-cal" viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="44" rx="5"/><path d="M8 24h48M20 6v12M44 6v12"/><path d="M18 34h6M30 34h6M42 34h4M18 44h6M30 44h6"/></symbol>
+<symbol id="i-flag" viewBox="0 0 64 64"><path d="M14 58V6"/><path d="M14 8h34l-8 10 8 10H14"/></symbol>
+<symbol id="i-eye" viewBox="0 0 64 64"><path d="M4 32s10-16 28-16 28 16 28 16-10 16-28 16S4 32 4 32z"/><circle cx="32" cy="32" r="7"/></symbol>
+<symbol id="i-fuel" viewBox="0 0 64 64"><path d="M12 56V12h24v44M8 56h32"/><path d="M18 18h12v10H18z"/><path d="M36 24h7l5 6v16a4 4 0 0 1-8 0v-8h-4"/></symbol>
+<symbol id="i-bread" viewBox="0 0 64 64"><path d="M10 30c0-10 10-16 22-16s22 6 22 16c0 4-3 6-6 6v18H16V36c-3 0-6-2-6-6z"/><path d="M24 24l4 6M34 22l4 6"/></symbol>
+<symbol id="i-plug" viewBox="0 0 64 64"><path d="M24 6v12M40 6v12"/><path d="M16 18h32v10c0 9-7 16-16 16s-16-7-16-16z"/><path d="M32 44v14"/></symbol>
+<symbol id="i-suit" viewBox="0 0 64 64"><rect x="10" y="20" width="44" height="32" rx="5"/><path d="M24 20v-7h16v7M10 34h44"/><path d="M18 52v5M46 52v5"/></symbol>
+<symbol id="i-cart" viewBox="0 0 64 64"><path d="M4 10h9l7 30h32l6-22H16"/><circle cx="24" cy="50" r="4"/><circle cx="46" cy="50" r="4"/></symbol>
+<symbol id="i-stock" viewBox="0 0 64 64"><rect x="8" y="10" width="48" height="44" rx="5"/><path d="M16 42l10-10 8 6 14-16"/><path d="M40 22h8v8"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 64 64"><rect x="8" y="18" width="48" height="36" rx="6"/><path d="M40 30h16v12H40z"/><path d="M14 18l26-10 4 10"/></symbol>
+<symbol id="i-handshake" viewBox="0 0 64 64"><path d="M4 26l12-8 10 4 6-4 10 2 18 8"/><path d="M4 26l4 16 8 4M60 28l-4 14-14 10-8-6-8 4-10-8"/><path d="M26 22l-6 10c2 2 6 2 8 0l6-6 12 12"/></symbol>
+<symbol id="burger" viewBox="0 0 32 32"><path d="M4 14c0-6 5-10 12-10s12 4 12 10z" fill="var(--bun)"/><circle cx="11" cy="9" r=".9" fill="#fff8e0"/><circle cx="17" cy="7.5" r=".9" fill="#fff8e0"/><circle cx="22" cy="10" r=".9" fill="#fff8e0"/><path d="M3 15.5h26l-3 2.5-3-2-3 2-3-2-3 2-3-2-3 2-3-2z" fill="var(--leaf)"/><rect x="3.5" y="18" width="25" height="4.5" rx="2.2" fill="var(--meat)"/><path d="M4 24h24v1.5c0 2-2 3.5-4 3.5H8c-2 0-4-1.5-4-3.5z" fill="var(--bun)"/></symbol>
+</defs></svg>
+<div id="viewport"><div id="stage">
+<div id="progress"></div>
+<section class="slide page" data-n="title">
+<div class="cover"><div class="cover-text">
+ <p class="kicker">はじめての人向け ｜ 円安のニュースを、自分の判断に使う</p>
+ <p class="cover-q">「円安」と聞いたとき、何を見れば、何を決められるのか</p>
+ <h1 class="head">円の力を測る、2つの道具</h1>
+ <p class="sub">毎日測る<b class="c1">体温計</b>＝世界通貨強弱ランキング。<br>長い記録と比べる<b class="c2">健康診断</b>＝BIS の実質実効為替レート。<br>暮らし・投資家・会社の3つの立場で、使い方を見ます。</p>
+ <div class="toc">
+  <button data-go="1"><span class="n">1</span>円の力とは</button>
+  <button data-go="2"><span class="n">2</span>2つの道具を一言で</button>
+  <button data-go="3"><span class="n">3</span>体温計（強弱ランキング）</button>
+  <button data-go="5"><span class="n">4</span>健康診断（BIS）</button>
+  <button data-go="7"><span class="n">5</span>暮らし・投資家・会社</button>
+  <button data-go="10"><span class="n">6</span>3つの習慣とまとめ</button>
+ </div>
+ <button class="btn pr start" data-go="1">はじめる ▶</button>
+</div>
+<svg class="cover-ill" viewBox="0 0 690 750">
+ <circle cx="345" cy="175" r="125" fill="#FEDA37"/>
+ <circle cx="345" cy="175" r="100" fill="none" stroke="#E5B800" stroke-width="8"/>
+ <text x="345" y="228" text-anchor="middle" font-size="150" font-weight="900" fill="#8A6500">¥</text>
+ <path d="M262 278 L190 350" stroke="#2B5FA8" stroke-width="6" stroke-dasharray="12 10" fill="none"/>
+ <path d="M428 278 L500 350" stroke="#1F7A63" stroke-width="6" stroke-dasharray="12 10" fill="none"/>
+ <g transform="translate(120 360)">
+  <rect x="0" y="0" width="70" height="230" rx="35" fill="#fff" stroke="#2B5FA8" stroke-width="8"/>
+  <rect x="23" y="80" width="24" height="170" rx="12" fill="#2B5FA8"/>
+  <circle cx="35" cy="250" r="50" fill="#2B5FA8"/>
+  <path d="M84 40h26M84 80h26M84 120h26M84 160h26" stroke="#2B5FA8" stroke-width="6" stroke-linecap="round"/>
+ </g>
+ <g transform="translate(420 360)">
+  <rect x="0" y="20" width="200" height="270" rx="18" fill="#fff" stroke="#1F7A63" stroke-width="8"/>
+  <rect x="60" y="0" width="80" height="44" rx="10" fill="#1F7A63"/>
+  <path d="M28 160 H172" stroke="#1F7A63" stroke-width="4" stroke-dasharray="10 8" opacity=".55"/>
+  <path d="M28 100 L58 88 L88 125 L118 150 L148 172 L172 205" stroke="#1F7A63" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M30 250h140M30 226h100" stroke="#D8DFE8" stroke-width="8" stroke-linecap="round"/>
+ </g>
+ <text x="155" y="705" text-anchor="middle" font-size="36" font-weight="900" fill="#2B5FA8">体温計</text>
+ <text x="155" y="742" text-anchor="middle" font-size="24" fill="#5A6B82">毎日、変化を測る</text>
+ <text x="520" y="705" text-anchor="middle" font-size="36" font-weight="900" fill="#1F7A63">健康診断</text>
+ <text x="520" y="742" text-anchor="middle" font-size="24" fill="#5A6B82">長い記録と比べる</text>
+</svg>
+<div class="brandbar"></div></div>
+</section>
+
+<section class="slide page hasbr" data-n="power" data-steps="3">
+<header class="hd"><span class="chap">1. 円の力とは</span><h2 class="head">円の力＝1万円で、外国の物がいくつ買えるか</h2><span class="num">02</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>（はじまり）<i class="ar">→</i><span class="bk now">このページ</span>円の力を「1万円で買える数」で見る</p>
+<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-wallet"/></svg><b>あなたの1万円</b><small>日本円</small></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-shop"/></svg><b>アメリカのお店</b><small>5ドルのハンバーガー（たとえ）</small></span><span class="ci o"><svg class="ico"><use href="#i-bank"/></svg><b>両替</b><small>1ドル＝何円</small></span></div>
+<div class="body vc" style="display:flex;flex-direction:column;gap:14px">
+ <div class="card brow sv" data-s="0"><div class="yr">2020年<small>1ドル＝106.8円・1個5ドル</small></div><div class="bgs"><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg class="ghost"><use href="#burger"/></svg><span class="clip" style="width:70%"><svg><use href="#burger"/></svg></span></span></div><div class="cnt">18.7<small>個</small></div></div>
+ <div class="card brow sv" data-s="1"><div class="yr">2026年9月<small>1ドル＝156.4円・1個6.51ドル</small></div><div class="bgs"><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg><use href="#burger"/></svg></span><span class="bgx"><svg class="ghost"><use href="#burger"/></svg><span class="clip" style="width:80%"><svg><use href="#burger"/></svg></span></span><span class="bgx"><svg class="ghost"><use href="#burger"/></svg></span><span class="bgx"><svg class="ghost"><use href="#burger"/></svg></span><span class="bgx"><svg class="ghost"><use href="#burger"/></svg></span><span class="bgx"><svg class="ghost"><use href="#burger"/></svg></span><span class="bgx"><svg class="ghost"><use href="#burger"/></svg></span><span class="bgx"><svg class="ghost"><use href="#burger"/></svg></span><span class="bgx"><svg class="ghost"><use href="#burger"/></svg></span><span class="bgx"><svg class="ghost"><use href="#burger"/></svg></span><span class="bgx"><svg class="ghost"><use href="#burger"/></svg></span></div><div class="cnt">9.8<small>個</small></div></div>
+ <p class="ans sv" data-s="2"><b>ここで見ること</b>同じ1万円でも、外国の物を買う力はほぼ半分。輸入に頼るガソリンや小麦も、同じ仕組みで高くなる。</p>
+ <div class="card sv" data-s="3" style="border-color:#2B5FA8;padding:16px 28px"><h4 style="color:#2B5FA8">今日の問い</h4><p style="font-weight:900;color:var(--ink)!important">円の力をどう測り、暮らし・投資・会社の判断にどう使うか。</p></div>
+ <p class="mini">たとえの前提（仮定）：2020年にアメリカで5ドルのハンバーガーがあるとします。値上がりはハンバーガーの実際の値段ではなく、アメリカ全体の消費者物価の上がり方（2020年平均から+30%）で計算しました。為替と物価は BIS の月平均（2026年9月分）です。</p>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+</div></section>
+
+<section class="slide page hasbr" data-n="tools" data-steps="2">
+<header class="hd"><span class="chap">2. 2つの道具</span><h2 class="head">道具は2つ。毎日測る体温計と、長い記録と比べる健康診断</h2><span class="num">03</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>1万円で買えるハンバーガーは18.7個から9.8個に<i class="ar">→</i><span class="bk now">このページ</span>円の力を測る2つの道具</p>
+<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-yen"/></svg><b>円</b><small>日本のお金</small></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-thermo"/></svg><b>世界通貨強弱ランキング</b><small>体温計</small></span><span class="ci o"><svg class="ico"><use href="#i-clip"/></svg><b>BIS のページ</b><small>健康診断</small></span></div>
+<div class="body vc" style="display:flex;flex-direction:column;gap:20px">
+ <div class="g2">
+  <div class="card c1 toolcard sv" data-s="0">
+   <svg viewBox="0 0 180 320" width="180" height="320"><rect x="55" y="10" width="70" height="220" rx="35" fill="#fff" stroke="#2B5FA8" stroke-width="8"/><rect x="78" y="90" width="24" height="160" rx="12" fill="#2B5FA8"/><circle cx="90" cy="255" r="50" fill="#2B5FA8"/><path d="M138 50h24M138 90h24M138 130h24M138 170h24" stroke="#2B5FA8" stroke-width="6" stroke-linecap="round"/><text x="90" y="268" text-anchor="middle" font-size="40" font-weight="900" fill="#fff">¥</text></svg>
+   <div><span class="tool t1"><svg class="ico"><use href="#i-thermo"/></svg>体温計</span><h4 style="margin-top:10px">世界通貨強弱ランキング</h4>
+   <dl class="kv"><dt>測る間隔</dt><dd>毎日</dd><dt>測るもの</dt><dd>為替レートだけ</dd><dt>見る期間</dt><dd>1週間〜1年</dd><dt>分かること</dt><dd>円が急に売られたり、買われたりしていないか</dd></dl></div>
+  </div>
+  <div class="card c2 toolcard sv" data-s="1">
+   <svg viewBox="0 0 180 320" width="180" height="320"><rect x="10" y="40" width="160" height="250" rx="16" fill="#fff" stroke="#1F7A63" stroke-width="8"/><rect x="55" y="20" width="70" height="42" rx="10" fill="#1F7A63"/><path d="M30 165H150" stroke="#1F7A63" stroke-width="4" stroke-dasharray="9 7" opacity=".55"/><path d="M30 110 L55 100 L80 135 L105 155 L130 175 L150 205" stroke="#1F7A63" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 255h120M30 233h84" stroke="#D8DFE8" stroke-width="7" stroke-linecap="round"/></svg>
+   <div><span class="tool t2"><svg class="ico"><use href="#i-clip"/></svg>健康診断</span><h4 style="margin-top:10px">BIS の実質実効為替レート</h4>
+   <dl class="kv"><dt>測る間隔</dt><dd>月に1回（BIS の発表）</dd><dt>測るもの</dt><dd>為替＋物価の差</dd><dt>見る期間</dt><dd>1994年から今まで</dd><dt>分かること</dt><dd>長い記録と比べて、円が割安か割高か</dd></dl></div>
+  </div>
+ </div>
+ <p class="ans sv" data-s="2"><b>ここで見ること</b>体温計で変化に早く気づき、健康診断で前提を決める。どちらも「買う・売る」を決める道具ではなく、判断の材料。</p>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+</div></section>
+
+<section class="slide page hasbr" data-n="rankhow" data-steps="3">
+<header class="hd"><span class="chap">3. 体温計（世界通貨強弱ランキング）</span><h2 class="head">円とほかの49通貨を1対1で比べ、平均して点数にする</h2><span class="num">04</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>道具は体温計と健康診断の2つ<i class="ar">→</i><span class="bk now">このページ</span>体温計の測り方</p>
+<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-yen"/></svg><b>円</b></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-globe"/></svg><b>ほかの49通貨</b><small>ドル・ユーロ・人民元など</small></span></div>
+<div class="body" style="display:flex;flex-direction:column;gap:14px">
+ <div class="split">
+  <div class="card ill-card"><svg viewBox="0 0 900 600" style="width:100%;max-height:505px">
+ <g stroke="#8A9AB0" stroke-width="3" stroke-dasharray="8 7"><line x1="450" y1="250" x2="450" y2="50"/><line x1="450" y1="250" x2="615" y2="77"/><line x1="450" y1="250" x2="736" y2="150"/><line x1="450" y1="250" x2="780" y2="250"/><line x1="450" y1="250" x2="736" y2="350"/><line x1="450" y1="250" x2="615" y2="423"/><line x1="450" y1="250" x2="450" y2="450"/><line x1="450" y1="250" x2="285" y2="423"/><line x1="450" y1="250" x2="164" y2="350"/><line x1="450" y1="250" x2="120" y2="250"/><line x1="450" y1="250" x2="164" y2="150"/><line x1="450" y1="250" x2="285" y2="77"/></g>
+ <g><rect x="403" y="25" width="94" height="50" rx="25" fill="#fff" stroke="#8A9AB0" stroke-width="2.5"/><text x="450" y="59" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">ドル</text></g><g><rect x="554" y="52" width="123" height="50" rx="25" fill="#fff" stroke="#8A9AB0" stroke-width="2.5"/><text x="615" y="86" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">ユーロ</text></g><g><rect x="674" y="125" width="123" height="50" rx="25" fill="#fff" stroke="#8A9AB0" stroke-width="2.5"/><text x="736" y="159" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">人民元</text></g><g><rect x="718" y="225" width="123" height="50" rx="25" fill="#fff" stroke="#8A9AB0" stroke-width="2.5"/><text x="780" y="259" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">ポンド</text></g><g><rect x="674" y="325" width="123" height="50" rx="25" fill="#fff" stroke="#8A9AB0" stroke-width="2.5"/><text x="736" y="359" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">ウォン</text></g><g><rect x="554" y="398" width="123" height="50" rx="25" fill="#fff" stroke="#8A9AB0" stroke-width="2.5"/><text x="615" y="432" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">豪ドル</text></g><g><rect x="345" y="425" width="210" height="50" rx="25" fill="#fff" stroke="#8A9AB0" stroke-width="2.5"/><text x="450" y="459" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">スイスフラン</text></g><g><rect x="195" y="398" width="181" height="50" rx="25" fill="#fff" stroke="#8A9AB0" stroke-width="2.5"/><text x="285" y="432" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">カナダドル</text></g><g><rect x="59" y="325" width="210" height="50" rx="25" fill="#fff" stroke="#8A9AB0" stroke-width="2.5"/><text x="164" y="359" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">インドルピー</text></g><g><rect x="15" y="225" width="210" height="50" rx="25" fill="#fff" stroke="#8A9AB0" stroke-width="2.5"/><text x="120" y="259" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">メキシコペソ</text></g><g><rect x="74" y="125" width="181" height="50" rx="25" fill="#fff" stroke="#8A9AB0" stroke-width="2.5"/><text x="164" y="159" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">トルコリラ</text></g><g><rect x="180" y="52" width="210" height="50" rx="25" fill="#EEF2F7" stroke="#8A9AB0" stroke-width="2.5"/><text x="285" y="86" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">ほか38通貨</text></g>
+ <circle cx="450" cy="250" r="66" fill="#FEDA37" stroke="#E5B800" stroke-width="6"/>
+ <text x="450" y="278" text-anchor="middle" font-size="76" font-weight="900" fill="#8A6500">¥</text>
+ <g class="sv" data-s="1"><rect x="280" y="330" width="340" height="58" rx="14" fill="#2B5FA8"/><text x="450" y="369" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">平均 ＝ 円の点数</text></g>
+ <g class="sv" data-s="2">
+  <rect x="40" y="522" width="820" height="66" rx="14" fill="#fff" stroke="#D8DFE8" stroke-width="2.5"/>
+  <text x="66" y="566" font-size="26" font-weight="900" fill="#16233A">1位</text>
+  <circle cx="140.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="154.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="169.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="183.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="198.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="212.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="227.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="241.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="256.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="270.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="285.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="299.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="314.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="328.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="343.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="357.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="372.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="386.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="401.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="415.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="430.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="444.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="459.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="473.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="488.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="502.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="517.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="531.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="546.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="560.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="575.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="589.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="604.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="618.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="633.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="647.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="662.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="676.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="691.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="705.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="720.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="734.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="749.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="763.5" cy="555" r="5" fill="#D8DFE8"/><circle cx="778.0" cy="555" r="5" fill="#D8DFE8"/><circle cx="792.5" cy="555" r="5" fill="#D8DFE8"/>
+  <text x="834" y="566" text-anchor="end" font-size="26" font-weight="900" fill="#16233A">50位</text>
+  <circle cx="444.5" cy="555" r="20" fill="#2B5FA8"/><text x="444.5" y="563" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">¥</text>
+  <text x="474.5" y="512" font-size="24" font-weight="900" fill="#2B5FA8">円は何位？</text>
+ </g>
+</svg></div>
+  <div class="col">
+   <div class="card stepc sv" data-s="0"><span class="no">1</span><div><h4>1対1で比べる</h4><p>円とドル、円とユーロ…のように、49通貨と1つずつ比べる。期間の始めより円が上がったか、下がったか。</p></div></div>
+   <div class="card stepc sv" data-s="1"><span class="no">2</span><div><h4>平均して、円の点数にする</h4><p>49個の上がり下がりを平均する。どの通貨も同じ重みで数える。</p></div></div>
+   <div class="card stepc sv" data-s="2"><span class="no">3</span><div><h4>50通貨を点数の順に並べる</h4><p>これがランキング。期間は1週間・1か月・3か月・6か月・年初来・1年の6つ。</p></div></div>
+  </div>
+ </div>
+ <p class="ans sv" data-s="3"><b>ここで見ること</b>ドル1つと比べるより、「円そのものが売られているのか」が分かる。</p>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+</div></section>
+
+<section class="slide page hasbr" data-n="rankyen" data-steps="3">
+<header class="hd"><span class="chap">3. 体温計（世界通貨強弱ランキング）</span><h2 class="head">円は1週間では2位、1年では44位。期間で見え方が変わる</h2><span class="num">05</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>50通貨を点数の順に並べたのがランキング<i class="ar">→</i><span class="bk now">このページ</span>体温計で見た円（2026年8月7日の分）</p>
+<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-yen"/></svg><b>円</b></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-coin"/></svg><b>米ドル</b><small>比べる相手</small></span><span class="ci o"><svg class="ico"><use href="#i-globe"/></svg><b>ほかの48通貨</b></span></div>
+<div class="body" style="display:flex;flex-direction:column;gap:12px">
+ <div class="card chartc mhide"><svg class="ladder" viewBox="0 0 1720 400" style="width:100%"><text x="330.0" y="30" text-anchor="middle" font-size="24" font-weight="700" fill="#5A6B82">1位（強い）</text><text x="1640.0" y="30" text-anchor="middle" font-size="24" font-weight="700" fill="#5A6B82">50位（弱い）</text><text x="985.0" y="30" text-anchor="middle" font-size="24" fill="#5A6B82">← 50通貨の中の順位 →</text><g class="sv" data-s="0"><text x="20" y="111" font-size="31" font-weight="900" fill="#16233A">円・1週間</text><circle cx="330.0" cy="100" r="6" fill="#D8DFE8"/><circle cx="356.7" cy="100" r="6" fill="#D8DFE8"/><circle cx="383.5" cy="100" r="6" fill="#D8DFE8"/><circle cx="410.2" cy="100" r="6" fill="#D8DFE8"/><circle cx="436.9" cy="100" r="6" fill="#D8DFE8"/><circle cx="463.7" cy="100" r="6" fill="#D8DFE8"/><circle cx="490.4" cy="100" r="6" fill="#D8DFE8"/><circle cx="517.1" cy="100" r="6" fill="#D8DFE8"/><circle cx="543.9" cy="100" r="6" fill="#D8DFE8"/><circle cx="570.6" cy="100" r="6" fill="#D8DFE8"/><circle cx="597.3" cy="100" r="6" fill="#D8DFE8"/><circle cx="624.1" cy="100" r="6" fill="#D8DFE8"/><circle cx="650.8" cy="100" r="6" fill="#D8DFE8"/><circle cx="677.6" cy="100" r="6" fill="#D8DFE8"/><circle cx="704.3" cy="100" r="6" fill="#D8DFE8"/><circle cx="731.0" cy="100" r="6" fill="#D8DFE8"/><circle cx="757.8" cy="100" r="6" fill="#D8DFE8"/><circle cx="784.5" cy="100" r="6" fill="#D8DFE8"/><circle cx="811.2" cy="100" r="6" fill="#D8DFE8"/><circle cx="838.0" cy="100" r="6" fill="#D8DFE8"/><circle cx="864.7" cy="100" r="6" fill="#D8DFE8"/><circle cx="891.4" cy="100" r="6" fill="#D8DFE8"/><circle cx="918.2" cy="100" r="6" fill="#D8DFE8"/><circle cx="944.9" cy="100" r="6" fill="#D8DFE8"/><circle cx="971.6" cy="100" r="6" fill="#D8DFE8"/><circle cx="998.4" cy="100" r="6" fill="#D8DFE8"/><circle cx="1025.1" cy="100" r="6" fill="#D8DFE8"/><circle cx="1051.8" cy="100" r="6" fill="#D8DFE8"/><circle cx="1078.6" cy="100" r="6" fill="#D8DFE8"/><circle cx="1105.3" cy="100" r="6" fill="#D8DFE8"/><circle cx="1132.0" cy="100" r="6" fill="#D8DFE8"/><circle cx="1158.8" cy="100" r="6" fill="#D8DFE8"/><circle cx="1185.5" cy="100" r="6" fill="#D8DFE8"/><circle cx="1212.2" cy="100" r="6" fill="#D8DFE8"/><circle cx="1239.0" cy="100" r="6" fill="#D8DFE8"/><circle cx="1265.7" cy="100" r="6" fill="#D8DFE8"/><circle cx="1292.4" cy="100" r="6" fill="#D8DFE8"/><circle cx="1319.2" cy="100" r="6" fill="#D8DFE8"/><circle cx="1345.9" cy="100" r="6" fill="#D8DFE8"/><circle cx="1372.7" cy="100" r="6" fill="#D8DFE8"/><circle cx="1399.4" cy="100" r="6" fill="#D8DFE8"/><circle cx="1426.1" cy="100" r="6" fill="#D8DFE8"/><circle cx="1452.9" cy="100" r="6" fill="#D8DFE8"/><circle cx="1479.6" cy="100" r="6" fill="#D8DFE8"/><circle cx="1506.3" cy="100" r="6" fill="#D8DFE8"/><circle cx="1533.1" cy="100" r="6" fill="#D8DFE8"/><circle cx="1559.8" cy="100" r="6" fill="#D8DFE8"/><circle cx="1586.5" cy="100" r="6" fill="#D8DFE8"/><circle cx="1613.3" cy="100" r="6" fill="#D8DFE8"/><circle cx="1640.0" cy="100" r="6" fill="#D8DFE8"/><circle cx="356.7" cy="100" r="26" fill="#2B5FA8"/><text x="356.7" y="111" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">¥</text><text x="392.7" y="112" text-anchor="start" font-size="32" font-weight="900" fill="#2B5FA8" stroke="#F7F9FC" stroke-width="16" stroke-linejoin="round" paint-order="stroke">2位　+1.5%</text></g><g class="sv" data-s="1"><text x="20" y="199" font-size="31" font-weight="900" fill="#16233A">円・1か月</text><circle cx="330.0" cy="188" r="6" fill="#D8DFE8"/><circle cx="356.7" cy="188" r="6" fill="#D8DFE8"/><circle cx="383.5" cy="188" r="6" fill="#D8DFE8"/><circle cx="410.2" cy="188" r="6" fill="#D8DFE8"/><circle cx="436.9" cy="188" r="6" fill="#D8DFE8"/><circle cx="463.7" cy="188" r="6" fill="#D8DFE8"/><circle cx="490.4" cy="188" r="6" fill="#D8DFE8"/><circle cx="517.1" cy="188" r="6" fill="#D8DFE8"/><circle cx="543.9" cy="188" r="6" fill="#D8DFE8"/><circle cx="570.6" cy="188" r="6" fill="#D8DFE8"/><circle cx="597.3" cy="188" r="6" fill="#D8DFE8"/><circle cx="624.1" cy="188" r="6" fill="#D8DFE8"/><circle cx="650.8" cy="188" r="6" fill="#D8DFE8"/><circle cx="677.6" cy="188" r="6" fill="#D8DFE8"/><circle cx="704.3" cy="188" r="6" fill="#D8DFE8"/><circle cx="731.0" cy="188" r="6" fill="#D8DFE8"/><circle cx="757.8" cy="188" r="6" fill="#D8DFE8"/><circle cx="784.5" cy="188" r="6" fill="#D8DFE8"/><circle cx="811.2" cy="188" r="6" fill="#D8DFE8"/><circle cx="838.0" cy="188" r="6" fill="#D8DFE8"/><circle cx="864.7" cy="188" r="6" fill="#D8DFE8"/><circle cx="891.4" cy="188" r="6" fill="#D8DFE8"/><circle cx="918.2" cy="188" r="6" fill="#D8DFE8"/><circle cx="944.9" cy="188" r="6" fill="#D8DFE8"/><circle cx="971.6" cy="188" r="6" fill="#D8DFE8"/><circle cx="998.4" cy="188" r="6" fill="#D8DFE8"/><circle cx="1025.1" cy="188" r="6" fill="#D8DFE8"/><circle cx="1051.8" cy="188" r="6" fill="#D8DFE8"/><circle cx="1078.6" cy="188" r="6" fill="#D8DFE8"/><circle cx="1105.3" cy="188" r="6" fill="#D8DFE8"/><circle cx="1132.0" cy="188" r="6" fill="#D8DFE8"/><circle cx="1158.8" cy="188" r="6" fill="#D8DFE8"/><circle cx="1185.5" cy="188" r="6" fill="#D8DFE8"/><circle cx="1212.2" cy="188" r="6" fill="#D8DFE8"/><circle cx="1239.0" cy="188" r="6" fill="#D8DFE8"/><circle cx="1265.7" cy="188" r="6" fill="#D8DFE8"/><circle cx="1292.4" cy="188" r="6" fill="#D8DFE8"/><circle cx="1319.2" cy="188" r="6" fill="#D8DFE8"/><circle cx="1345.9" cy="188" r="6" fill="#D8DFE8"/><circle cx="1372.7" cy="188" r="6" fill="#D8DFE8"/><circle cx="1399.4" cy="188" r="6" fill="#D8DFE8"/><circle cx="1426.1" cy="188" r="6" fill="#D8DFE8"/><circle cx="1452.9" cy="188" r="6" fill="#D8DFE8"/><circle cx="1479.6" cy="188" r="6" fill="#D8DFE8"/><circle cx="1506.3" cy="188" r="6" fill="#D8DFE8"/><circle cx="1533.1" cy="188" r="6" fill="#D8DFE8"/><circle cx="1559.8" cy="188" r="6" fill="#D8DFE8"/><circle cx="1586.5" cy="188" r="6" fill="#D8DFE8"/><circle cx="1613.3" cy="188" r="6" fill="#D8DFE8"/><circle cx="1640.0" cy="188" r="6" fill="#D8DFE8"/><circle cx="436.9" cy="188" r="26" fill="#2B5FA8"/><text x="436.9" y="199" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">¥</text><text x="472.9" y="200" text-anchor="start" font-size="32" font-weight="900" fill="#2B5FA8" stroke="#F7F9FC" stroke-width="16" stroke-linejoin="round" paint-order="stroke">5位　+2.0%</text></g><g class="sv" data-s="2"><text x="20" y="287" font-size="31" font-weight="900" fill="#16233A">円・1年</text><circle cx="330.0" cy="276" r="6" fill="#D8DFE8"/><circle cx="356.7" cy="276" r="6" fill="#D8DFE8"/><circle cx="383.5" cy="276" r="6" fill="#D8DFE8"/><circle cx="410.2" cy="276" r="6" fill="#D8DFE8"/><circle cx="436.9" cy="276" r="6" fill="#D8DFE8"/><circle cx="463.7" cy="276" r="6" fill="#D8DFE8"/><circle cx="490.4" cy="276" r="6" fill="#D8DFE8"/><circle cx="517.1" cy="276" r="6" fill="#D8DFE8"/><circle cx="543.9" cy="276" r="6" fill="#D8DFE8"/><circle cx="570.6" cy="276" r="6" fill="#D8DFE8"/><circle cx="597.3" cy="276" r="6" fill="#D8DFE8"/><circle cx="624.1" cy="276" r="6" fill="#D8DFE8"/><circle cx="650.8" cy="276" r="6" fill="#D8DFE8"/><circle cx="677.6" cy="276" r="6" fill="#D8DFE8"/><circle cx="704.3" cy="276" r="6" fill="#D8DFE8"/><circle cx="731.0" cy="276" r="6" fill="#D8DFE8"/><circle cx="757.8" cy="276" r="6" fill="#D8DFE8"/><circle cx="784.5" cy="276" r="6" fill="#D8DFE8"/><circle cx="811.2" cy="276" r="6" fill="#D8DFE8"/><circle cx="838.0" cy="276" r="6" fill="#D8DFE8"/><circle cx="864.7" cy="276" r="6" fill="#D8DFE8"/><circle cx="891.4" cy="276" r="6" fill="#D8DFE8"/><circle cx="918.2" cy="276" r="6" fill="#D8DFE8"/><circle cx="944.9" cy="276" r="6" fill="#D8DFE8"/><circle cx="971.6" cy="276" r="6" fill="#D8DFE8"/><circle cx="998.4" cy="276" r="6" fill="#D8DFE8"/><circle cx="1025.1" cy="276" r="6" fill="#D8DFE8"/><circle cx="1051.8" cy="276" r="6" fill="#D8DFE8"/><circle cx="1078.6" cy="276" r="6" fill="#D8DFE8"/><circle cx="1105.3" cy="276" r="6" fill="#D8DFE8"/><circle cx="1132.0" cy="276" r="6" fill="#D8DFE8"/><circle cx="1158.8" cy="276" r="6" fill="#D8DFE8"/><circle cx="1185.5" cy="276" r="6" fill="#D8DFE8"/><circle cx="1212.2" cy="276" r="6" fill="#D8DFE8"/><circle cx="1239.0" cy="276" r="6" fill="#D8DFE8"/><circle cx="1265.7" cy="276" r="6" fill="#D8DFE8"/><circle cx="1292.4" cy="276" r="6" fill="#D8DFE8"/><circle cx="1319.2" cy="276" r="6" fill="#D8DFE8"/><circle cx="1345.9" cy="276" r="6" fill="#D8DFE8"/><circle cx="1372.7" cy="276" r="6" fill="#D8DFE8"/><circle cx="1399.4" cy="276" r="6" fill="#D8DFE8"/><circle cx="1426.1" cy="276" r="6" fill="#D8DFE8"/><circle cx="1452.9" cy="276" r="6" fill="#D8DFE8"/><circle cx="1479.6" cy="276" r="6" fill="#D8DFE8"/><circle cx="1506.3" cy="276" r="6" fill="#D8DFE8"/><circle cx="1533.1" cy="276" r="6" fill="#D8DFE8"/><circle cx="1559.8" cy="276" r="6" fill="#D8DFE8"/><circle cx="1586.5" cy="276" r="6" fill="#D8DFE8"/><circle cx="1613.3" cy="276" r="6" fill="#D8DFE8"/><circle cx="1640.0" cy="276" r="6" fill="#D8DFE8"/><circle cx="1479.6" cy="276" r="26" fill="#2B5FA8"/><text x="1479.6" y="287" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">¥</text><text x="1443.6" y="288" text-anchor="end" font-size="32" font-weight="900" fill="#2B5FA8" stroke="#F7F9FC" stroke-width="16" stroke-linejoin="round" paint-order="stroke">44位　−7.4%</text></g><g class="sv" data-s="3"><text x="20" y="375" font-size="31" font-weight="900" fill="#16233A">ドル・1年</text><circle cx="330.0" cy="364" r="6" fill="#D8DFE8"/><circle cx="356.7" cy="364" r="6" fill="#D8DFE8"/><circle cx="383.5" cy="364" r="6" fill="#D8DFE8"/><circle cx="410.2" cy="364" r="6" fill="#D8DFE8"/><circle cx="436.9" cy="364" r="6" fill="#D8DFE8"/><circle cx="463.7" cy="364" r="6" fill="#D8DFE8"/><circle cx="490.4" cy="364" r="6" fill="#D8DFE8"/><circle cx="517.1" cy="364" r="6" fill="#D8DFE8"/><circle cx="543.9" cy="364" r="6" fill="#D8DFE8"/><circle cx="570.6" cy="364" r="6" fill="#D8DFE8"/><circle cx="597.3" cy="364" r="6" fill="#D8DFE8"/><circle cx="624.1" cy="364" r="6" fill="#D8DFE8"/><circle cx="650.8" cy="364" r="6" fill="#D8DFE8"/><circle cx="677.6" cy="364" r="6" fill="#D8DFE8"/><circle cx="704.3" cy="364" r="6" fill="#D8DFE8"/><circle cx="731.0" cy="364" r="6" fill="#D8DFE8"/><circle cx="757.8" cy="364" r="6" fill="#D8DFE8"/><circle cx="784.5" cy="364" r="6" fill="#D8DFE8"/><circle cx="811.2" cy="364" r="6" fill="#D8DFE8"/><circle cx="838.0" cy="364" r="6" fill="#D8DFE8"/><circle cx="864.7" cy="364" r="6" fill="#D8DFE8"/><circle cx="891.4" cy="364" r="6" fill="#D8DFE8"/><circle cx="918.2" cy="364" r="6" fill="#D8DFE8"/><circle cx="944.9" cy="364" r="6" fill="#D8DFE8"/><circle cx="971.6" cy="364" r="6" fill="#D8DFE8"/><circle cx="998.4" cy="364" r="6" fill="#D8DFE8"/><circle cx="1025.1" cy="364" r="6" fill="#D8DFE8"/><circle cx="1051.8" cy="364" r="6" fill="#D8DFE8"/><circle cx="1078.6" cy="364" r="6" fill="#D8DFE8"/><circle cx="1105.3" cy="364" r="6" fill="#D8DFE8"/><circle cx="1132.0" cy="364" r="6" fill="#D8DFE8"/><circle cx="1158.8" cy="364" r="6" fill="#D8DFE8"/><circle cx="1185.5" cy="364" r="6" fill="#D8DFE8"/><circle cx="1212.2" cy="364" r="6" fill="#D8DFE8"/><circle cx="1239.0" cy="364" r="6" fill="#D8DFE8"/><circle cx="1265.7" cy="364" r="6" fill="#D8DFE8"/><circle cx="1292.4" cy="364" r="6" fill="#D8DFE8"/><circle cx="1319.2" cy="364" r="6" fill="#D8DFE8"/><circle cx="1345.9" cy="364" r="6" fill="#D8DFE8"/><circle cx="1372.7" cy="364" r="6" fill="#D8DFE8"/><circle cx="1399.4" cy="364" r="6" fill="#D8DFE8"/><circle cx="1426.1" cy="364" r="6" fill="#D8DFE8"/><circle cx="1452.9" cy="364" r="6" fill="#D8DFE8"/><circle cx="1479.6" cy="364" r="6" fill="#D8DFE8"/><circle cx="1506.3" cy="364" r="6" fill="#D8DFE8"/><circle cx="1533.1" cy="364" r="6" fill="#D8DFE8"/><circle cx="1559.8" cy="364" r="6" fill="#D8DFE8"/><circle cx="1586.5" cy="364" r="6" fill="#D8DFE8"/><circle cx="1613.3" cy="364" r="6" fill="#D8DFE8"/><circle cx="1640.0" cy="364" r="6" fill="#D8DFE8"/><circle cx="864.7" cy="364" r="26" fill="#5A6B82"/><text x="864.7" y="375" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">$</text><text x="900.7" y="376" text-anchor="start" font-size="32" font-weight="900" fill="#5A6B82" stroke="#F7F9FC" stroke-width="16" stroke-linejoin="round" paint-order="stroke">21位　−0.5%</text></g></svg></div>
+ <div class="mshow">
+  <div class="card sv" data-s="0"><p class="note">円・1週間</p><p class="big2">2位 <small>50通貨中　+1.5%</small></p></div>
+  <div class="card sv" data-s="1"><p class="note">円・1か月</p><p class="big2">5位 <small>50通貨中　+2.0%</small></p></div>
+  <div class="card sv" data-s="2"><p class="note">円・1年</p><p class="big2">44位 <small>50通貨中　−7.4%</small></p></div>
+  <div class="card sv" data-s="3"><p class="note">ドル・1年（比べる相手）</p><p class="big2">21位 <small>50通貨中　−0.5%</small></p></div>
+ </div>
+ <div class="g2">
+  <div class="card sv" data-s="2" style="padding:16px 24px"><h4>短い動きと、長い流れは別もの</h4><p>この1週間・1か月は強い側。それでも1年で見ると、50通貨の中で弱い側にいる。</p></div>
+  <p class="ans sv" data-s="3" style="align-self:stretch"><b>ここで見ること</b>この1年の円安は、ドルが強くなったからではない。円が多くの通貨に対して売られたから。</p>
+ </div>
+ <p class="mini">点数はほかの49通貨に対する上がり下がりの平均（名目の為替レート）。数字は2026年8月7日の分です。このランキングは手で動かす作りのため、そこから更新が止まっています。</p>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+</div></section>
+
+<section class="slide page hasbr" data-n="bishow" data-steps="3">
+<header class="hd"><span class="chap">4. 健康診断（BIS の実質実効為替レート）</span><h2 class="head">為替に物価の差も入れ、64か国分をまとめて1つの点数にする</h2><span class="num">06</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>体温計は為替だけを毎日測る<i class="ar">→</i><span class="bk now">このページ</span>健康診断の測り方（ハンバーガーで）</p>
+<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-yen"/></svg><b>円</b></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-globe"/></svg><b>64か国・地域</b><small>アメリカ・中国・ユーロ圏など</small></span><span class="ci o"><svg class="ico"><use href="#i-bank"/></svg><b>BIS（国際決済銀行）</b><small>各国の中央銀行が集まる組織</small></span></div>
+<div class="body" style="display:flex;flex-direction:column;gap:16px">
+ <div class="g3">
+  <div class="card sv" data-s="0"><span class="tag">① 為替だけで見る</span>
+   <svg viewBox="0 0 420 120" style="width:100%;max-height:120px;margin:10px 0 4px">
+ <rect x="10" y="22" width="150" height="80" rx="10" fill="#F3EBD9" stroke="#B9A57A" stroke-width="3"/><text x="85" y="72" text-anchor="middle" font-size="28" font-weight="900" fill="#6B5A33">1万円</text>
+ <path d="M178 62h62" stroke="#8A9AB0" stroke-width="6"/><path d="M236 48l18 14-18 14z" fill="#8A9AB0"/>
+ <g font-size="26" font-weight="900" text-anchor="middle"><circle cx="300" cy="44" r="26" fill="#E7F0FA" stroke="#2B5FA8" stroke-width="3"/><text x="300" y="53" fill="#2B5FA8">$</text>
+ <circle cx="362" cy="44" r="26" fill="#E7F0FA" stroke="#2B5FA8" stroke-width="3"/><text x="362" y="53" fill="#2B5FA8">$</text>
+ <circle cx="331" cy="92" r="26" fill="#E7F0FA" stroke="#2B5FA8" stroke-width="3"/><text x="331" y="101" fill="#2B5FA8">$</text></g>
+</svg>
+   <p class="big2">18.7<small>個</small><span class="arrowt">→</span>12.8<small>個</small></p>
+   <p>1ドル＝106.8円から156.4円に。値段が5ドルのままでも、1万円で買える数は減る。</p></div>
+  <div class="card sv" data-s="1"><span class="tag">② アメリカの値上がりも入れる</span>
+   <svg viewBox="0 0 470 120" style="width:100%;max-height:120px;margin:10px 0 4px">
+ <path d="M20 40l30-26h110v86H50z" fill="#fff" stroke="#8A9AB0" stroke-width="3"/><circle cx="48" cy="57" r="7" fill="#8A9AB0"/><text x="108" y="70" text-anchor="middle" font-size="32" font-weight="900" fill="#5A6B82">5ドル</text>
+ <path d="M178 57h62" stroke="#8A9AB0" stroke-width="6"/><path d="M236 43l18 14-18 14z" fill="#8A9AB0"/>
+ <path d="M262 40l30-26h170v86H292z" fill="#fff" stroke="#16233A" stroke-width="3"/><circle cx="290" cy="57" r="7" fill="#16233A"/><text x="378" y="70" text-anchor="middle" font-size="32" font-weight="900" fill="#16233A">6.51ドル</text>
+</svg>
+   <p class="big2">12.8<small>個</small><span class="arrowt">→</span>9.8<small>個</small></p>
+   <p>アメリカの物価は2020年から+30%。5ドルの物が6.51ドルになった。</p></div>
+  <div class="card sv" data-s="2"><span class="tag">③ 日本の値段と比べる</span>
+   <svg viewBox="0 0 480 150" style="width:100%;max-height:130px;margin:10px 0 4px">
+ <path d="M230 22v108M170 134h120" stroke="#5A6B82" stroke-width="6" stroke-linecap="round"/>
+ <path d="M70 30L390 62" stroke="#5A6B82" stroke-width="6" stroke-linecap="round"/><circle cx="230" cy="46" r="8" fill="#5A6B82"/>
+ <path d="M70 30L38 72M70 30l32 42M390 62l-32 42M390 62l32 42" stroke="#8A9AB0" stroke-width="2.5"/>
+ <path d="M30 72h80a40 13 0 0 1-80 0z" fill="#EEF2F7" stroke="#5A6B82" stroke-width="3"/><path d="M350 104h80a40 13 0 0 1-80 0z" fill="#EEF2F7" stroke="#5A6B82" stroke-width="3"/>
+ <text x="70" y="114" text-anchor="middle" font-size="23" font-weight="900" fill="#16233A">日本 611円</text>
+ <text x="380" y="146" text-anchor="middle" font-size="21" font-weight="900" fill="#16233A">アメリカ 約1,018円</text>
+</svg>
+   <p class="big2">約6<small>割</small></p>
+   <p>同じハンバーガーが日本では611円、アメリカで買うと約1,018円。日本の物はアメリカの約6割の値段。</p></div>
+ </div>
+ <p class="ans sv" data-s="3"><b>ここで見ること</b>これを64か国・地域について、取引の多い国ほど重く数えてまとめた点数が「実質実効為替レート」。2020年＝100で、2026年10月の円は66.8。</p>
+ <p class="mini">たとえの前提（仮定）：2020年は日本でもアメリカでも同じ値段（534円＝5ドル）とし、日本の値段は日本全体の消費者物価の上がり方（2020年平均から+14%）で計算しました。為替と物価は BIS の2026年9月分です。</p>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+</div></section>
+
+<section class="slide page hasbr" data-n="bisyen" data-steps="3">
+<header class="hd"><span class="chap">4. 健康診断（BIS の実質実効為替レート）</span><h2 class="head">円は長い平均より43%低い。64か国でいちばんの割安</h2><span class="num">07</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>物価まで入れた円の点数は66.8（2020年＝100）<i class="ar">→</i><span class="bk now">このページ</span>長い記録と比べる</p>
+<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-yen"/></svg><b>円</b></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-globe"/></svg><b>64か国・地域の通貨</b></span><span class="ci o"><svg class="ico"><use href="#i-factory"/></svg><b>日本の会社と働く人</b><small>給料と値段を決める</small></span></div>
+<div class="body" style="display:flex;flex-direction:column;gap:12px">
+ <div class="split">
+  <div class="card chartc"><div class="mhide"><svg viewBox="0 0 1000 515" style="width:100%">
+ <line x1="92" y1="433.1" x2="880" y2="433.1" stroke="#D8DFE8" stroke-width="2"/><text class="yl" x="80" y="441.1" text-anchor="end">50</text><line x1="92" y1="298.8" x2="880" y2="298.8" stroke="#D8DFE8" stroke-width="2"/><text class="yl" x="80" y="306.8" text-anchor="end">100</text><line x1="92" y1="164.4" x2="880" y2="164.4" stroke="#D8DFE8" stroke-width="2"/><text class="yl" x="80" y="172.4" text-anchor="end">150</text><line x1="92" y1="30.0" x2="880" y2="30.0" stroke="#D8DFE8" stroke-width="2"/><text class="yl" x="80" y="38.0" text-anchor="end">200</text><text class="yl" x="127.8" y="500" text-anchor="middle">1995年</text><text class="yl" x="366.6" y="500" text-anchor="middle">2005年</text><text class="yl" x="605.4" y="500" text-anchor="middle">2015年</text><text class="yl" x="844.2" y="500" text-anchor="middle">2025年</text>
+ <text x="734.8" y="286.8" font-size="22" fill="#5A6B82">2020年＝100</text>
+ <path class="drawline g0" pathLength="1400" d="M103.9 103.9 L127.8 99.1 L151.7 174.6 L175.6 199.0 L199.5 199.6 L223.3 154.4 L247.2 131.9 L271.1 178.6 L295.0 203.9 L318.8 202.5 L342.7 199.6 L366.6 222.7 L390.5 255.8 L414.4 282.4 L438.2 261.1 L462.1 223.2 L486.0 221.3 L509.9 216.8 L533.8 221.3 L557.6 291.8 L581.5 307.4 L605.4 325.1 L629.3 292.6 L653.2 306.0 L677.0 308.7 L700.9 300.9 L724.8 298.8 L748.7 322.7 L772.5 354.6 L796.4 364.6 L820.3 375.3 L844.2 372.7 L875.0 388.0" fill="none" stroke="#16233A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+ <circle cx="127.8" cy="99.1" r="9" fill="#16233A"/><text x="143.8" y="85.1" font-size="25" font-weight="700" fill="#16233A">1995年ごろ いちばん高い</text>
+ <g class="sv" data-s="1">
+  <line x1="92" y1="252.8" x2="880" y2="252.8" stroke="#1F7A63" stroke-width="4" stroke-dasharray="14 10"/>
+  <text x="574.4" y="238.8" font-size="25" font-weight="900" fill="#1F7A63">1994年からの平均 117.1</text>
+  <line x1="905.0" y1="252.8" x2="905.0" y2="388.0" stroke="#1F7A63" stroke-width="4"/>
+  <path d="M895.0 376.0l10 12 10-12" fill="none" stroke="#1F7A63" stroke-width="4"/>
+  <text x="891.0" y="332.2" text-anchor="end" font-size="34" font-weight="900" fill="#1F7A63">−43%</text>
+  <circle cx="875.0" cy="388.0" r="11" fill="#1F7A63"/>
+  <text x="861.0" y="430.0" text-anchor="end" font-size="25" font-weight="900" fill="#1F7A63">2026年10月 66.8</text>
+ </g>
+</svg></div><div class="mshow"><svg viewBox="0 0 600 455" style="width:100%">
+ <line x1="70" y1="361.5" x2="500" y2="361.5" stroke="#D8DFE8" stroke-width="2"/><text x="60" y="371.5" text-anchor="end" font-size="28" fill="#5A6B82">50</text><line x1="70" y1="249.0" x2="500" y2="249.0" stroke="#D8DFE8" stroke-width="2"/><text x="60" y="259.0" text-anchor="end" font-size="28" fill="#5A6B82">100</text><line x1="70" y1="136.5" x2="500" y2="136.5" stroke="#D8DFE8" stroke-width="2"/><text x="60" y="146.5" text-anchor="end" font-size="28" fill="#5A6B82">150</text><line x1="70" y1="24.0" x2="500" y2="24.0" stroke="#D8DFE8" stroke-width="2"/><text x="60" y="34.0" text-anchor="end" font-size="28" fill="#5A6B82">200</text><text x="89.5" y="440" text-anchor="middle" font-size="28" fill="#5A6B82">1995</text><text x="285.0" y="440" text-anchor="middle" font-size="28" fill="#5A6B82">2010</text><text x="480.5" y="440" text-anchor="middle" font-size="28" fill="#5A6B82">2025</text>
+ <path class="drawline g0" pathLength="1400" d="M76.5 85.9 L89.5 81.8 L102.6 145.1 L115.6 165.5 L128.6 166.0 L141.7 128.2 L154.7 109.3 L167.7 148.4 L180.8 169.6 L193.8 168.4 L206.8 166.0 L219.8 185.3 L232.9 213.0 L245.9 235.3 L258.9 217.5 L272.0 185.8 L285.0 184.2 L298.0 180.4 L311.1 184.2 L324.1 243.2 L337.1 256.2 L350.2 271.1 L363.2 243.8 L376.2 255.1 L389.2 257.3 L402.3 250.8 L415.3 249.0 L428.3 269.0 L441.4 295.8 L454.4 304.1 L467.4 313.1 L480.5 310.9 L497.3 323.7" fill="none" stroke="#16233A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+ <g class="sv" data-s="1">
+  <line x1="70" y1="210.5" x2="500" y2="210.5" stroke="#1F7A63" stroke-width="4" stroke-dasharray="12 9"/>
+  <text x="508" y="220.5" font-size="28" font-weight="900" fill="#1F7A63">平均</text>
+  <circle cx="497.3" cy="323.7" r="10" fill="#1F7A63"/>
+  <text x="509.3" y="333.7" font-size="30" font-weight="900" fill="#1F7A63">66.8</text>
+ </g>
+</svg></div></div>
+  <div class="col">
+   <div class="card sv" data-s="0" style="padding:14px 24px"><h4>円の点数の、30年の記録</h4><p>2020年＝100。高いほど、外国の物を買う力が強い。</p></div>
+   <div class="card c2 sv" data-s="1" style="padding:14px 24px"><p class="big2 g">−43<small>%</small></p><p>1994年からの平均117.1より43%低い。64か国・地域でいちばん大きい（2番目はアルゼンチンの−37%）。</p></div>
+   <div class="card sv" data-s="2" style="padding:14px 24px"><h4>なぜ？ 約30年、給料と値段が上がらなかった</h4><svg viewBox="0 0 700 138" style="width:100%;margin-top:4px"><text x="0" y="28" font-size="25" font-weight="700" fill="#16233A">日本</text><rect class="growx" data-s="2" x="120" y="4" width="24" height="28" rx="6" fill="#2B5FA8"/><text x="156" y="29" font-size="26" font-weight="900" fill="#2B5FA8">+4%</text><text x="0" y="64" font-size="25" font-weight="700" fill="#16233A">アメリカ</text><rect class="growx" data-s="2" x="120" y="40" width="440" height="28" rx="6" fill="#8A9AB0"/><text x="572" y="65" font-size="26" font-weight="900" fill="#5A6B82">+74%</text><text x="0" y="100" font-size="25" font-weight="700" fill="#16233A">ドイツ</text><rect class="growx" data-s="2" x="120" y="76" width="398" height="28" rx="6" fill="#8A9AB0"/><text x="530" y="101" font-size="26" font-weight="900" fill="#5A6B82">+67%</text><text x="0" y="132" font-size="19" fill="#5A6B82">製造業の時給の伸び（1997→2020年、OECD）</text></svg></div>
+  </div>
+ </div>
+ <p class="ans sv" data-s="3"><b>ここで見ること</b>「弱い」ではなく「割安」。外国に売る会社や日本に来る旅行者は得をし、輸入品を買う人は損をする。</p>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+</div></section>
+
+<section class="slide page hasbr" data-n="life" data-steps="3">
+<header class="hd"><span class="chap">5. 暮らし・投資家・会社</span><h2 class="head">暮らし：輸入品は高い前提で予算を組み、時期は体温計で見る</h2><span class="num">08</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>円は長い平均より43%割安<i class="ar">→</i><span class="bk now">このページ</span>家計での使い方</p>
+<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-house"/></svg><b>あなたの家計</b></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-fuel"/></svg><b>ガソリンスタンド・スーパー</b><small>輸入品を売る</small></span><span class="ci o"><svg class="ico"><use href="#i-plane"/></svg><b>海外旅行・海外通販</b></span></div>
+<div class="body vc" style="display:flex;flex-direction:column;gap:14px">
+ <div class="split even">
+  <div class="col">
+   <div class="card c2 pt sv" data-s="0"><div class="who"><span class="tool t2"><svg class="ico"><use href="#i-clip"/></svg>健康診断で</span></div><h4>輸入に頼る物は、高い状態が続く前提で予算を組む</h4>
+    <div class="icrow"><span class="ib"><svg class="ico"><use href="#i-fuel"/></svg>ガソリン</span><span class="ib"><svg class="ico"><use href="#i-bread"/></svg>小麦・パン</span><span class="ib"><svg class="ico"><use href="#i-plug"/></svg>電気・ガス</span></div>
+    <p>どれも原料のほとんどを輸入に頼る。円の割安が続くあいだは、高くなりやすい。</p></div>
+   <div class="card pt sv" data-s="1"><h4>国内で作る物・サービスは、為替の影響が比べて小さい</h4><p>1万円で買えるハンバーガー（たとえ）は、<b>日本なら16.4個</b>、アメリカなら9.8個。<span class="sub2">日本の値段は、日本の物価で決まる部分が大きい。</span></p></div>
+  </div>
+  <div class="card c1 pt sv" data-s="2"><div class="who"><span class="tool t1"><svg class="ico"><use href="#i-thermo"/></svg>体温計で</span></div><h4>海外旅行・海外通販の前に、円の急な動きを見る</h4>
+   <div class="icrow"><span class="ib"><svg class="ico"><use href="#i-suit"/></svg>海外旅行</span><span class="ib"><svg class="ico"><use href="#i-cart"/></svg>海外通販</span><span class="ib"><svg class="ico"><use href="#i-bank"/></svg>両替</span></div>
+   <p>円が1か月で多くの通貨に対して急に弱くなっていたら、予算に余裕を持たせる、両替を何回かに分ける、などを考える（一例）。</p>
+   <p class="mini" style="margin-top:8px">先の為替の動きは、誰にも分かりません。体温計は「いま急に動いているか」を知るためのものです。</p></div>
+ </div>
+ <p class="ans sv" data-s="3"><b>ここで見ること</b>長い前提は健康診断で決め、両替や大きな買い物の時期は体温計で見る。</p>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+</div></section>
+
+<section class="slide page hasbr" data-n="invest" data-steps="3">
+<header class="hd"><span class="chap">5. 暮らし・投資家・会社</span><h2 class="head">投資家：外国の株は「株の値動き」と「為替」の2つで動く</h2><span class="num">09</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>家計は輸入品が高い前提で、時期は体温計で<i class="ar">→</i><span class="bk now">このページ</span>外国の株や投資信託を持つ人の使い方</p>
+<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-stock"/></svg><b>外国の株・投資信託を持つ人</b></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-build"/></svg><b>外国の会社</b><small>株の値段が動く</small></span><span class="ci o"><svg class="ico"><use href="#i-bank"/></svg><b>為替</b><small>1ドル＝何円</small></span></div>
+<div class="body" style="display:flex;flex-direction:column;gap:14px">
+ <div class="split even">
+  <div class="card sv" data-s="0" style="padding:18px 24px"><div class="who"><svg class="ico" style="width:52px;height:52px;color:var(--ink)"><use href="#i-stock"/></svg><span style="font-size:27px;font-weight:900">100ドルの外国の株</span><span class="tag">例（仮の数字）</span></div>
+   <svg viewBox="0 0 800 380" style="width:100%;margin-top:6px">
+ <line x1="40" y1="330" x2="560" y2="330" stroke="#8A9AB0" stroke-width="3"/>
+ <rect class="grow g0" x="80" y="70" width="180" height="260" rx="10" fill="#5A6B82"/>
+ <text x="170" y="52" text-anchor="middle" font-size="40" font-weight="900" fill="#16233A">15,000円</text>
+ <text x="170" y="368" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">1ドル＝150円</text>
+ <g class="sv" data-s="1">
+  <rect x="380" y="122" width="180" height="208" rx="10" fill="#5A6B82"/>
+  <text x="470" y="104" text-anchor="middle" font-size="40" font-weight="900" fill="#16233A">12,000円</text>
+  <text x="470" y="368" text-anchor="middle" font-size="26" font-weight="700" fill="#16233A">1ドル＝120円に戻ると</text>
+  <line x1="260" y1="70" x2="610" y2="70" stroke="#B5500F" stroke-width="3" stroke-dasharray="10 8"/>
+  <line x1="600" y1="70" x2="600" y2="122" stroke="#B5500F" stroke-width="4"/><path d="M590 110l10 12 10-12" fill="none" stroke="#B5500F" stroke-width="4"/>
+  <text x="622" y="92" font-size="28" font-weight="900" fill="#B5500F">為替の分</text>
+  <text x="622" y="128" font-size="30" font-weight="900" fill="#B5500F">−3,000円</text>
+  <text x="622" y="162" font-size="26" font-weight="700" fill="#B5500F">（−20%）</text>
+ </g>
+</svg>
+   <p class="sv" data-s="1" style="margin-top:4px">株の値段は100ドルのままでも、円で見ると2割減る。これが為替の分。</p></div>
+  <div class="col">
+   <div class="card c2 pt sv" data-s="2"><div class="who"><span class="tool t2"><svg class="ico"><use href="#i-clip"/></svg>健康診断で</span></div><h4>円がいま、どの位置にいるかを知る</h4><p>円は長い平均より43%割安。円高に戻るときは、円で見た外国の資産が目減りする。<span class="sub2">ただし割安が必ず戻るとは限らない。円の点数は1995年ごろから、戻る時期をはさみながら約30年下がってきた。</span></p></div>
+   <div class="card c1 pt sv" data-s="3"><div class="who"><span class="tool t1"><svg class="ico"><use href="#i-thermo"/></svg>体温計で</span></div><h4>損益のうち、為替の分を分けて見る</h4><p>円が多くの通貨に対して急に強くなり始めたら、すぐ気づける。株の値動きと為替の動きを分けて考えられる。</p></div>
+  </div>
+ </div>
+ <p class="mini">どちらの道具も、何を買う・売るかを決めるものではなく、判断の材料です。</p>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+</div></section>
+
+<section class="slide page hasbr" data-n="biz" data-steps="3">
+<header class="hd"><span class="chap">5. 暮らし・投資家・会社</span><h2 class="head">会社：同じ円安が、輸出する会社と輸入する会社に逆に効く</h2><span class="num">10</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>外国の株は為替でも値段が動く<i class="ar">→</i><span class="bk now">このページ</span>会社での使い方</p>
+<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-factory"/></svg><b>日本の会社</b><small>輸出する会社・輸入する会社</small></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-users"/></svg><b>海外のお客さん</b></span><span class="ci o"><svg class="ico"><use href="#i-box"/></svg><b>海外の仕入れ先</b></span><span class="ci o"><svg class="ico"><use href="#i-bank"/></svg><b>銀行</b><small>為替予約の相手</small></span></div>
+<div class="body vc" style="display:flex;flex-direction:column;gap:14px">
+ <div class="who"><span class="tool t2"><svg class="ico"><use href="#i-clip"/></svg>健康診断で分かる前提：円は長い平均より43%割安</span></div>
+ <div class="g2">
+  <div class="card pt sv" data-s="0" style="display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center"><svg class="ico" style="width:110px;height:110px;color:var(--ink)"><use href="#i-ship"/></svg><div><h4>輸出する会社</h4><p>海外で値段の勝負がしやすい。外国で売ったお金を円に替えると、売上が増える。</p></div></div>
+  <div class="card pt sv" data-s="1" style="display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center"><svg class="ico" style="width:110px;height:110px;color:var(--ink)"><use href="#i-box"/></svg><div><h4>輸入する会社</h4><p>仕入れ値が高い状態が続く前提で、値上げ（仕入れ値が上がった分を売値に乗せる）や、仕入れ先の見直しを考える。</p></div></div>
+ </div>
+ <div class="card c1 pt sv" data-s="2"><div class="who"><span class="tool t1"><svg class="ico"><use href="#i-thermo"/></svg>体温計で</span><h4 style="margin:0">取引相手の通貨が急に動いたら、すぐ気づく</h4></div><p>ドルや人民元など、取引相手の通貨が急に動いたら、為替予約（先の両替のレートを、いまのうちに銀行と決めておく約束）を見直すきっかけにする。</p></div>
+ <p class="ans sv" data-s="3"><b>ここで見ること</b>同じ円安でも、輸出と輸入で効き方が逆。自分の会社がどちら側かを先に確かめる。</p>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+</div></section>
+
+<section class="slide page hasbr" data-n="habits" data-steps="3">
+<header class="hd"><span class="chap">6. 3つの習慣とまとめ</span><h2 class="head">生き残るための3つの習慣：前提・見張り・合図の線</h2><span class="num">11</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>同じ円安でも、立場で効き方が違う<i class="ar">→</i><span class="bk now">このページ</span>3つの立場に共通する使い方</p>
+<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-user"/></svg><b>あなた</b><small>家計・投資・会社</small></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-clip"/></svg><b>健康診断</b><small>BIS のページ</small></span><span class="ci o"><svg class="ico"><use href="#i-thermo"/></svg><b>体温計</b><small>強弱ランキング</small></span></div>
+<div class="body hab3" style="display:flex;flex-direction:column;gap:12px">
+ <div class="card c2 sv" data-s="0"><div class="hn"><svg class="ico"><use href="#i-cal"/></svg>月に1回</div><div><h4>健康診断で、円の位置を確かめる</h4><p>長い平均より何%割安かを見て、「輸入品は高い」などの前提を見直す。BIS のページは毎週金曜に自動で取り直す。</p></div></div>
+ <div class="card c1 sv" data-s="1"><div class="hn"><svg class="ico"><use href="#i-eye"/></svg>毎日</div><div><h4>体温計で、急な動きを見張る</h4><p>円と取引相手の通貨が急に動いていないかを見る。いまは2026年8月7日で止まっていて、毎日自動にする作業が要る。</p></div></div>
+ <div class="card sv" data-s="2"><div class="hn"><svg class="ico"><use href="#i-flag"/></svg>先に</div><div><h4>合図の線を決めておく</h4><p>例：「円が1か月で多くの通貨に対して3%以上動いたら、仕入れ・為替予約・外貨の割合を見直す」。3%は例。</p></div></div>
+ <p class="keymsg sv" data-s="3">数字を見てから慌てるのではなく、動く線を先に決めておく。</p>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+</div></section>
+
+<section class="slide page hasbr" data-n="sum" data-steps="2">
+<header class="hd"><span class="chap">6. 3つの習慣とまとめ</span><h2 class="head">まとめ：健康診断で前提を決め、体温計で変わり目に気づく</h2><span class="num">12</span></header>
+<p class="bridge"><span class="bk">分かったこと</span>前提・見張り・合図の線の3つの習慣<i class="ar">→</i><span class="bk now">このページ</span>今日の問いへの答え</p>
+<div class="castbar"><span class="ck main">主役</span><span class="ci m"><svg class="ico"><use href="#i-yen"/></svg><b>円</b></span><span class="ck">関係者</span><span class="ci o"><svg class="ico"><use href="#i-thermo"/></svg><b>体温計</b><small>世界通貨強弱ランキング</small></span><span class="ci o"><svg class="ico"><use href="#i-clip"/></svg><b>健康診断</b><small>BIS の実質実効為替レート</small></span></div>
+<div class="body vc" style="display:flex;flex-direction:column;gap:16px">
+ <div class="g2">
+  <div class="card c1 pt sv sumi" data-s="0"><svg class="ico" style="width:120px;height:120px;color:var(--t1)"><use href="#i-thermo"/></svg><div><div class="who"><span class="tool t1">体温計</span></div><h4>毎日・為替だけ・1週間〜1年</h4><p>円が売られているのか、ドルが買われているだけなのか。急な動きに早く気づく。</p></div></div>
+  <div class="card c2 pt sv sumi" data-s="1"><svg class="ico" style="width:120px;height:120px;color:var(--t2)"><use href="#i-clip"/></svg><div><div class="who"><span class="tool t2">健康診断</span></div><h4>月に1回・為替＋物価の差・1994年から</h4><p>長い平均と比べた割安・割高と、その理由。家計・投資・会社の前提を決める。</p></div></div>
+ </div>
+ <p class="ans sv" data-s="2"><b>今日の問いへの答え</b>健康診断で長い前提を決め、体温計で変わり目に早く気づく。動いたときの線は先に決めておく。</p>
+ <div class="card sv linkbox" data-s="2" style="padding:16px 24px"><b>置き場</b>　健康診断：<a href="https://icchy358.github.io/tse-stocks-dashboard/reer/" target="_blank" rel="noopener"><code>icchy358.github.io/tse-stocks-dashboard/reer/</code></a>（毎週金曜に自動更新）　体温計：社内の作業場にある世界通貨強弱ランキング（2026年8月7日で停止中）<br>数字は BIS（2026年10月分、2026年12月7日取得）と強弱ランキング v1.3（2026年8月7日分）。投資の判断を勧めるものではありません。</div>
+ <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><span class="hint">→ キーでも進みます</span></div>
+</div></section>
+
+</div></div>
+<div id="nav"><button id="bPrev" title="前へ（←）">◀</button><button id="bNext" title="次へ（→）">▶</button><button class="wide" id="bToc" title="表紙（O）">表紙</button><button class="wide" id="bNotes" title="台本（N）">台本</button><button class="wide" id="bFull" title="全画面（F）">全画面</button></div>
+<div id="notes"><h4 id="notesHead">台本</h4><div id="notesBody"></div></div>
+<div id="help">← → でページ移動・N で台本・F で全画面</div>
+<div class="notes-src" id="notes-title"><p>今日は、ニュースでよく聞く「円安」を、自分の暮らし・投資・会社の判断に使うための2つの道具を紹介します。</p><p>1つ目は毎日測る体温計にあたる「世界通貨強弱ランキング」。2つ目は長い記録と比べる健康診断にあたる「BIS の実質実効為替レート」です。</p><p>専門の言葉は使わず、ハンバーガーの数で説明します。</p></div>
+<div class="notes-src" id="notes-power"><p>まず「円の力」とは何かです。ここでは、1万円で外国の物がいくつ買えるかで考えます。</p><p>2020年の平均は1ドル＝106.8円でした。1万円は約93.6ドル。アメリカで5ドルのハンバーガーなら、18.7個買えました。</p><p>2026年9月は1ドル＝156.4円です。しかもアメリカの物価は2020年から約30%上がり、同じハンバーガーは6.51ドルになりました。1万円で買えるのは9.8個です。</p><p>同じ1万円でも、外国の物を買う力はほぼ半分になりました。ガソリンや小麦のように輸入に頼る物も、同じ仕組みで高くなります。</p><p>今日の問いは、この円の力をどう測り、暮らし・投資・会社の判断にどう使うか、です。</p><p>なお、5ドルのハンバーガーはたとえです。値上がりはハンバーガーの実際の値段ではなく、アメリカ全体の消費者物価で計算しています。</p></div>
+<div class="notes-src" id="notes-tools"><p>円の力を測る道具は2つあります。</p><p>1つ目は体温計にあたる「世界通貨強弱ランキング」です。毎日、為替レートだけを測ります。見る期間は1週間から1年。熱が急に出ていないか、つまり円が急に売られたり買われたりしていないかが分かります。</p><p>2つ目は健康診断にあたる「BIS の実質実効為替レート」です。BIS が月に1回発表する数字で、為替に加えて物価の差まで入れています。1994年から今までの長い記録と比べて、円が割安か割高かが分かります。</p><p>体温計で変化に早く気づき、健康診断で前提を決める。これが2つの組み合わせ方です。どちらも「この通貨を買う・売る」を決める道具ではなく、判断の材料です。</p></div>
+<div class="notes-src" id="notes-rankhow"><p>体温計の測り方です。</p><p>まず、円とドル、円とユーロ、円と人民元というように、ほかの49通貨と1つずつ比べます。期間の始めと比べて、円が上がったか下がったかを見ます。</p><p>次に、その49個の上がり下がりを平均して、円の点数にします。どの通貨も同じ重みで数えます。</p><p>同じことを50通貨すべてで行い、点数の高い順に並べたのがランキングです。期間は1週間、1か月、3か月、6か月、年初来、1年の6つから選べます。</p><p>ドル1つと比べるだけだと、円が弱いのかドルが強いのかが分かりません。49通貨と比べることで、円そのものが売られているのかが分かります。</p></div>
+<div class="notes-src" id="notes-rankyen"><p>体温計で見た円です。数字は2026年8月7日の分です。</p><p>1週間で見ると、円は50通貨の中で2位、上がり方は+1.5%でした。1か月で見ると5位で+2.0%です。</p><p>ところが1年で見ると44位、−7.4%です。この1週間や1か月は強い側でも、1年の流れでは弱い側にいます。短い動きと長い流れは別ものとして見ます。</p><p>同じ1年でドルを見ると21位で−0.5%、ほぼ真ん中です。つまりこの1年の円安は、ドルが強くなったからではありません。円が多くの通貨に対して売られたからです。</p><p>なお、このランキングは手で動かす作りのため、2026年8月7日から更新が止まっています。</p></div>
+<div class="notes-src" id="notes-bishow"><p>次は健康診断の測り方です。またハンバーガーで考えます。</p><p>1つ目は為替だけで見る方法です。1ドル＝106.8円から156.4円になったので、値段が5ドルのままでも、1万円で買える数は18.7個から12.8個に減ります。</p><p>2つ目に、アメリカの値上がりも入れます。アメリカの物価は2020年から30%上がり、5ドルの物が6.51ドルになりました。買える数は9.8個まで減ります。</p><p>3つ目に、日本の値段と比べます。2020年に534円だったハンバーガーは、日本の物価の上がり方で計算すると611円。同じ物をアメリカで買うと約1,018円です。日本の物は、アメリカの約6割の値段になっています。</p><p>これを64か国・地域について、取引の多い国ほど重く数えてまとめた点数が、実質実効為替レートです。2020年を100とした点数で、2026年10月の円は66.8でした。</p></div>
+<div class="notes-src" id="notes-bisyen"><p>健康診断で見た円です。グラフは1994年からの円の点数で、年ごとの平均です。高いほど、外国の物を買う力が強いことを表します。1995年ごろがいちばん高く、そこから戻る時期をはさみながら下がってきました。</p><p>1994年からの平均は117.1。いまの66.8は、平均より43%低い水準です。64か国・地域の中で、長い平均との差がいちばん大きいのが日本です。2番目はアルゼンチンの−37%でした。</p><p>なぜここまで下がったのか。大きな理由は、約30年、日本だけ給料と値段がほとんど上がらなかったことです。製造業の時給は1997年から2020年までに、日本は4%、アメリカは74%、ドイツは67%上がりました。</p><p>ただし、これは「弱い」ではなく「割安」と読みます。外国に物を売る会社や、日本に来る旅行者には得になります。輸入品を買う人や、海外へ行く人には損になります。</p></div>
+<div class="notes-src" id="notes-life"><p>ここから、立場ごとの使い方です。まず家計です。</p><p>健康診断で分かるのは、円が長い平均より43%割安だということです。ガソリン、小麦、電気やガスの燃料は、原料のほとんどを輸入に頼っています。円の割安が続くあいだは高くなりやすいので、その前提で予算を組みます。</p><p>一方で、国内で作る物やサービスは、為替の影響が比べて小さくなります。たとえのハンバーガーなら、1万円で日本では16.4個、アメリカでは9.8個買えます。</p><p>体温計は、海外旅行や海外通販の前に使います。円が1か月で多くの通貨に対して急に弱くなっていたら、予算に余裕を持たせたり、両替を何回かに分けたりすることを考えます。これは一例です。先の動きは誰にも分かりません。</p></div>
+<div class="notes-src" id="notes-invest"><p>次は、外国の株や投資信託を持つ人です。</p><p>外国の株の値段は、株そのものの値動きと為替の2つで動きます。仮の数字で、100ドルの株を考えます。1ドル＝150円なら、円で見ると1万5,000円です。</p><p>株の値段が100ドルのままでも、1ドル＝120円に戻ると1万2,000円。2割減ります。これが為替の分です。</p><p>健康診断では、円がいまどの位置にいるかが分かります。円は長い平均より43%割安な位置です。円高に戻るときは、円で見た外国の資産が目減りします。ただし、割安な通貨が必ず戻るとは限りません。円の点数は1995年ごろから、戻る時期をはさみながら約30年下がってきました。</p><p>体温計では、損益のうち為替の分を分けて見られます。円が急に強くなり始めたら、すぐ気づけます。</p><p>どちらも、何を買う・売るかを決めるものではなく、判断の材料です。</p></div>
+<div class="notes-src" id="notes-biz"><p>次は会社です。同じ円安でも、輸出する会社と輸入する会社では効き方が逆になります。</p><p>健康診断で分かる前提は、円が長い平均より43%割安だということです。</p><p>輸出する会社は、海外で値段の勝負がしやすくなります。外国で売ったお金を円に替えると、売上も増えます。</p><p>輸入する会社は、仕入れ値が高い状態が続く前提で考えます。仕入れ値が上がった分を売値に乗せる値上げや、仕入れ先の見直しです。</p><p>体温計は、ドルや人民元など取引相手の通貨が急に動いたときに、すぐ気づくために使います。為替予約、つまり先の両替のレートをいまのうちに銀行と決めておく約束を、見直すきっかけにします。</p><p>まず、自分の会社がどちら側かを確かめてください。</p></div>
+<div class="notes-src" id="notes-habits"><p>3つの立場に共通する使い方を、3つの習慣にまとめます。</p><p>1つ目は月に1回、健康診断で円の位置を確かめることです。長い平均より何%割安かを見て、輸入品は高い、外国の資産は円高で目減りし得る、といった前提を見直します。BIS のページは毎週金曜に自動で取り直しています。</p><p>2つ目は毎日、体温計で急な動きを見張ることです。円と取引相手の通貨が急に動いていないかを見ます。いまのランキングは2026年8月7日で止まっているので、毎日自動で動かす作業が要ります。</p><p>3つ目は、合図の線を先に決めておくことです。たとえば「円が1か月で多くの通貨に対して3%以上動いたら、仕入れ・為替予約・外貨の割合を見直す」。3%は例です。線は自分の立場で決めます。</p><p>数字を見てから慌てるのではなく、動く線を先に決めておく。これが早く動くためのコツです。</p></div>
+<div class="notes-src" id="notes-sum"><p>まとめです。</p><p>体温計、つまり世界通貨強弱ランキングは、毎日、為替だけを1週間から1年で見ます。円が売られているのか、ドルが買われているだけなのか、急な動きに早く気づくための道具です。</p><p>健康診断、つまり BIS の実質実効為替レートは、月に1回、物価の差まで入れて1994年からの記録と比べます。割安か割高か、その理由が分かり、家計・投資・会社の前提を決めるための道具です。</p><p>今日の問いへの答えは、健康診断で長い前提を決め、体温計で変わり目に早く気づくこと。そして動いたときの線を先に決めておくことです。</p><p>数字は BIS の2026年10月分と、強弱ランキングの2026年8月7日分です。投資の判断を勧めるものではありません。</p></div>
+<script>
+// 数字の台帳（点検の道具が読む）：ページの数だけ
+const DATA = {pages: 12};
+(function(){
+  const stage=document.getElementById('stage');
+  const slides=[...document.querySelectorAll('section.page')];
+  const total=slides.length;
+  let cur=0;
+  const mq=matchMedia('(max-width: 820px) and (orientation: portrait)');
+  function fit(){
+    document.documentElement.classList.toggle('mobile',mq.matches);
+    if(mq.matches){stage.style.transform='';return}
+    const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+s+')';
+  }
+  if(mq.addEventListener)mq.addEventListener('change',fit);
+  addEventListener('resize',fit);fit();
+
+  const FOOT="円の力を測る、2つの道具（BIS 2026年10月分・強弱ランキング 2026年8月7日分） v1.0";
+  slides.forEach((s,i)=>{
+    if(i===0)return;
+    const f=document.createElement('div');f.className='ft';
+    f.innerHTML='<span>'+FOOT+'</span><span class="no">'+String(i+1).padStart(2,'0')+' / '+total+'</span>';
+    s.appendChild(f);
+  });
+
+  function go(i){
+    i=Math.max(0,Math.min(total-1,i));
+    slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.toggle('on',k===i);s.classList.toggle('prev',k<i)});
+    cur=i;
+    document.getElementById('progress').style.width=((i+1)/total*100)+'%';
+    const src=document.getElementById('notes-'+slides[i].dataset.n);
+    document.getElementById('notesBody').innerHTML=src?src.innerHTML:'';
+    document.getElementById('notesHead').textContent='台本　'+(i+1)+' / '+total;
+    setStep(slides[i],0);
+    onEnter(slides[i]);
+    if(mq.matches)window.scrollTo(0,0);
+    try{history.replaceState(null,'','#p'+(i+1))}catch(e){}
+  }
+  // 段階表示：data-s の要素は段階の数が届くと .on になり、スライドに s1..sN が付く
+  function setStep(s,n){
+    s.dataset.cur=n;
+    s.querySelectorAll('[data-s]').forEach(el=>el.classList.toggle('on',+el.dataset.s<=n));
+    for(let k=1;k<=8;k++)s.classList.toggle('s'+k,k<=n);
+    const max=+s.dataset.steps||0;
+    s.querySelectorAll('[data-next]').forEach(b=>{b.textContent=n>=max?'もう一度見る ↺':'次の段階 ▶'});
+  }
+  function step(s){
+    const max=+s.dataset.steps||0,n=+s.dataset.cur||0;
+    if(n<max){setStep(s,n+1);return true}
+    return false;
+  }
+  function next(){if(step(slides[cur]))return;go(cur+1)}
+  function prev(){go(cur-1)}
+  document.getElementById('bNext').onclick=next;
+  document.getElementById('bPrev').onclick=prev;
+  document.getElementById('bToc').onclick=()=>go(0);
+  let tx=null,ty=null;
+  addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY},{passive:true});
+  addEventListener('touchend',e=>{if(tx===null)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;tx=null;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?go(cur+1):go(cur-1)}},{passive:true});
+  const notes=document.getElementById('notes');
+  document.getElementById('bNotes').onclick=()=>notes.classList.toggle('show');
+  function full(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+  document.getElementById('bFull').onclick=full;
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+    else if(e.key==='n'||e.key==='N')notes.classList.toggle('show');
+    else if(e.key==='o'||e.key==='O')go(0);
+    else if(e.key==='f'||e.key==='F')full();
+    else if(e.key==='Home')go(0);
+    else if(e.key==='End')go(total-1);
+  });
+  document.querySelectorAll('[data-next]').forEach(b=>b.onclick=e=>{e.stopPropagation();const s=b.closest('.slide');if(!step(s))setStep(s,0)});
+  document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=e=>{e.stopPropagation();setStep(b.closest('.slide'),0)});
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+  document.querySelectorAll('.tap').forEach(el=>el.onclick=()=>step(el.closest('.slide')));
+
+  function onEnter(s){
+    s.querySelectorAll('.count').forEach(el=>{
+      const to=parseFloat(el.dataset.to),dec=+el.dataset.dec||0,t0=performance.now(),d=1300;
+      (function tick(t){const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=(to*e).toLocaleString(undefined,{minimumFractionDigits:dec,maximumFractionDigits:dec});if(p<1)requestAnimationFrame(tick)})(t0);
+    });
+  }
+  setTimeout(()=>document.getElementById('help').classList.add('hide'),6000);
+  // #p3 と #3 のどちらでも、そのページを開く
+  function fromHash(){const m=/^#p?(\d+)$/.exec(location.hash);return m?Math.max(1,Math.min(total,+m[1])):1}
+  addEventListener('hashchange',()=>{const n=fromHash();if(n-1!==cur)go(n-1)});
+  go(fromHash()-1);
+})();
+
+</script>
+</body></html>
