@@ -1017,7 +1017,6 @@ html.side-on #side{display:block}
 (function(){
   var root=document.documentElement,vp=document.getElementById('viewport'),stage=document.getElementById('stage');
   var slides=[].slice.call(document.querySelectorAll('.slide'));
-  var coarse=matchMedia('(pointer:coarse)').matches;
   function refit(){var s=Math.min(vp.clientWidth/1280,vp.clientHeight/720);stage.style.transform='scale('+s+')';window.dispatchEvent(new Event('sidefit'))}
   function fill(){
     var a=document.querySelector('.slide.active');if(!a)return;
@@ -1026,10 +1025,9 @@ html.side-on #side{display:block}
     document.getElementById('sideNo').textContent=(slides.indexOf(a)+1)+' / '+slides.length;
     document.getElementById('side').scrollTop=0;
   }
-  function setSide(on){root.classList.toggle('side-on',on);try{localStorage.setItem('deckSide',on?'1':'0')}catch(e){}refit();fill()}
+  function setSide(on){root.classList.toggle('side-on',on);refit();fill()}
   function toggle(){setSide(!root.classList.contains('side-on'))}
-  var saved=null;try{saved=localStorage.getItem('deckSide')}catch(e){}
-  setSide(saved===null?!coarse:saved==='1');
+  setSide(false);  // 最初は閉じる（2026-12-07 社長指示「最初は閉じといて解説押したら表示」）
   addEventListener('resize',refit);
   document.getElementById('sideX').onclick=function(){setSide(false)};
   var bn=document.getElementById('bNotes');
