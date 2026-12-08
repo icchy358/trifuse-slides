@@ -512,7 +512,7 @@ b.c1,.c1t{color:var(--t1)} b.c2,.c2t{color:var(--t2)}
 .mobile .sumi>svg{width:80px!important;height:80px!important}
 .mobile .chartc .mshow{display:block}
 </style></head>
-<body class="theme-photo noimg" data-foot="円の力を測る、2つの道具（BIS 2026年10月分・強弱ランキング 2026年8月7日分） v1.1">
+<body class="theme-photo noimg" data-foot="円の力を測る、2つの道具（BIS 2026年10月分・強弱ランキング 2026年8月7日分） v1.2">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-user" viewBox="0 0 64 64"><circle cx="32" cy="18" r="9"/><path d="M14 58c0-13 8-22 18-22s18 9 18 22"/></symbol>
 <symbol id="i-users" viewBox="0 0 64 64"><circle cx="22" cy="20" r="8"/><path d="M6 54c0-11 7-19 16-19s16 8 16 19"/><circle cx="44" cy="22" r="7"/><path d="M36 37c3-2 5-3 8-3 8 0 14 7 14 17"/></symbol>
@@ -1197,7 +1197,6 @@ html.side-on #side{display:block}
 (function(){
   var root=document.documentElement,vp=document.getElementById('viewport'),stage=document.getElementById('stage');
   var slides=[].slice.call(document.querySelectorAll('.slide'));
-  var coarse=matchMedia('(pointer:coarse)').matches;
   function refit(){var s=Math.min(vp.clientWidth/1920,vp.clientHeight/1080);stage.style.transform='scale('+s+')';window.dispatchEvent(new Event('sidefit'))}
   function fill(){
     var a=document.querySelector('.slide.active');if(!a)return;
@@ -1206,10 +1205,9 @@ html.side-on #side{display:block}
     document.getElementById('sideNo').textContent=(slides.indexOf(a)+1)+' / '+slides.length;
     document.getElementById('side').scrollTop=0;
   }
-  function setSide(on){root.classList.toggle('side-on',on);try{localStorage.setItem('deckSide',on?'1':'0')}catch(e){}refit();fill()}
+  function setSide(on){root.classList.toggle('side-on',on);refit();fill()}
   function toggle(){setSide(!root.classList.contains('side-on'))}
-  var saved=null;try{saved=localStorage.getItem('deckSide')}catch(e){}
-  setSide(saved===null?!coarse:saved==='1');
+  setSide(false);  // 最初は閉じる（特選10選 649ade0 に合わせる）
   addEventListener('resize',refit);
   document.getElementById('sideX').onclick=function(){setSide(false)};
   var bn=document.getElementById('bNotes');
