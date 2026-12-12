@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>志縁AI 構成のご提案（スライド）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== TriFuse brand tokens (05_ブランド資産/build_template.py の実測値) ===== */
+:root{
+  --navy:#0F1B2D; --ink:#16233A; --ink2:#5A6B82; --paper:#F7F9FC; --white:#FFFFFF;
+  --sky:#65CCFE; --muted:#8A9AB0; --rule:#D8DFE8;
+  --b1:#2B5FA8; --b2:#65CCFE; --b3:#40B69A; --b4:#82D548; --b5:#FEDA37; --b6:#F88039;
+  --warn:#F88039; --warnT:#B5500F; --safe:#2B5FA8; --ok:#2E9A7F; --okT:#1F7A63;
+  --brand:linear-gradient(90deg,#2B5FA8,#65CCFE,#40B69A,#82D548,#FEDA37,#F88039);
+  --font:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --mono:"Roboto Mono",ui-monospace,monospace;
+  --bg:var(--paper); --card:#FFFFFF; --cardline:var(--rule);
+}
+.theme-photo{--bg:#FFFFFF; --card:#F7F9FC}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#E9EDF3;color:var(--ink);font-family:var(--font);overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+.theme-trifuse .only-b{display:none!important}
+.theme-photo .only-a{display:none!important}
+
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center;background:var(--bg);overflow:hidden;box-shadow:0 10px 50px rgba(15,27,45,.18)}
+.slide{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease;transform:translateX(26px)}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+.slide.prev{transform:translateX(-26px)}
+
+/* ----- header band ----- */
+.hd{position:absolute;left:0;top:0;right:0;height:104px;background:var(--navy);color:#fff;padding:0 56px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;isolation:isolate}
+.hd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--brand)}
+.hd .chap{font-size:15px;font-weight:700;color:var(--sky);letter-spacing:.12em;margin-bottom:4px}
+.hd h2{font-size:31px;font-weight:900;line-height:1.25;letter-spacing:.01em}
+.hd .hbg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:-2}
+.hd .hbg.mono{filter:grayscale(1) contrast(1.1)}
+.theme-photo .hd{background:linear-gradient(100deg,#0F1B2D,#2B5FA8)}
+.theme-photo .hd .hbg+.shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,27,45,.92) 0%,rgba(15,27,45,.78) 45%,rgba(15,27,45,.35) 100%)}
+.credit{position:absolute;right:14px;bottom:10px;font-size:10px;color:rgba(255,255,255,.7);letter-spacing:.02em;z-index:3}
+.body{position:absolute;left:56px;right:56px;top:128px;bottom:58px}
+.ft{position:absolute;left:0;right:0;bottom:0;height:44px;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding:0 56px;font-size:12px;color:var(--muted);background:var(--bg)}
+.ft .no{font-family:var(--mono)}
+
+/* ----- common parts ----- */
+.card{background:var(--card);border:1px solid var(--cardline);border-radius:14px;padding:18px 20px}
+.theme-trifuse .card{box-shadow:0 2px 10px rgba(15,27,45,.05)}
+.lead{font-size:17px;color:var(--ink2);line-height:1.75}
+.hl{color:var(--safe);font-weight:900}
+.wt{color:var(--warnT);font-weight:900}
+.okt{color:var(--okT);font-weight:900}
+.mono{font-family:var(--mono)}
+.t3{font-size:19px;font-weight:900;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:30px;background:#EAF4FF;color:var(--safe)}
+.tag.w{background:#FFF1E6;color:var(--warnT)}
+.tag.g{background:#E7F6F1;color:var(--okT)}
+.row{display:flex;gap:18px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fade{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.slide.active .fade{opacity:1;transform:none}
+.slide.active .d1{transition-delay:.1s}.slide.active .d2{transition-delay:.25s}.slide.active .d3{transition-delay:.4s}
+.slide.active .d4{transition-delay:.55s}.slide.active .d5{transition-delay:.7s}.slide.active .d6{transition-delay:.85s}
+.ico{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible;flex:none}
+.btn{background:#fff;color:var(--ink);border:1.5px solid var(--rule);border-radius:8px;padding:7px 14px;font-size:14px;font-weight:700}
+.btn:hover{border-color:var(--safe)}
+.btn.pr{background:var(--safe);color:#fff;border-color:var(--safe)}
+.hint{font-size:12px;color:var(--muted)}
+.quote{border-left:5px solid var(--safe);background:var(--card);border-radius:0 12px 12px 0;padding:14px 20px;font-size:18px;font-weight:700;line-height:1.7}
+.theme-trifuse .quote{background:#fff}
+
+/* step flows (advance with →) */
+.flow{display:flex;align-items:stretch}
+.fs{flex:1;background:var(--card);border:1.5px solid var(--cardline);border-radius:12px;padding:12px 10px;text-align:center;font-size:16px;font-weight:700;line-height:1.5;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:.32;transform:scale(.96);transition:all .45s ease;min-height:132px}
+.fs .n{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:4px}
+.fs .ico{width:34px;height:34px;color:var(--muted);margin-bottom:6px;transition:color .4s}
+.fs.on{opacity:1;transform:none;border-color:var(--c,var(--safe));box-shadow:0 8px 24px -12px var(--c,var(--safe))}
+.fs.on .ico,.fs.on .n{color:var(--c,var(--safe))}
+.fs.last.on{background:color-mix(in srgb,var(--c,var(--safe)) 12%,#fff)}
+.fa{width:28px;display:flex;align-items:center;justify-content:center;color:var(--rule);font-size:20px;transition:color .4s}
+.fa.on{color:var(--c,var(--safe))}
+.stepbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+
+
+/* ===== S00 cover ===== */
+.cover{position:absolute;inset:0}
+.theme-trifuse .cover{background:linear-gradient(90deg,#EAF4FF,#FFF3E3)}
+.cover .brandbar{position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--brand)}
+.cover .kicker{font-size:16px;color:var(--ink2);font-weight:700;letter-spacing:.06em}
+.cover h1{font-size:50px;font-weight:900;line-height:1.22;color:var(--ink);letter-spacing:.01em}
+.cover h1 .hl2{color:var(--safe)}
+.cover .sub{font-size:19px;color:var(--ink2);line-height:1.7;font-weight:500}
+.cover-ill{position:absolute;right:56px;top:120px;width:440px;height:460px}
+.noimg .credit{display:none}
+.drawline{stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.6s ease .4s}
+.slide.active .drawline{stroke-dashoffset:0}
+.slide.active .drawline.sd{stroke-dashoffset:1400;transition:stroke-dashoffset 1.4s ease}
+.slide.active.s1 .drawline.sd{stroke-dashoffset:0}
+/* ===== chrome ===== */
+#progress{position:absolute;left:0;top:0;height:4px;background:var(--sky);transition:width .4s ease;z-index:20}
+#nav{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;z-index:50;opacity:.3;transition:opacity .3s}
+#nav:hover{opacity:1}
+#nav button{background:#fff;color:var(--ink);border:1px solid var(--rule);border-radius:8px;width:40px;height:34px;font-size:14px}
+#nav button.wide{width:auto;padding:0 12px;font-size:13px}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:rgba(255,255,255,.98);border-top:4px solid var(--sky);padding:16px 32px 60px;font-size:16px;line-height:1.95;color:var(--ink);transform:translateY(100%);transition:transform .35s ease;z-index:40;box-shadow:0 -10px 30px rgba(15,27,45,.12)}
+#notes.show{transform:none}
+#notes h4{font-size:13px;color:var(--safe);letter-spacing:.12em;margin-bottom:6px}
+#notes p{margin-bottom:8px}
+#notes .dir{display:block;color:var(--warnT);font-size:14px;background:#FFF5EC;border-radius:6px;padding:2px 10px;margin:6px 0}
+#notes ul,#notes ol{margin:4px 0 10px 1.6em}
+#help{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;font-size:12px;color:var(--ink2);z-index:50;transition:opacity .6s;background:rgba(255,255,255,.9);padding:4px 10px;border-radius:6px}
+#help.hide{opacity:0;pointer-events:none}
+.notes-src{display:none}
+/* ===== smartphone (portrait): reflow each slide into a vertical scrolling page ===== */
+.mobile,.mobile body{height:auto;overflow:auto}
+.mobile #viewport{position:static;display:block}
+.mobile #stage{width:100%;height:auto;min-height:100vh;transform:none!important;box-shadow:none;overflow:visible}
+.mobile .slide{position:relative;inset:auto;display:none;transform:none;transition:none;opacity:1;padding-bottom:92px}
+.mobile .slide.active{display:block}
+.mobile .hd{position:relative;height:auto;padding:16px 16px 18px}
+.mobile .hd h2{font-size:21px}
+.mobile .hd .chap{font-size:12px}
+.mobile .body{position:relative;left:auto;right:auto;top:auto;bottom:auto;padding:16px 14px 8px;display:flex!important;flex-direction:column;gap:14px!important}
+.mobile .body>*{margin-top:0!important;margin-bottom:0!important}
+.mobile .ft{position:relative;height:auto;padding:12px 14px;font-size:11px;gap:8px}
+.mobile .g2,.mobile .g3,.mobile .sim,.mobile .sale,.mobile .waves,.mobile .checks,.mobile .pillars,.mobile .drop2,.mobile .lamps{grid-template-columns:1fr!important}
+.mobile .g4{grid-template-columns:1fr 1fr}
+.mobile .row,.mobile .crises{flex-direction:column}
+.mobile .card{padding:14px}
+.mobile .lead,.mobile p{font-size:15px!important}
+.mobile .quote{font-size:16px!important}
+.mobile .t3{font-size:17px}
+.mobile svg:not(.ico){max-width:100%;height:auto!important}
+/* step flows stack vertically */
+.mobile .flow{flex-direction:column;gap:2px}
+.mobile .fs{min-height:0;flex-direction:row;gap:10px;text-align:left;justify-content:flex-start;padding:10px 12px;font-size:15px}
+.mobile .fs br{display:none}
+.mobile .fs .ico{margin:0;width:30px;height:30px}
+.mobile .fs .n{margin:0;min-width:48px}
+.mobile .fa{width:auto;height:16px;transform:rotate(90deg);font-size:14px}
+.mobile .stepbar{flex-wrap:wrap}
+.mobile .dominos{margin-left:0}
+.mobile .cover-text{position:relative!important;left:auto!important;right:auto!important;top:auto!important;width:auto!important;padding:22px 18px 10px;gap:12px!important}
+.mobile .cover h1{font-size:30px!important}
+.mobile .cover .sub{font-size:15px!important}
+.mobile .cover-ill{position:relative;right:auto;top:auto;display:block;width:calc(100% - 36px);height:auto;margin:6px 18px 0}
+.mobile .cover .brandbar{position:relative;margin-top:18px}
+.mobile #progress{position:fixed}
+.mobile #nav{opacity:1;left:0;right:0;bottom:0;justify-content:center;gap:10px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--rule)}
+.mobile #nav button{height:44px;width:64px;font-size:17px}
+.mobile #nav button.wide{width:auto;padding:0 18px;font-size:15px}
+.mobile #bFull{display:none}
+.mobile #notes{max-height:60vh;padding:14px 16px 90px;font-size:15px;z-index:60}
+.mobile #help{display:none}
+
+/* ===== Silua 販売動線（live-slides） ===== */
+.cover{background:linear-gradient(90deg,#EAF4FF,#FFF3E3)}
+.theme-photo .cover-text{position:absolute;left:72px;top:150px;width:640px;right:auto;display:flex;flex-direction:column;gap:22px}
+.theme-photo .cover h1{font-size:48px}
+.theme-photo .cover .sub{font-size:18px}
+.cover .who{font-size:14px;color:var(--ink2);line-height:1.8}
+.cover .loopline{stroke-dasharray:10 8;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-36}}
+.label{font-size:13px;font-weight:700;color:var(--ink2);letter-spacing:.06em}
+.small{font-size:13px;color:var(--ink2);line-height:1.6}
+.note{font-size:13px;color:var(--ink2)}
+/* goal */
+.shieldcard{display:flex;align-items:center;gap:18px;padding:18px 24px;border-radius:14px;border:2px solid var(--rule);background:#fff;opacity:.3;transition:all .5s}
+.shieldcard.on{opacity:1;border-color:var(--ok);background:#E7F6F1}
+.shieldcard .ico{width:54px;height:54px;color:var(--okT)}
+.shieldcard b{font-size:22px}
+/* summary */
+.pt{display:flex;flex-direction:column;gap:12px;padding:22px 22px}
+.pt .num{font-family:var(--mono);font-size:34px;font-weight:700;color:var(--safe)}
+.pt .ico{width:46px;height:46px;color:var(--safe)}
+.pt h3{font-size:20px;font-weight:900;line-height:1.45}
+.pt p{font-size:14.5px;color:var(--ink2);line-height:1.75}
+.chipflow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chipflow span{font-size:13px;font-weight:700;padding:4px 10px;border-radius:30px;background:#EAF4FF;color:var(--safe)}
+.chipflow i{font-style:normal;color:var(--muted);font-size:12px}
+/* funnel */
+.flow.f7 .fs{min-height:150px;font-size:14px;padding:10px 6px}
+.flow.f7 .fs .st{font-size:16px;font-weight:900;margin-bottom:4px}
+.flow.f7 .fs .tl{font-size:12.5px;font-weight:500;color:var(--ink2);line-height:1.45}
+.flow.f7 .fa{width:16px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(7,1fr);gap:16px;margin-top:10px}
+.kpi{font-size:12.5px;line-height:1.5;color:var(--ink2);background:var(--paper);border-radius:10px;padding:8px 10px;border-top:3px solid var(--rule);opacity:.3;transition:all .45s}
+.kpi.on{opacity:1;border-top-color:var(--c,var(--safe));color:var(--ink)}
+.kpi b{display:block;font-size:11px;color:var(--muted);letter-spacing:.06em}
+.kpis.blue .kpi.on{--c:var(--b1)}
+.fs.after{--c:#40B69A}
+/* tools */
+.tool{display:flex;flex-direction:column;gap:8px;padding:16px 18px}
+.tool .t3{margin-bottom:0}
+.tool .ico{width:30px;height:30px;color:var(--safe)}
+.tool .what{font-size:14px;line-height:1.65}
+.tool .pt2{font-size:13px;color:var(--ink2);line-height:1.6;border-top:1px dashed var(--rule);padding-top:8px}
+/* line accounts */
+.acct .node{transition:opacity .5s}
+.acct .s2only,.acct .s3only{opacity:0;transition:opacity .5s}
+.slide.s1 .acct .s1only{opacity:1}
+.slide.s2 .acct .s2only{opacity:1}
+.slide.s3 .acct .s3only{opacity:1}
+.acct .s1only{opacity:.15;transition:opacity .5s}
+.acct .cross{transform-origin:330px 120px;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.6,1) .2s}
+.slide.s2 .acct .cross{transform:scale(1)}
+.slide.s3 .acct .s2only{opacity:.25}
+.ftab{display:grid;grid-template-columns:130px 1fr;font-size:13px;line-height:1.5}
+.ftab div{padding:5px 0;border-bottom:1px solid var(--rule)}
+.ftab div:nth-child(odd){font-weight:900;color:var(--safe)}
+.vs2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs2 .card{padding:12px 14px}
+.vs2 b{font-size:16px}
+.vs2 p{font-size:13px;color:var(--ink2);line-height:1.6;margin-top:4px}
+/* ban */
+.bans{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ban{display:flex;flex-direction:column;gap:6px;padding:14px 16px;transition:all .4s;position:relative}
+.ban h4{font-size:16px;font-weight:900;line-height:1.4;padding-right:30px}
+.ban p{font-size:13px;color:var(--ink2);line-height:1.6}
+.ban .box{position:absolute;right:12px;top:12px;width:26px;height:26px;border-radius:7px;border:2px solid var(--rule);display:flex;align-items:center;justify-content:center;color:transparent;font-size:15px;transition:all .3s}
+.ban.on{border-color:var(--ok);background:#F2FBF8}
+.ban.on .box{border-color:var(--ok);background:var(--ok);color:#fff}
+.ban .why{font-size:12.5px;color:var(--okT);font-weight:700}
+.bmeter{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:14px 16px;background:linear-gradient(90deg,#EAF4FF,#FFF3E3)}
+.bmeter .mt{height:12px;border-radius:6px;background:#fff;overflow:hidden}
+.bmeter .mt i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2B5FA8,#65CCFE,#40B69A);transition:width .4s}
+.slide.s1 .bmeter .mt i{width:14%}.slide.s2 .bmeter .mt i{width:28%}.slide.s3 .bmeter .mt i{width:43%}.slide.s4 .bmeter .mt i{width:57%}.slide.s5 .bmeter .mt i{width:71%}.slide.s6 .bmeter .mt i{width:86%}.slide.s7 .bmeter .mt i{width:100%}
+.bmeter b{font-size:18px}
+.bmeter .big{font-family:var(--mono);font-size:30px;font-weight:700;color:var(--safe)}
+/* legal */
+.laws{display:flex;flex-direction:column;gap:10px}
+.law{display:grid;grid-template-columns:40px 230px 1fr 270px;gap:16px;align-items:center;padding:12px 18px}
+.law .ico{width:34px;height:34px;color:var(--safe)}
+.law h4{font-size:16px;font-weight:900;line-height:1.4}
+.law p{font-size:13.5px;line-height:1.6}
+.law .why{color:var(--ink2);font-size:13px}
+.law.top{border:2px solid var(--warn);background:#FFF5EC}
+.law.top .ico{color:var(--warnT)}
+/* cases */
+.case{display:flex;flex-direction:column;gap:12px;padding:18px 20px}
+.case h3{font-size:20px;font-weight:900;display:flex;align-items:center;gap:10px}
+.case .take{font-size:14px;line-height:1.7;background:#EAF4FF;border-radius:10px;padding:10px 14px}
+.case .take b{color:var(--safe)}
+.diff{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.diff .card{font-size:14px;line-height:1.65;padding:14px 16px;border-top:4px solid var(--warn)}
+.diff .card b{color:var(--warnT)}
+/* timeline */
+.gantt{position:relative}
+.grow{display:grid;grid-template-columns:240px 1fr;align-items:center;height:52px}
+.grow .lb{font-size:15px;font-weight:900}
+.grow .lb small{display:block;font-size:12px;font-weight:500;color:var(--ink2)}
+.gtrack{position:relative;height:36px;background:repeating-linear-gradient(90deg,#F2F5F9 0,#F2F5F9 calc(100%/7 - 2px),#fff calc(100%/7 - 2px),#fff calc(100%/7))}
+.gbar{position:absolute;top:4px;height:28px;border-radius:7px;color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;padding:0 10px;white-space:nowrap;transform:scaleX(0);transform-origin:left;transition:transform .55s ease}
+.gbar.on{transform:none}
+.ghead{display:grid;grid-template-columns:240px 1fr;margin-bottom:4px}
+.ghead .wk{display:grid;grid-template-columns:repeat(7,1fr)}
+.ghead .wk span{font-family:var(--mono);font-size:12.5px;color:var(--muted);padding-left:6px}
+.mstones{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.ms{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.ms .d{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--safe);white-space:nowrap}
+.ms p{font-size:14px;font-weight:700;line-height:1.5}
+.ms.go{background:#0F1B2D;color:#fff;border-color:#0F1B2D}
+.ms.go .d{color:var(--sky)}
+.ms.msdl{border:2px solid var(--warn);background:#FFF5EC}
+.ms.msdl .d{color:var(--warnT)}
+/* phase lists */
+.ph{display:flex;flex-direction:column;gap:6px;padding:16px 18px}
+.ph .phh{display:flex;align-items:baseline;gap:10px;margin-bottom:6px;padding-bottom:8px;border-bottom:3px solid var(--c,var(--safe))}
+.ph .phh b{font-size:19px;font-weight:900}
+.ph .phh span{font-family:var(--mono);font-size:13px;color:var(--ink2)}
+.tk{display:grid;grid-template-columns:38px 1fr;gap:8px;padding:5px 0;border-bottom:1px solid #EEF2F7;font-size:14px;line-height:1.55}
+.tk .no{font-family:var(--mono);font-size:12.5px;color:var(--muted);padding-top:2px}
+.tk .p{display:block;font-size:12.5px;color:var(--ink2)}
+.tk.key{background:#FFF5EC;border-radius:6px;padding:5px 6px;margin:0 -6px}
+.tk.key b{color:var(--warnT)}
+/* december calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .dw{font-size:12.5px;font-weight:700;color:var(--ink2);text-align:center}
+.cal .dw.sat{color:#2B5FA8}.cal .dw.sun{color:#B5500F}
+.day{min-height:112px;background:#fff;border:1px solid var(--rule);border-radius:9px;padding:6px 8px;display:flex;flex-direction:column;gap:4px;transition:all .4s}
+.day .dt{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--muted)}
+.day .ev{font-size:12px;line-height:1.45;display:flex;gap:4px;align-items:flex-start;opacity:.25;transition:opacity .4s}
+.day .ev .ico{width:14px;height:14px;flex:none;margin-top:2px;stroke-width:4}
+.day .ev.ig .ico{color:#2B5FA8}.day .ev.ln .ico{color:#2E9A7F}
+.day.on{border-color:var(--safe);box-shadow:0 6px 18px -10px var(--safe)}
+.day.on .ev{opacity:1}
+.day.go.on{border:2px solid var(--warn);background:#FFF5EC}
+.day.go .dt{color:var(--warnT)}
+.wkbar{grid-column:1 / -1;display:flex;gap:12px;align-items:center;font-size:13px;padding:8px 12px;border-radius:9px;background:var(--paper);border:1px dashed var(--rule);opacity:.3;transition:all .4s}
+.wkbar.on{opacity:1;border-style:solid;border-color:var(--safe)}
+.wkbar .mono{font-weight:700;color:var(--safe)}
+.legend{display:flex;gap:18px;font-size:12.5px;color:var(--ink2);align-items:center}
+.legend span{display:flex;gap:5px;align-items:center}
+.legend .ico{width:14px;height:14px;stroke-width:4}
+/* decide */
+.dls{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:16px}
+.dl{display:flex;flex-direction:column;gap:10px;padding:18px 18px;opacity:.3;transform:translateY(8px);transition:all .5s}
+.dl.on{opacity:1;transform:none}
+.dl .when{display:flex;align-items:baseline;justify-content:space-between}
+.dl .when b{font-family:var(--mono);font-size:24px;color:var(--safe)}
+.dl .when span{font-size:13px;font-weight:700;color:var(--ink2)}
+.dl .it{display:flex;gap:10px;font-size:15px;font-weight:700;line-height:1.5;padding:8px 0;border-top:1px solid var(--rule)}
+.dl .it .n{font-family:var(--mono);color:var(--muted)}
+.dl.first{border:2px solid var(--warn);background:#FFF5EC}
+.dl.first .when b{color:var(--warnT)}
+.dl.first .it{font-size:17px}
+/* deliverables */
+.lad{display:flex;flex-direction:column;gap:7px}
+.ld{display:grid;grid-template-columns:42px 34px 200px 250px 1fr;gap:14px;align-items:center;padding:9px 16px}
+.ld .n{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--safe)}
+.ld .ico{width:28px;height:28px;color:var(--safe)}
+.ld h4{font-size:15px;font-weight:900}
+.ld .mk{font-size:14px;font-weight:700;color:var(--safe)}
+.ld p{font-size:13px;color:var(--ink2);line-height:1.55}
+/* appendix */
+.hd.memo{background:linear-gradient(100deg,#2B4A3F,#2E9A7F)!important}
+.ap{display:flex;flex-direction:column;gap:6px;padding:14px 18px}
+.ap h4{font-size:16px;font-weight:900;display:flex;gap:8px;align-items:center}
+.ap h4 .n{font-family:var(--mono);color:var(--okT)}
+.ap p{font-size:13.5px;color:var(--ink2);line-height:1.65}
+.ap .gs{font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:20px;background:#FFF1E6;color:var(--warnT)}
+.ap.match{background:#E7F6F1;border-color:#A9DCCB}
+/* notes */
+#notes table{border-collapse:collapse;margin:6px 0 10px;font-size:14px;line-height:1.6}
+#notes th,#notes td{border:1px solid var(--rule);padding:4px 8px;vertical-align:top;text-align:left}
+#notes th{background:#EAF4FF}
+#notes pre{font-family:var(--font);font-size:14px;line-height:1.7;background:var(--paper);padding:8px 12px;border-radius:8px;white-space:pre-wrap}
+#notes blockquote{border-left:4px solid var(--sky);padding-left:10px;margin:6px 0}
+#notes h5{font-size:15px;margin:10px 0 4px}
+/* mobile for this deck */
+.mobile .flow.f7 .fs .tl{display:inline}
+.mobile .kpis,.mobile .bans,.mobile .diff,.mobile .dls,.mobile .mstones,.mobile .vs2{grid-template-columns:1fr}
+.mobile .kpis{display:none}
+.mobile .law{grid-template-columns:30px 1fr;gap:8px}
+.mobile .law .why{grid-column:2}
+.mobile .law p{grid-column:2}
+.mobile .ld{grid-template-columns:30px 1fr;gap:6px 10px}
+.mobile .ld .ico{display:none}
+.mobile .ld h4,.mobile .ld .mk,.mobile .ld p{grid-column:2}
+.mobile .gantt{zoom:.36}
+.mobile .ghead,.mobile .grow{grid-template-columns:240px 1fr}
+.mobile .cal{grid-template-columns:1fr}
+.mobile .cal .dw,.mobile .day.empty{display:none}
+.mobile .day{min-height:0}
+.mobile .day .ev{font-size:13px!important}
+.mobile .acct{zoom:.55}
+.mobile .ftab{grid-template-columns:110px 1fr}
+.mobile .shieldcard b{font-size:17px}
+.mobile .pt h3{font-size:17px}
+.mobile .theme-photo .cover-text,.mobile.theme-photo .cover-text{width:auto}
+
+/* ===== size tuning after screenshot review ===== */
+.slide[data-n="goal"] .fs{font-size:21px;min-height:170px}
+.slide[data-n="goal"] .fs .ico{width:44px;height:44px}
+.shieldcard b{font-size:24px}.shieldcard .small{font-size:15px}
+.pt{gap:16px;padding:26px 24px}.pt h3{font-size:24px}.pt p{font-size:17px;line-height:1.85}
+.pt .chipflow span{font-size:15px}
+.tool{gap:12px;padding:22px 22px}.tool .t3{font-size:20px}.tool .what{font-size:16px;line-height:1.75}.tool .pt2{font-size:14.5px;line-height:1.7}
+.case{gap:16px;padding:24px 24px}.case h3{font-size:22px}.case .chipflow span{font-size:15px}.case .take{font-size:16px;line-height:1.8}
+.diff .card{font-size:16px;line-height:1.75;padding:18px 20px}
+.tk{font-size:15px;padding:7px 0}.tk .p{font-size:13.5px}
+.slide[data-n="ph45"] .tk{font-size:16.5px;padding:12px 0}.slide[data-n="ph45"] .tk .p{font-size:14.5px}
+.day{min-height:150px;padding:8px 10px}.day .ev{font-size:13.5px}.day .dt{font-size:14px}.wkbar{font-size:15px;padding:12px 14px}
+.slide[data-n="decide"] .quote{font-size:17px}
+.dl{padding:24px 24px;gap:14px}.dl .it{font-size:18px;padding:12px 0}.dl.first .it{font-size:20px}.dl .when b{font-size:28px}
+.ld{padding:14px 18px}.ld h4{font-size:17px}.ld .mk{font-size:15.5px}.ld p{font-size:14.5px}.lad{gap:10px}
+.ap{gap:10px;padding:22px 22px}.ap h4{font-size:19px}.ap p{font-size:16px;line-height:1.8}
+.law p{font-size:14.5px}.law .why{font-size:13.5px}.law h4{font-size:17px}
+.mobile .slide[data-n="goal"] .fs{font-size:16px;min-height:0}
+.mobile .pt h3,.mobile .case h3,.mobile .ap h4{font-size:18px}
+.mobile .dl .it,.mobile .dl.first .it{font-size:16px}
+.mobile .day{min-height:0}
+.mobile .flow.f7 .fs{min-height:0}
+.mobile .gantt{zoom:.42}
+/* ===== shared parts for Silua strategy decks ===== */
+.rv{opacity:.18;transform:translateY(6px);transition:opacity .45s ease,transform .45s ease}
+.rv.on{opacity:1;transform:none}
+.tb{width:100%;border-collapse:separate;border-spacing:0;font-size:16px;line-height:1.55}
+.tb th{background:var(--navy);color:#fff;font-weight:700;text-align:left;padding:10px 14px;font-size:14.5px}
+.tb th:first-child{border-radius:10px 0 0 0}.tb th:last-child{border-radius:0 10px 0 0}
+.tb td{padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top;background:#fff}
+.tb td:first-child{font-weight:900;white-space:nowrap}
+.tb tr.rv td{transition:opacity .45s ease}
+.tb .old{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(138,154,176,.6)}
+.tb .arrow{color:var(--safe);font-weight:900;padding:0 6px}
+.ask{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:20px;background:#FFF1E6;color:var(--warnT);white-space:nowrap}
+.prop{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:20px;background:#EAF4FF;color:var(--safe);white-space:nowrap}
+.callout{display:flex;gap:14px;align-items:flex-start;border-radius:12px;padding:14px 18px;font-size:15.5px;line-height:1.7;background:#FFF5EC;border:1.5px solid #F6C9A8}
+.callout .ico{width:26px;height:26px;color:var(--warnT);margin-top:2px}
+.callout.blue{background:#EAF4FF;border-color:#BFD9F5}.callout.blue .ico{color:var(--safe)}
+.bigpt{display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:center;padding:22px 26px;border-radius:16px;background:#fff;border:1.5px solid var(--rule)}
+.bigpt .no{font-family:var(--mono);font-size:40px;font-weight:700;color:var(--safe)}
+.bigpt h3{font-size:24px;font-weight:900;line-height:1.45}
+.bigpt p{font-size:16px;color:var(--ink2);line-height:1.7;margin-top:4px}
+.bigpt.on{border-color:var(--safe);box-shadow:0 10px 28px -16px var(--safe)}
+.bigpt.key{border:2px solid var(--warn);background:#FFF8F1}.bigpt.key .no{color:var(--warnT)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.mx{position:relative;width:520px;height:440px;margin-top:26px}
+.mx .q{position:absolute;width:250px;height:205px;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;color:var(--ink2)}
+.mx .q1{left:262px;top:0;background:#FFF1E6;color:var(--warnT)}.mx .q2{left:0;top:0;background:#F2F5F9}
+.mx .q3{left:262px;top:215px;background:#EAF4FF;color:var(--safe)}.mx .q4{left:0;top:215px;background:#F7F9FC}
+.mx .ax{position:absolute;font-size:13px;font-weight:700;color:var(--ink2)}
+.mx .dot{position:absolute;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:900;color:var(--ink);opacity:0;transform:scale(.6);transition:all .45s cubic-bezier(.3,1.5,.6,1)}
+.mx .dot.on{opacity:1;transform:none}
+.mx .dot i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--safe);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:16px;flex:none}
+.mx .dot.hot i{background:var(--warn)}
+.olist{display:flex;flex-direction:column;gap:9px}
+.oi{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:11px 14px;border-radius:12px;background:#fff;border:1.5px solid var(--rule);opacity:.25;transition:all .45s}
+.oi.on{opacity:1;border-color:var(--safe)}
+.oi .n{width:30px;height:30px;border-radius:50%;background:var(--safe);color:#fff;font-family:var(--mono);font-weight:700;display:flex;align-items:center;justify-content:center}
+.oi.hot .n{background:var(--warn)}
+.oi b{font-size:16px}.oi p{font-size:13.5px;color:var(--ink2);line-height:1.6;margin-top:2px}
+.tl{position:relative;padding-left:26px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;background:var(--rule);border-radius:2px}
+.tli{position:relative;display:grid;grid-template-columns:72px 170px 1fr;gap:12px;padding:6px 0;font-size:14.5px;line-height:1.55;opacity:.25;transition:opacity .4s}
+.tli.on{opacity:1}
+.tli::before{content:"";position:absolute;left:-23px;top:11px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--rule);transition:all .4s}
+.tli.on::before{border-color:var(--safe);background:var(--safe)}
+.tli .d{font-family:var(--mono);font-weight:700;color:var(--safe)}
+.tli .m{font-weight:900}
+.chk{display:flex;flex-direction:column;gap:10px}
+.ck{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center;padding:12px 16px;border-radius:12px;background:#fff;border:1.5px solid var(--rule);font-size:16px;line-height:1.55}
+.ck .bx{width:24px;height:24px;border-radius:6px;border:2px solid var(--rule)}
+.ck .who{font-size:13px;font-weight:700;color:var(--ink2)}
+.opt{display:flex;flex-direction:column;gap:10px;padding:20px 22px;opacity:.3;transform:translateY(8px);transition:all .45s}
+.opt.on{opacity:1;transform:none}
+.opt h3{font-size:21px;font-weight:900;display:flex;align-items:center;gap:10px}
+.opt .lb{font-family:var(--mono);font-size:26px;color:var(--safe)}
+.opt .pro,.opt .con{font-size:15px;line-height:1.65;padding:8px 12px;border-radius:10px}
+.opt .pro{background:#E7F6F1}.opt .con{background:#FFF5EC}
+.opt.best{border:2px solid var(--safe);box-shadow:0 12px 30px -18px var(--safe)}
+.opt .badge{margin-left:auto;font-size:12.5px;padding:3px 10px;border-radius:20px;background:var(--safe);color:#fff;font-weight:700}
+.mobile .tb{font-size:14px}.mobile .tb td:first-child{white-space:normal}
+.mobile .tb th,.mobile .tb td{padding:8px 9px}
+.mobile .bigpt{grid-template-columns:44px 1fr;padding:14px}.mobile .bigpt .no{font-size:28px}.mobile .bigpt h3{font-size:18px}
+.mobile .mx{zoom:.66;margin:0 auto}
+.mobile .tli{grid-template-columns:60px 1fr;font-size:14px}.mobile .tli .x{grid-column:2}
+.mobile .ck{grid-template-columns:24px 1fr;font-size:15px}.mobile .ck .who{grid-column:2}
+.mobile .opt h3{font-size:18px}
+.mobile .rv,.mobile .oi,.mobile .opt,.mobile .tli{opacity:1;transform:none}
+.mobile .mx .dot{opacity:1;transform:none}
+.slide .tb{font-size:17px}.slide .tb td{padding:13px 14px}.slide .tb th{font-size:15px;padding:11px 14px}
+.mobile .slide .tb{font-size:14px}.mobile .slide .tb td{padding:8px 9px}
+/* mobile: table rows become cards */
+.mobile .slide .tb,.mobile .slide .tb tbody,.mobile .slide .tb tr,.mobile .slide .tb td{display:block;width:auto}
+.mobile .slide .tb tr:first-child:has(th){display:none}
+.mobile .slide .tb tr{border:1.5px solid var(--rule);border-radius:12px;margin-bottom:10px;overflow:hidden;background:#fff}
+.mobile .slide .tb td{border-bottom:none;padding:4px 12px}
+.mobile .slide .tb td:first-child{background:#F2F5F9;padding:8px 12px;font-size:15px}
+.mobile .slide .tb td:not(:first-child)::before{content:attr(data-l);display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
+.mobile .slide .tb td:last-child{padding-bottom:10px}
+.gb{fill:#D8DFE8;transition:fill .4s}
+.slide.s1 .gb{fill:#65CCFE}
+.cyc,.sell{opacity:0;transition:opacity .5s}
+.slide.s2 .sell{opacity:1}
+.slide.s3 .cyc{opacity:1}
+.pipe{stroke-dashoffset:0;transition:stroke-dashoffset .6s}
+.slide.s1 .pipe{stroke-dashoffset:1170}
+.slide.s2 .pipe{stroke-dashoffset:1170}
+.x1,.x2{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.3);transition:all .45s cubic-bezier(.3,1.6,.6,1)}
+.slide.s1 .x1{opacity:1;transform:none}
+.slide.s2 .x2{opacity:1;transform:none}
+.slide.s1 .n1 rect{stroke:#F88039;stroke-width:3}
+.slide.s2 .n2 rect{stroke:#F88039;stroke-width:3}
+.k1,.k2,.k3,.k1l,.k2l,.k3l{opacity:.15;transition:opacity .45s}
+.slide.s1 .k1,.slide.s1 .k1l{opacity:1}
+.slide.s2 .k2,.slide.s2 .k2l{opacity:1}
+.slide.s3 .k3,.slide.s3 .k3l{opacity:1}
+.mobile .slide[data-n="decide"] .body{display:flex!important}
+.mobile .slide[data-n="tobe"] .body{display:flex!important}
+.mobile .slide[data-n="bottleneck"] svg,.mobile .slide[data-n="kpi"] svg{width:100%!important}
+.mobile .gb{fill:#65CCFE}.mobile .cyc,.mobile .sell,.mobile .x1,.mobile .x2,.mobile .k1,.mobile .k2,.mobile .k3,.mobile .k1l,.mobile .k2l,.mobile .k3l{opacity:1;transform:none}
+
+
+/* ===== 志縁AI deck ===== */
+.seven{display:flex;flex-direction:column;gap:6px;padding:14px 16px}
+.seven b{font-size:16.5px;line-height:1.4}
+.seven .tag{align-self:flex-start}
+.seven p{font-size:13.5px;color:var(--ink2);line-height:1.55}
+.goalcard{background:#0F1B2D;border-color:#0F1B2D;color:#fff}
+.goalcard b{color:var(--sky)}.goalcard p{color:#DDE6F2}
+.fs small{display:block;font-size:13px;font-weight:500;color:var(--ink2);margin-top:4px;line-height:1.5}
+.qs{margin-left:1.4em;font-size:16px;font-weight:700;line-height:1.85}
+.ok3{font-size:22px;font-weight:900;color:var(--okT)}
+.ng3{font-size:22px;font-weight:900;color:var(--warnT)}
+.slide .q1t{font-size:15px}.slide .q1t td{padding:8px 12px}.slide .q1t td:nth-child(2){text-align:center}
+.slide .q1t td:last-child{font-size:14px;color:var(--ink2)}
+.opt .what{font-size:15.5px;line-height:1.7;color:var(--ink)}
+.slide .cmp{font-size:14.5px}.slide .cmp td{padding:9px 12px;font-weight:500}
+.slide .cmp td:first-child{font-weight:900}
+.cmp th.best{background:var(--safe)}
+.cmp td.best{background:#EEF6FF}
+.sc{display:flex;gap:4px;margin-bottom:4px}
+.sc i{width:13px;height:13px;border-radius:50%;background:#D8DFE8;display:block}
+.sc i.f{background:var(--safe)}
+.cost{display:flex;flex-direction:column;gap:4px;padding:16px 18px}
+.cost b{font-size:28px;color:var(--ink)}
+.cost p{font-size:13.5px;color:var(--ink2)}
+.cost.main{border:2px solid var(--safe);background:#EEF6FF}.cost.main b{color:var(--safe)}
+.flow.f5 .fs{min-height:178px}
+.who2{margin-top:8px;font-size:12px;font-weight:700;padding:2px 10px;border-radius:20px;background:#FFF6D6;color:#8A6A00}
+.who2.auto{background:#EAF4FF;color:var(--safe)}
+.rec .callout{font-size:14.5px}
+.pc{background:var(--paper);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.6}
+.pc b{font-size:16px}
+.pc dl{display:grid;grid-template-columns:84px 1fr;gap:4px 8px;margin-top:6px}
+.pc dt{font-size:12.5px;font-weight:700;color:var(--ink2)}
+.pc dd{font-size:14px}
+.pc.letter{font-size:15px;line-height:1.8}
+.pair{display:flex;align-items:center;justify-content:center;gap:12px}
+.pair span{background:var(--paper);border-radius:10px;padding:8px 14px;font-weight:900;font-size:16px;text-align:center}
+.pair small{display:block;font-size:12px;font-weight:500;color:var(--ink2)}
+.pair i{font-style:normal;font-size:22px;color:var(--warnT);font-weight:900}
+.why3 p{font-size:14px;line-height:1.6;padding:5px 0;border-bottom:1px solid var(--rule)}
+.why3 b{display:inline-block;width:64px;color:var(--safe)}
+.phases .opt{gap:8px;padding:18px}
+.when2{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--safe)}
+.phases h3{font-size:20px}
+.gate{font-size:13.5px;line-height:1.55;background:#FFF6D6;border-radius:8px;padding:8px 10px;margin-top:auto}
+.week{padding:14px 18px}
+.week p{font-size:15.5px;font-weight:700;line-height:1.6;display:flex;gap:10px}
+.week .mono{color:var(--safe);font-size:20px}
+.ck small{font-size:13.5px;color:var(--ink2);font-weight:500}
+.slide .src{font-size:14px}.slide .src td{padding:8px 12px}
+.slide .src td:last-child{font-size:13px;color:var(--ink2)}
+.srcl{margin:8px 0 0 1.2em;font-size:13.5px;line-height:1.8}
+.mobile .arch{width:100%!important;height:auto!important}
+.mobile .phases{grid-template-columns:1fr}
+.mobile .flow.f5 .fs{min-height:0}
+.mobile .slide[data-n="goal"] .g4{grid-template-columns:1fr 1fr}
+.mobile .slide[data-n="q1"] .body,.mobile .slide[data-n="compare"] .g2,.mobile .slide[data-n="now"] .g2,.mobile .slide[data-n="source"] .body{display:flex!important;flex-direction:column}
+.mobile .week .g3{grid-template-columns:1fr}
+.mobile .who2{margin-top:0;margin-left:auto}
+/* size tuning after screenshot review */
+.slide .q1t th:nth-child(2){width:120px;text-align:center}
+.slide .q1t td{padding:10px 12px}
+.slide .src td:nth-child(2){white-space:nowrap}
+.slide[data-n="q2"] .opt .what{font-size:17px;line-height:1.85}.slide[data-n="q2"] .opt h3{font-size:24px}.slide[data-n="q2"] .opt{padding:26px 24px;gap:14px}
+.slide[data-n="q2"] .opt .pro{font-size:16px}
+.flow.f5 .fs{min-height:230px;font-size:18px}.flow.f5 .fs small{font-size:14px}
+.slide[data-n="flow"] .rec .callout{font-size:16px;padding:18px 20px}
+.slide[data-n="output"] .opt{padding:22px;gap:14px}
+.slide[data-n="output"] .pc{font-size:15.5px}.slide[data-n="output"] .pc dd{font-size:15.5px}.slide[data-n="output"] .pc dt{font-size:13.5px}
+.slide[data-n="output"] .pc.letter{font-size:17px;line-height:1.9}
+.slide[data-n="output"] .why3 p{font-size:15.5px;padding:8px 0}.slide[data-n="output"] .pair span{font-size:18px;padding:12px 18px}
+.slide[data-n="output"] .small{font-size:14px}
+.slide[data-n="q4"] .bigpt{padding:28px 30px}
+.slide[data-n="extra"] .opt{padding:26px 24px;gap:14px}.slide[data-n="extra"] .opt h3{font-size:21px}
+.slide[data-n="extra"] .opt .what{font-size:16.5px;line-height:1.8}.slide[data-n="extra"] .opt .pro{font-size:16px}
+.slide[data-n="extra"] .note{font-size:14.5px;line-height:1.7}
+.slide[data-n="plan"] .phases .opt{padding:24px 20px;gap:12px;min-height:250px}.slide[data-n="plan"] .phases h3{font-size:24px}
+.slide[data-n="plan"] .opt .what{font-size:16.5px}.slide[data-n="plan"] .gate{font-size:15px;padding:10px 12px}
+.slide[data-n="plan"] .week{padding:20px 22px}.slide[data-n="plan"] .week p{font-size:17px}
+.slide[data-n="ask"] .ck{padding:16px 20px;font-size:18px}.slide[data-n="ask"] .ck small{font-size:15px}.slide[data-n="ask"] .ck .who{font-size:14px}
+.slide[data-n="ask"] .callout{font-size:16px}
+.slide[data-n="source"] .src td{padding:11px 12px}.slide[data-n="source"] .srcl{font-size:15px}.slide[data-n="source"] .note{font-size:14.5px}
+.slide[data-n="q1"] .card .small{font-size:16px!important;line-height:1.75}
+.slide[data-n="q3"] .cost{padding:22px 20px}.slide[data-n="q3"] .cost p{font-size:15px}.slide[data-n="q3"] .note{font-size:14.5px}
+.slide[data-n="now"] .fs{min-height:160px;font-size:19px}.slide[data-n="now"] .callout{font-size:17px}.slide[data-n="now"] .qs{font-size:17.5px}
+.slide[data-n="goal"] .seven{padding:18px}.slide[data-n="goal"] .seven b{font-size:18px}.slide[data-n="goal"] .seven p{font-size:14.5px}
+.slide[data-n="compare"] .cmp td{padding:11px 12px}
+.mobile .slide[data-n] .opt,.mobile .slide[data-n] .fs{min-height:0!important}
+.mobile .fs{opacity:1;transform:none;flex-wrap:wrap;font-size:16px!important}
+.mobile .fs small{flex-basis:100%;margin-top:0;padding-left:98px;font-size:13px!important}
+.mobile .fs .who2{margin-left:auto}
+</style>
+</head>
+<body class="theme-photo">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-insta" viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="14"/><circle cx="32" cy="32" r="11"/><circle cx="46" cy="18" r="2" fill="currentColor"/></symbol>
+<symbol id="i-dm" viewBox="0 0 64 64"><path d="M6 30 58 8 42 58 30 36z"/><path d="M30 36 58 8"/></symbol>
+<symbol id="i-line" viewBox="0 0 64 64"><path d="M32 8C17 8 6 17 6 29c0 10 8 18 19 20l-2 9 12-8c14-1 23-10 23-21C58 17 47 8 32 8z"/><circle cx="21" cy="29" r="2.5" fill="currentColor"/><circle cx="32" cy="29" r="2.5" fill="currentColor"/><circle cx="43" cy="29" r="2.5" fill="currentColor"/></symbol>
+<symbol id="i-step" viewBox="0 0 64 64"><path d="M8 52h14V40h14V28h14V14h8"/><path d="M48 8l8 6-8 6"/></symbol>
+<symbol id="i-cart" viewBox="0 0 64 64"><path d="M4 12h8l7 28h28l7-20H15"/><circle cx="23" cy="50" r="4"/><circle cx="43" cy="50" r="4"/></symbol>
+<symbol id="i-repeat" viewBox="0 0 64 64"><path d="M12 30a20 20 0 0 1 34-14l6 6"/><path d="M52 10v12H40"/><path d="M52 34a20 20 0 0 1-34 14l-6-6"/><path d="M12 54V42h12"/></symbol>
+<symbol id="i-mail" viewBox="0 0 64 64"><rect x="6" y="14" width="52" height="38" rx="5"/><path d="M8 18l24 18 24-18"/></symbol>
+<symbol id="i-shield" viewBox="0 0 64 64"><path d="M32 4 54 12v16c0 14-9 25-22 32C19 53 10 42 10 28V12z"/><path d="M22 32l7 7 14-14"/></symbol>
+<symbol id="i-users" viewBox="0 0 64 64"><circle cx="22" cy="20" r="8"/><circle cx="44" cy="22" r="7"/><path d="M6 56c0-11 7-19 16-19s16 8 16 19"/><path d="M36 40c2-2 5-3 8-3 8 0 14 7 14 17"/></symbol>
+<symbol id="i-cal" viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="44" rx="5"/><path d="M8 24h48M20 6v12M44 6v12"/><path d="M18 34h8M30 34h8M42 34h4M18 44h8M30 44h8"/></symbol>
+<symbol id="i-check" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26"/><path d="M20 33l8 8 16-17"/></symbol>
+<symbol id="i-warning" viewBox="0 0 64 64"><path d="M32 6 60 56H4z"/><path d="M32 24v14"/><circle cx="32" cy="47" r="1.5" fill="currentColor"/></symbol>
+<symbol id="i-plug" viewBox="0 0 64 64"><path d="M22 6v14M42 6v14"/><path d="M14 20h36v10a18 18 0 0 1-36 0z"/><path d="M32 48v10"/></symbol>
+<symbol id="i-doc" viewBox="0 0 64 64"><path d="M14 6h26l10 10v42H14z"/><path d="M40 6v10h10M22 30h20M22 40h20M22 50h12"/></symbol>
+<symbol id="i-tag" viewBox="0 0 64 64"><path d="M6 32 32 6h24v24L30 56z"/><circle cx="44" cy="18" r="4"/></symbol>
+<symbol id="i-gift" viewBox="0 0 64 64"><rect x="8" y="24" width="48" height="12"/><path d="M12 36v20h40V36M32 24v32"/><path d="M32 24c-4-10-16-12-16-4s12 4 16 4c4 0 16 4 16-4s-12-6-16 4z"/></symbol>
+<symbol id="i-video" viewBox="0 0 64 64"><rect x="6" y="16" width="38" height="32" rx="5"/><path d="M44 28l14-8v24l-14-8z"/></symbol>
+<symbol id="i-chart" viewBox="0 0 64 64"><path d="M8 6v50h50"/><path d="M14 44l10-10 8 6 10-14 10-10"/><path d="M42 16h10v10"/></symbol>
+<symbol id="i-box" viewBox="0 0 64 64"><path d="M32 6 56 18v28L32 58 8 46V18z"/><path d="M8 18l24 12 24-12M32 30v28"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 64 64"><path d="M36 4 12 36h18l-4 24 24-32H32z"/></symbol>
+<symbol id="i-scale" viewBox="0 0 64 64"><path d="M32 8v48M18 56h28M10 18h44"/><path d="M10 18l-7 16h14zM54 18l-7 16h14z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 64 64"><path d="M8 12h48v32H28L16 54V44H8z"/><path d="M18 24h28M18 32h18"/></symbol>
+<symbol id="i-flag" viewBox="0 0 64 64"><path d="M14 58V6"/><path d="M14 8h34l-8 10 8 10H14"/></symbol>
+<symbol id="i-pen" viewBox="0 0 64 64"><path d="M44 8l12 12L22 54H10V42z"/><path d="M38 14l12 12"/></symbol>
+<symbol id="i-search" viewBox="0 0 64 64"><circle cx="27" cy="27" r="17"/><path d="M40 40l18 18"/></symbol>
+<symbol id="i-save" viewBox="0 0 64 64"><path d="M10 8h36l8 8v40H10z"/><path d="M20 8v14h22V8M20 56V38h24v18"/></symbol>
+<symbol id="i-stop" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24"/><path d="M15 15l34 34"/></symbol>
+<symbol id="i-star" viewBox="0 0 64 64"><path d="M32 6l8 17 18 2-13 12 4 18-17-9-17 9 4-18L6 25l18-2z"/></symbol>
+<symbol id="i-store" viewBox="0 0 64 64"><path d="M6 24 12 8h40l6 16"/><path d="M6 24c0 5 4 8 9 8s9-3 9-8c0 5 4 8 8 8s8-3 8-8c0 5 4 8 9 8s9-3 9-8"/><path d="M10 32v24h44V32M26 56V42h12v14"/></symbol>
+</defs></svg>
+<div id="viewport"><div id="stage">
+<div id="progress"></div>
+<!-- ================= 表紙 ================= -->
+<section class="slide" data-n="title">
+  <div class="cover">
+    <div class="cover-text">
+      <div class="kicker fade d1">志縁AI ｜ 構成のご提案　2026年12月</div>
+      <h1 class="fade d2">出会いを、<br><span class="hl2">資産に変える仕組み</span></h1>
+      <p class="sub fade d3">蔵さんの4つのご相談に、ご相談と同じ順番でお答えします。<br>結論は「契約はClaude Max 1本、Notionは無料の画面に」です。</p>
+      <p class="who fade d4">対象：蔵さん（月に約100人と面談する経営者）<br>もとにした資料：志縁AI 構成提案書（第5版、2026年11月29日）<br><span class="ask">推測</span> 公式情報で確かめきれていない見積もり　<span class="prop">見立て</span> 当方の評価</p>
+    </div>
+    <svg class="cover-ill" viewBox="0 0 440 460" aria-label="面談から人物カード、つなぎ先の提案へ進むイメージ">
+      <rect width="440" height="460" rx="22" fill="#fff" opacity=".88"/>
+      <text x="28" y="44" font-size="15" font-weight="700" fill="#5A6B82" font-family="Noto Sans JP">面談1件が、紹介までつながる</text>
+      <g font-family="Noto Sans JP" font-weight="700">
+        <g transform="translate(36 76)"><rect width="168" height="74" rx="14" fill="#EAF4FF" stroke="#2B5FA8" stroke-width="2"/><use href="#i-video" x="14" y="21" width="32" height="32" fill="none" stroke="#2B5FA8" stroke-width="3"/><text x="56" y="34" font-size="13" fill="#2B5FA8">毎月100人</text><text x="56" y="56" font-size="18" fill="#16233A">面談</text></g>
+        <g transform="translate(236 76)"><rect width="168" height="74" rx="14" fill="#E7F6F1" stroke="#2E9A7F" stroke-width="2"/><use href="#i-doc" x="14" y="21" width="32" height="32" fill="none" stroke="#1F7A63" stroke-width="3"/><text x="56" y="34" font-size="13" fill="#1F7A63">自動で整理</text><text x="56" y="56" font-size="18" fill="#16233A">人物カード</text></g>
+        <path class="drawline" d="M204 113 L236 113 M320 150 C320 200 220 190 220 236" fill="none" stroke="#65CCFE" stroke-width="4"/>
+        <g transform="translate(110 238)"><rect width="220" height="70" rx="14" fill="#FFF1E6" stroke="#F88039" stroke-width="2"/><use href="#i-mail" x="16" y="19" width="32" height="32" fill="none" stroke="#B5500F" stroke-width="3"/><text x="60" y="32" font-size="13" fill="#B5500F">確認して送るだけ</text><text x="60" y="54" font-size="18" fill="#16233A">お礼文3通</text></g>
+        <path class="drawline" d="M220 308 L220 340" fill="none" stroke="#65CCFE" stroke-width="4"/>
+        <g transform="translate(90 342)"><rect width="260" height="86" rx="16" fill="#0F1B2D"/><use href="#i-users" x="18" y="24" width="38" height="38" fill="none" stroke="#65CCFE" stroke-width="3"/><text x="70" y="38" font-size="13" fill="#65CCFE">月に一度</text><text x="70" y="64" font-size="20" fill="#fff">つなぐべき2人</text></g>
+      </g>
+    </svg>
+    <div class="brandbar"></div>
+  </div>
+</section>
+
+<!-- ================= 受け止め①ゴール ================= -->
+<section class="slide" data-n="goal">
+  <header class="hd"><span class="chap">1. ご相談の受け止め</span><h2>目指すのは「誰と誰をつなぐか」をAIが提案する仕組み</h2></header>
+  <div class="body stack" style="gap:14px">
+    <div class="quote fade d1">年間1,200人以上の面談情報から、誰と誰をつなぐと価値が生まれるのかを、AIが提案してくれる仕組み</div>
+    <div class="label fade d2">7つのやりたいことと、今の到達点</div>
+    <div class="g4 fade d3" style="grid-template-columns:repeat(4,1fr);gap:12px">
+      <div class="card seven"><b>① 文字起こし・議事録</b><span class="tag g">Zoomは完了</span><p>対面もZoomで録り、同じ流れに乗せる</p></div>
+      <div class="card seven"><b>② 志・価値観・強みなどの抽出</b><span class="tag">これから</span><p>決まった項目に整理し人物カードに</p></div>
+      <div class="card seven"><b>③ お礼文・紹介文の自動生成</b><span class="tag">これから</span><p>本人・紹介者・第三者あての3通</p></div>
+      <div class="card seven"><b>④ 人物情報のデータベース化</b><span class="tag g">登録まで完了</span><p>人物・面談・紹介をつないで持つ</p></div>
+      <div class="card seven"><b>⑤ AIマッチング</b><span class="tag">これから</span><p>月に一度、つなぐべき2人と理由</p></div>
+      <div class="card seven"><b>⑥ 交流会の開催・参加者管理</b><span class="tag">これから</span><p>参加者を人物カードとつなぐ</p></div>
+      <div class="card seven"><b>⑦ 勉強会・コンサルの知識</b><span class="tag">これから</span><p>文書でためてClaudeに聞く</p></div>
+      <div class="card seven goalcard"><b>最終ゴール</b><p>①〜⑦がたまり、⑤のつなぎ先の提案が価値を生む</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 受け止め②現状と質問 ================= -->
+<section class="slide" data-n="now" data-steps="4">
+  <header class="hd"><span class="chap">1. ご相談の受け止め</span><h2>集めるところまでは、すでに完成しています</h2></header>
+  <div class="body stack" style="gap:16px">
+    <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><button class="btn" data-reset>リセット</button><span class="hint">→キーでも進みます</span></div>
+    <div class="flow">
+      <div class="fs" data-s="1" style="--c:var(--b1)"><span class="n">今の仕組み 1</span><svg class="ico"><use href="#i-video"/></svg>Zoom API<br><small>文字起こし全文を取得</small></div>
+      <div class="fa" data-s="2">▶</div>
+      <div class="fs" data-s="2" style="--c:var(--b2)"><span class="n">今の仕組み 2</span><svg class="ico"><use href="#i-plug"/></svg>Make<br><small>アプリ同士をつなぐ</small></div>
+      <div class="fa" data-s="3">▶</div>
+      <div class="fs" data-s="3" style="--c:var(--b3)"><span class="n">今の仕組み 3</span><svg class="ico"><use href="#i-save"/></svg>Google Drive<br><small>原本を保存</small></div>
+      <div class="fa" data-s="4">▶</div>
+      <div class="fs last" data-s="4" style="--c:var(--b3)"><span class="n">今の仕組み 4</span><svg class="ico"><use href="#i-doc"/></svg>Notion<br><small>面談記録として登録</small></div>
+    </div>
+    <div class="g2" style="grid-template-columns:1fr 1.25fr">
+      <div class="callout blue"><svg class="ico"><use href="#i-check"/></svg><div>文字起こし全文の取得、原本の保存、Notionへの登録まで成功。<br>残りは<b>「整理する」「つなぐ」</b>です。</div></div>
+      <div class="card"><div class="label" style="margin-bottom:6px">いただいた4つのご相談（この順番でお答えします）</div>
+        <ol class="qs"><li>Notion AIだけでどこまで実現できるか</li><li>Make、Claude Code、Notion AIをどう使い分けるか</li><li>極力シンプル・低コストで自動化する構成</li><li>他の経営者にも提供するなら、今からどう設計するか</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 結論 ================= -->
+<section class="slide" data-n="summary" data-steps="3">
+  <header class="hd"><span class="chap">2. 結論</span><h2>契約はClaude Max 1本。Makeは置き換え、Notionは無料の画面に</h2></header>
+  <div class="body stack">
+    <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><button class="btn" data-reset>リセット</button><span class="hint">理由は蔵さんの3つの基準で</span></div>
+    <div class="bigpt rv" data-s="1"><span class="no">01</span><div><h3>シンプル：道具は「Zoom・自動プログラム＋Claude・Notion」の3つだけ</h3><p>作るのも、直すのも、日々の相談もClaude。窓口が1つにまとまります。</p></div></div>
+    <div class="bigpt rv" data-s="2"><span class="no">02</span><div><h3>低コスト：月額の目安は約15,000円。Make・Notionは0円に</h3><p>Maxは、仕組みづくりと保守を利用上限を気にせず進めるため。最小にしたいならPro（約$20）でも同じ仕組みは動きます。</p></div></div>
+    <div class="bigpt key rv" data-s="3"><span class="no">03</span><div><h3>サービス化：データの本体を自分で持ち、画面は後から取り替えられる</h3><p>Notionに閉じ込めないので、他の経営者に提供するときに作り直さずに済みます。</p></div></div>
+  </div>
+</section>
+
+<!-- ================= Q1 Notion AI ================= -->
+<section class="slide" data-n="q1">
+  <header class="hd"><span class="chap">3. ご相談1　Notion AIだけでどこまでできるか</span><h2>多くはできる。ただし有料プランが要り、肝心のマッチングが弱い</h2></header>
+  <div class="body" style="display:grid;grid-template-columns:1.55fr 1fr;gap:20px">
+    <table class="tb q1t fade d1">
+      <tr><th>やりたいこと</th><th>Notion AIだけで</th><th>補足</th></tr>
+      <tr><td>① 文字起こし・議事録</td><td><span class="ok3">○</span></td><td>AI Meeting Notes（Business以上）。日本語の精度は<span class="ask">要確認</span></td></tr>
+      <tr><td>② 志・強みなどの抽出</td><td><span class="ok3">○</span></td><td>決まった項目への整理はできる</td></tr>
+      <tr><td>③ お礼文・紹介文</td><td><span class="ok3">○</span></td><td>下書きはできる。毎回の依頼が必要 <span class="ask">推測</span></td></tr>
+      <tr><td>④ データベース化</td><td><span class="ok3">○</span></td><td>Notionの得意分野</td></tr>
+      <tr><td>⑤ AIマッチング</td><td><span class="ng3">△</span></td><td>1,200人を比べてつなぎ先を出す処理は苦手</td></tr>
+      <tr><td>⑥ 交流会の管理</td><td><span class="ng3">△</span></td><td>表で管理はできる。引き合わせの提案は⑤に依存</td></tr>
+      <tr><td>⑦ 知識の蓄積・活用</td><td><span class="ok3">○</span></td><td>ためた文書に質問できる</td></tr>
+    </table>
+    <div class="stack fade d2" style="gap:14px">
+      <div class="card"><div class="t3"><svg class="ico" style="width:26px;height:26px;color:var(--warnT)"><use href="#i-warning"/></svg>費用</div><p class="small" style="font-size:15px">議事録とAIの自動実行は<b>Businessプラン（$20／人・月）以上</b>が必要です（2026年11月28日閲覧）。</p></div>
+      <div class="card"><div class="t3"><svg class="ico" style="width:26px;height:26px;color:var(--warnT)"><use href="#i-users"/></svg>弱いところ</div><p class="small" style="font-size:15px">最終ゴールの<b>⑤マッチング</b>は、1,200人分を横に並べて比べる処理。Notion AIの1回の質問では扱いきれない量です <span class="ask">推測</span>。</p></div>
+      <div class="callout blue" style="font-size:14.5px"><svg class="ico"><use href="#i-flag"/></svg><div>そこで今回は、費用を抑えるためNotion AIは使わず、Notionは無料の「見る画面」として残します。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Q2 使い分け ================= -->
+<section class="slide" data-n="q2" data-steps="3">
+  <header class="hd"><span class="chap">4. ご相談2　Make・Claude Code・Notion AIの使い分け</span><h2>作るのはClaude Code、考えるのはClaude、見るのはNotion</h2></header>
+  <div class="body stack" style="gap:18px">
+    <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><button class="btn" data-reset>リセット</button><span class="hint">役割を3つに分けます</span></div>
+    <div class="g3">
+      <div class="card opt" data-s="1"><h3><span class="lb">作る</span>Claude Code</h3><p class="what">Makeの役割（録画を取りに行く、AIに渡す、書き込む）を、自動プログラムとして作ります。直したいときも日本語で頼むだけ。</p><div class="pro">Makeの月額が不要に</div></div>
+      <div class="card opt" data-s="2"><h3><span class="lb">考える</span>Claude</h3><p class="what">要約、人物カードへの整理、お礼文3通、月1回のつなぎ先の提案。AIの処理はすべてここに集めます。</p><div class="pro">処理が1か所にまとまる</div></div>
+      <div class="card opt" data-s="3"><h3><span class="lb">見る</span>Notion（無料）</h3><p class="what">人物カードを見る、お礼文を確認する画面。Notion AIは使いません。データの本体はNotionの外にも残します。</p><div class="pro">今の画面を使い続けられる</div></div>
+    </div>
+    <div class="callout" style="font-size:15px"><svg class="ico"><use href="#i-plug"/></svg><div><b>Makeはやめる理由：</b>今の使い方は「Zoom→Drive→Notion」の1本の流れで、作り直しが小さく済みます（難易度2・移行コスト2／5段階、当方の見立て）。</div></div>
+  </div>
+</section>
+
+<!-- ================= 選択肢の比較 ================= -->
+<section class="slide" data-n="compare">
+  <header class="hd"><span class="chap">5. 選択肢の比較</span><h2>3つの案を、蔵さんの基準で比べました</h2></header>
+  <div class="body stack" style="gap:12px">
+    <table class="tb cmp fade d1">
+      <tr><th>蔵さんの基準</th><th>A. Notion AI中心</th><th>B. 今のMakeにClaudeを足す</th><th class="best">C. Claude Code中心（推奨）</th></tr>
+      <tr><td>シンプル（道具の少なさ）</td><td><span class="sc" data-v="3"></span>Zoom・Make・Drive・Notion</td><td><span class="sc" data-v="2"></span>今の4つ＋Claude</td><td class="best"><span class="sc" data-v="4"></span>Zoom・自動プログラム・Notion</td></tr>
+      <tr><td>低コスト（月額）</td><td><span class="sc" data-v="3"></span>Notion $20＋Makeの今の費用</td><td><span class="sc" data-v="4"></span>Makeの今の費用＋AI数百円</td><td class="best"><span class="sc" data-v="2"></span>Max 約15,000円（Proなら約3,000円）</td></tr>
+      <tr><td>⑤ 1,200人のマッチング</td><td><span class="sc" data-v="2"></span>量が多いと苦手</td><td><span class="sc" data-v="3"></span>月1回の比較はMakeでは組みにくい</td><td class="best"><span class="sc" data-v="4"></span>月1回まとめて比べる処理を作れる</td></tr>
+      <tr><td>将来のサービス化</td><td><span class="sc" data-v="2"></span>Notionの中に閉じる</td><td><span class="sc" data-v="3"></span>つなぐ先が増えるほど複雑</td><td class="best"><span class="sc" data-v="4"></span>データを自前で持ち、画面を替えられる</td></tr>
+      <tr><td>今あるものを活かす</td><td><span class="sc" data-v="3"></span>Notionを活かす</td><td><span class="sc" data-v="5"></span>そのまま使う</td><td class="best"><span class="sc" data-v="3"></span>Zoom・Drive・Notionは残す</td></tr>
+    </table>
+    <div class="g2" style="grid-template-columns:1.3fr 1fr">
+      <div class="callout" style="font-size:14.5px"><svg class="ico"><use href="#i-scale"/></svg><div><b>正直に言うと、月額だけならA・Bの方が安い</b>です。それでもCを薦めるのは、最終ゴールの⑤マッチングとサービス化に耐え、道具が一番少ないから。月額を下げたければCのままProにできます。</div></div>
+      <p class="note fade d2" style="align-self:center">●の数は5段階で、多いほど蔵さんの基準に合う（当方の見立て <span class="ask">推測</span>）。Makeの今の契約額は伺えていないため未確認です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Q3 構成と月額 ================= -->
+<section class="slide" data-n="q3">
+  <header class="hd"><span class="chap">6. ご相談3　シンプルで低コストな構成</span><h2>Zoom → 自動プログラム＋Claude → Notion の3つだけ</h2></header>
+  <div class="body stack" style="gap:18px">
+    <svg class="arch fade d1" viewBox="0 0 1168 170" width="1168" height="170" aria-label="Zoomから自動プログラムとClaudeを通ってNotionへ">
+      <g font-family="Noto Sans JP" font-weight="700">
+        <rect x="0" y="20" width="300" height="130" rx="16" fill="#EAF4FF" stroke="#2B5FA8" stroke-width="2"/>
+        <text x="24" y="54" font-size="14" fill="#2B5FA8">入口</text><text x="24" y="88" font-size="26" fill="#16233A">Zoom</text>
+        <text x="24" y="120" font-size="14" font-weight="500" fill="#5A6B82">自身の録画機能で音声と文字起こし</text>
+        <path class="drawline" d="M306 85 L420 85" stroke="#65CCFE" stroke-width="5" fill="none"/><path d="M412 75 L426 85 L412 95" fill="#65CCFE"/>
+        <rect x="432" y="0" width="330" height="170" rx="18" fill="#0F1B2D"/>
+        <text x="456" y="36" font-size="14" fill="#65CCFE">Claude Codeで作る</text><text x="456" y="74" font-size="25" fill="#fff">自動プログラム＋Claude</text>
+        <text x="456" y="108" font-size="14" font-weight="500" fill="#C8D4E3">文字起こしを取りに行き</text><text x="456" y="132" font-size="14" font-weight="500" fill="#C8D4E3">AIで整理して、書き込む</text>
+        <path class="drawline" d="M768 85 L862 85" stroke="#65CCFE" stroke-width="5" fill="none"/><path d="M854 75 L868 85 L854 95" fill="#65CCFE"/>
+        <rect x="874" y="20" width="294" height="130" rx="16" fill="#E7F6F1" stroke="#2E9A7F" stroke-width="2"/>
+        <text x="898" y="54" font-size="14" fill="#1F7A63">見る画面</text><text x="898" y="88" font-size="26" fill="#16233A">Notion（無料）</text>
+        <text x="898" y="120" font-size="14" font-weight="500" fill="#5A6B82">人物カードとお礼文を確認</text>
+      </g>
+    </svg>
+    <div class="g4 fade d2" style="gap:14px">
+      <div class="card cost main"><span class="label">Claude Max</span><b class="mono">約15,000円</b><p>$100。作る・直す・相談する、すべて</p></div>
+      <div class="card cost"><span class="label">Make</span><b class="mono">0円</b><p>やめる</p></div>
+      <div class="card cost"><span class="label">Notion</span><b class="mono">0円</b><p>無料プラン <span class="ask">要確認</span></p></div>
+      <div class="card cost"><span class="label">AIの利用料</span><b class="mono">0〜1,200円</b><p>安いモデルで整理 <span class="ask">推測</span></p></div>
+    </div>
+    <p class="note fade d3">月100件の想定。1ドル150円で換算。Zoomは今の契約を続ける前提。月額を最小にするならProプラン（約$20）でも同じ仕組みは動きます。</p>
+  </div>
+</section>
+
+<!-- ================= Q3 面談1件の流れ ================= -->
+<section class="slide" data-n="flow" data-steps="5">
+  <header class="hd"><span class="chap">6. ご相談3　シンプルで低コストな構成</span><h2>面談後にやることは「確認して送る」だけ</h2></header>
+  <div class="body stack" style="gap:18px">
+    <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><button class="btn" data-reset>リセット</button><span class="hint">青い所が自動で進みます</span></div>
+    <div class="flow f5">
+      <div class="fs" data-s="1" style="--c:var(--b5)"><span class="n">STEP 1</span><svg class="ico"><use href="#i-pen"/></svg>事前アンケート<small>志・提供できるもの・求めるもの。同意もここで</small><span class="who2">相手が5分</span></div>
+      <div class="fa" data-s="2">▶</div>
+      <div class="fs" data-s="2" style="--c:var(--b5)"><span class="n">STEP 2</span><svg class="ico"><use href="#i-chat"/></svg>面談と1分メモ<small>「誰とつなぎたいか」を声で残す</small><span class="who2">ご本人</span></div>
+      <div class="fa" data-s="3">▶</div>
+      <div class="fs" data-s="3" style="--c:var(--b1)"><span class="n">STEP 3</span><svg class="ico"><use href="#i-bolt"/></svg>AIが整理<small>要約、人物カード、お礼文3通の下書き</small><span class="who2 auto">自動</span></div>
+      <div class="fa" data-s="4">▶</div>
+      <div class="fs" data-s="4" style="--c:var(--b5)"><span class="n">STEP 4</span><svg class="ico"><use href="#i-mail"/></svg>確認して送る<small>気になる所だけ直す</small><span class="who2">ご本人</span></div>
+      <div class="fa" data-s="5">▶</div>
+      <div class="fs last" data-s="5" style="--c:var(--b1)"><span class="n">STEP 5</span><svg class="ico"><use href="#i-users"/></svg>つなぎ先の提案<small>月に一度、候補と理由が届く</small><span class="who2 auto">自動</span></div>
+    </div>
+    <div class="g3 rec">
+      <div class="callout blue"><svg class="ico"><use href="#i-video"/></svg><div><b>録音ボットは使わない</b><br>Zoom自身のクラウド録画なので、参加者は増えません。</div></div>
+      <div class="callout blue"><svg class="ico"><use href="#i-save"/></svg><div><b>音声と文字の両方を保存</b><br>自動でDriveに残し、後から聞き直せます。</div></div>
+      <div class="callout"><svg class="ico"><use href="#i-warning"/></svg><div><b>「録画中」の表示は出ます</b><br>紹介に使う情報なので、最初にひとこと伝えます。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Q3 できあがるもの ================= -->
+<section class="slide" data-n="output" data-steps="3">
+  <header class="hd"><span class="chap">6. ご相談3　シンプルで低コストな構成</span><h2>面談のたびに残る3つ（架空の例）</h2></header>
+  <div class="body stack" style="gap:12px">
+    <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><button class="btn" data-reset>リセット</button><span class="hint">イメージを伝えるための架空の例です</span></div>
+    <div class="g3">
+      <div class="card opt" data-s="1"><h3><svg class="ico" style="width:28px;height:28px;color:var(--safe)"><use href="#i-tag"/></svg>人物カード</h3>
+        <div class="pc"><b>山田 花子さん（架空）</b><dl><dt>志</dt><dd>町工場の技術を次の世代に残したい</dd><dt>提供できる</dt><dd>小ロットの試作</dd><dt>求めている</dt><dd>販路とデザイン</dd><dt>所感メモ</dt><dd>デザイン系の経営者と合いそう</dd><dt>紹介の同意</dt><dd>あり</dd></dl></div></div>
+      <div class="card opt" data-s="2"><h3><svg class="ico" style="width:28px;height:28px;color:var(--safe)"><use href="#i-mail"/></svg>お礼文の下書き</h3>
+        <div class="pc letter">山田様<br>本日はありがとうございました。「技術を次の世代に残したい」というお話が心に残っています。販路の件、お力になれそうな方が思い当たります。</div>
+        <p class="small">紹介者あて、第三者あても同時にできます。</p></div>
+      <div class="card opt best" data-s="3"><h3><svg class="ico" style="width:28px;height:28px;color:var(--safe)"><use href="#i-users"/></svg>つなぎ先の提案</h3>
+        <div class="pair"><span>山田さん<small>金属加工</small></span><i>×</i><span>佐藤さん<small>デザイン</small></span></div>
+        <div class="why3"><p><b>役に立つ</b>販路を求める人と、試作先を探す人</p><p><b>志が合う</b>どちらも「ものづくりを残す」</p><p><b>目利き</b>所感メモと一致</p></div>
+        <p class="small">紹介するかどうかは、ご本人が決めます。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Q4 サービス化 ================= -->
+<section class="slide" data-n="q4" data-steps="3">
+  <header class="hd"><span class="chap">7. ご相談4　サービス化に向けた設計</span><h2>今のうちに決めておくのは3つだけ</h2></header>
+  <div class="body stack">
+    <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><button class="btn" data-reset>リセット</button><span class="hint">後から変えると作り直しになるもの</span></div>
+    <div class="bigpt rv" data-s="1"><span class="no">01</span><div><h3>人物・面談・紹介の「項目」を先に決める</h3><p>何を記録するかが決まっていれば、他の経営者にも同じ型で提供できます。</p></div></div>
+    <div class="bigpt rv" data-s="2"><span class="no">02</span><div><h3>録音・AIでの整理・紹介に使う「同意」を取る</h3><p>事前アンケートで同意をもらう形にします。事業にする前に専門家の確認を受けてください（本資料は法的助言ではありません）。</p></div></div>
+    <div class="bigpt key rv" data-s="3"><span class="no">03</span><div><h3>データの本体は自分で持ち、Notionは「画面」にとどめる</h3><p>原本と整理結果をNotionの外（Drive）にも残します。後で専用の画面に切り替えられます。</p></div></div>
+  </div>
+</section>
+
+<!-- ================= 聞かれていないが大事なこと ================= -->
+<section class="slide" data-n="extra" data-steps="3">
+  <header class="hd"><span class="chap">8. ご相談に加えて大事なこと</span><h2>成果を左右するのは、ツールより先に決める3つ</h2></header>
+  <div class="body stack" style="gap:14px">
+    <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><button class="btn" data-reset>リセット</button></div>
+    <div class="g3">
+      <div class="card opt" data-s="1"><h3><span class="lb">1</span>たまるだけでは価値にならない</h3><p class="what">価値が生まれるのは、紹介が成立した時です。</p><div class="pro"><b>やること：</b>「双方に打診 → 紹介 → 1か月後に結果を聞く」という型を決める</div></div>
+      <div class="card opt" data-s="2"><h3><span class="lb">2</span>録音だけでは大事なことが抜ける</h3><p class="what">会話に出なかった「求めているもの」や、ご本人の目利きはAIに拾えません。</p><div class="pro"><b>やること：</b>事前アンケートと、面談直後の1分メモを足す</div></div>
+      <div class="card opt" data-s="3"><h3><span class="lb">3</span>同じ発想のサービスがすでにある</h3><p class="what">2026年4月に、インタビューとAIで経営者をつなぐサービスが始まっています（PR TIMES）。</p><div class="pro"><b>やること：</b>ご本人の信頼、「志」という基準、紹介後の成果の記録を強みにする</div></div>
+    </div>
+    <p class="note">既製品（個人向けの人脈管理ツール Dex・Mesh・folk など）でも①〜④の一部はできます。⑤の「志でつなぐ」提案は既製品にないため、自前で作る価値があると考えます <span class="ask">推測</span>。</p>
+  </div>
+</section>
+
+<!-- ================= 進め方 ================= -->
+<section class="slide" data-n="plan" data-steps="4">
+  <header class="hd"><span class="chap">9. 進め方</span><h2>自分で確かめてから、広げる</h2></header>
+  <div class="body stack" style="gap:14px">
+    <div class="stepbar"><button class="btn pr" data-next>次の段階 ▶</button><button class="btn" data-reset>リセット</button><span class="hint">条件を満たしたら次へ。満たせなければ進まずに直す</span></div>
+    <div class="g4 phases">
+      <div class="card opt" data-s="1"><span class="when2">2026年12月</span><h3>準備</h3><p class="what">紹介の型、項目、アンケート、同意の文面</p><div class="gate">過去10件で試して大きな誤りがない</div></div>
+      <div class="card opt" data-s="2"><span class="when2">2027年1〜2月</span><h3>自動で整理</h3><p class="what">Claude Codeで自動プログラムを作り、Makeから切り替える</p><div class="gate">8割が軽い手直しで確定できる</div></div>
+      <div class="card opt" data-s="3"><span class="when2">2027年3〜6月</span><h3>つなぐ</h3><p class="what">月1回のつなぎ先の提案と、結果の記録</p><div class="gate">提案からの紹介が月5件以上</div></div>
+      <div class="card opt" data-s="4"><span class="when2">2027年7月〜</span><h3>他の経営者へ</h3><p class="what">3〜5人に試してもらい、事業にするか決める</p><div class="gate">3か月後も過半数が使い続けたい</div></div>
+    </div>
+    <div class="card week"><div class="label">今週やる3つ</div><div class="g3" style="gap:12px;margin-top:6px"><p><b class="mono">1</b>紹介の型と、人物カードの項目を決める</p><p><b class="mono">2</b>事前アンケートと、録音・紹介に使う同意の文面を作る</p><p><b class="mono">3</b>面談直後の1分メモを今日から始める</p></div></div>
+  </div>
+</section>
+
+<!-- ================= 確認したいこと ================= -->
+<section class="slide" data-n="ask">
+  <header class="hd"><span class="chap">10. 確認したいこと</span><h2>この4点を伺えれば、構成と月額を確定できます</h2></header>
+  <div class="body stack" style="gap:12px">
+    <div class="chk fade d1">
+      <div class="ck"><span class="bx"></span><span><b>Notionを、面談記録のほかに何へ使っているか</b><br><small>共同編集やスマホでの入力に使っているなら、画面はNotionのまま残します。</small></span><span class="who">画面の決め方</span></div>
+      <div class="ck"><span class="bx"></span><span><b>Zoomの契約プランと、Makeの今の月額</b><br><small>クラウド録画が使えるか、比較表の月額を確定するため。</small></span><span class="who">費用の確定</span></div>
+      <div class="ck"><span class="bx"></span><span><b>誰が作り、誰が不具合を直すか</b><br><small>切り替え前に決めます。</small></span><span class="who">保守</span></div>
+      <div class="ck"><span class="bx"></span><span><b>月額予算の上限（MaxかProか）</b><br><small>Maxは作る・直すを上限なく進めるため。最小にするならPro。</small></span><span class="who">プラン</span></div>
+    </div>
+    <div class="callout fade d2" style="font-size:14.5px"><svg class="ico"><use href="#i-search"/></svg><div><b>前提にしている仮定：</b>対面面談はスマホのZoomで録る（音質と日本語精度を5件で試す）／Zoomの文字起こしは取得に失敗する報告があり、失敗時はNotionに「要対応」と出す／安いモデルの品質は過去10件で上位モデルと比べて決める。</div></div>
+  </div>
+</section>
+
+<!-- ================= 根拠・出典 ================= -->
+<section class="slide" data-n="source">
+  <header class="hd memo"><span class="chap">11. 根拠・出典</span><h2>月額の内訳と、確かめた情報</h2></header>
+  <div class="body" style="display:grid;grid-template-columns:1.25fr 1fr;gap:20px">
+    <table class="tb src fade d1">
+      <tr><th>項目</th><th>月額</th><th>根拠</th></tr>
+      <tr><td>Claude Max</td><td>$100</td><td>公式サポートページ。Claude Codeを含む</td></tr>
+      <tr><td>AIの利用料</td><td>$0〜8</td><td>Maxの範囲に収まれば0。API利用なら安いモデル中心で数ドル。1時間の面談を約3万トークンと仮定 <span class="ask">推測</span></td></tr>
+      <tr><td>Notion</td><td>$0</td><td>無料プラン。1人利用とAPI連携ができる前提 <span class="ask">要確認</span></td></tr>
+      <tr><td>動かす場所</td><td>$0</td><td>GitHub Actionsの無料枠か、ご本人のパソコン <span class="ask">要確認</span></td></tr>
+      <tr><td>Zoom</td><td>$0</td><td>今の契約を続ける前提</td></tr>
+      <tr><td>合計</td><td>約$100〜108</td><td>1ドル150円で約15,000〜16,000円</td></tr>
+    </table>
+    <div class="stack fade d2" style="gap:12px">
+      <div class="card"><div class="label">出典（2026年11月28日に閲覧）</div>
+        <ul class="srcl"><li>Notion 料金プラン、Custom Agents（notion.com）</li><li>Make 料金（make.com）</li><li>Claudeのプラン（support.claude.com）</li><li>Claude APIのモデル別単価（Anthropic開発者向け資料）</li><li>Zoom Workplace Pro、Zoom開発者フォーラム</li><li>経営者向けAIマッチングサービス開始の発表（2026年4月、PR TIMES）</li></ul></div>
+      <p class="note">価格は閲覧日時点のもので、本資料の作成時（2026年12月12日）に再確認はしていません。準備の段階で実際に試して更新します。</p>
+    </div>
+  </div>
+</section>
+
+</div></div>
+<div id="nav"><button id="bPrev" title="前へ（←）">◀</button><button id="bNext" title="次へ（→）">▶</button><button class="wide" id="bNotes" title="台本（N）">台本</button><button class="wide" id="bFull" title="全画面（F）">全画面</button></div>
+<div id="notes"><h4 id="notesHead">台本</h4><div id="notesBody"></div></div>
+<div id="help">← → でスライド移動・N で台本・F で全画面</div>
+<div class="notes-src" id="notes-title"><h5>表紙</h5><p>「蔵さんからいただいた『志縁AI』のご相談に、ご相談と同じ順番でお答えします。最初に結論を言うと、契約はClaude Maxの1本にまとめ、Makeは置き換え、Notionは無料の画面として残す構成をお薦めします。」</p><p>凡例：【推測】は公式情報で確かめきれていない見積もり、【見立て】は当方の評価。</p></div>
+<div class="notes-src" id="notes-goal"><h5>ご相談の受け止め（ゴール）</h5><p>「まず、蔵さんが目指していることを確認させてください。最終ゴールは、年間1,200人以上の面談情報から、誰と誰をつなぐと価値が生まれるのかをAIが提案してくれる仕組みです。そのための7つのやりたいことのうち、①のZoomの文字起こしと④の登録は、すでにできています。」</p></div>
+<div class="notes-src" id="notes-now"><h5>ご相談の受け止め（現状と4つのご相談）</h5><p>「今の仕組みは、Zoom APIで文字起こしを取り、Makeでつなぎ、Google Driveに原本を保存し、Notionに登録する流れです。集めるところまでは完成しています。残っているのは『整理する』と『つなぐ』です。いただいた4つのご相談に、この順番でお答えします。」</p></div>
+<div class="notes-src" id="notes-summary"><h5>結論</h5><p>「結論です。契約はClaude Maxの1本にまとめます。Makeの役割はClaude Codeで作る自動プログラムに置き換え、Notionは無料プランの『見る画面』として残します。」</p><ul><li>シンプル：道具は3つだけ</li><li>低コスト：月額の目安は約15,000円。Make・Notionは0円</li><li>サービス化：データの本体を自分で持つ</li></ul><p>Maxにする理由は、仕組みづくりと日々の保守を利用上限を気にせず進められるから。月額を最小にしたい場合はProプラン（約$20）でも同じ仕組みは動く。</p></div>
+<div class="notes-src" id="notes-q1"><h5>ご相談1：Notion AIだけでどこまでできるか</h5><p>「人物の整理、お礼文、知識への質問はできます。ただし議事録やAIの自動実行にはBusinessプラン（1人あたり月$20）が必要で、最終ゴールの、1,200人を比べてつなぎ先を出す処理は苦手です。そのため今回は、費用を抑えるためにNotion AIは使わず、Notionは無料の画面として使います。」</p><p>【推測】⑤⑥の判定と③の「毎回の依頼が必要」は当方の見立て。Notion AI議事録の日本語精度は未確認。</p></div>
+<div class="notes-src" id="notes-q2"><h5>ご相談2：使い分け</h5><p>「役割を3つに分けます。作るのはClaude Code。Makeが今やっている、録画を取りに行ってNotionに書き込む流れを、自動プログラムとして作ります。考えるのはClaude。要約、人物カード、お礼文、つなぎ先の提案をすべてここで行います。見るのはNotion。今の画面をそのまま使えます。」</p><p>Makeの置き換えは難易度2・移行コスト2（5段階、数字が大きいほど大変。当方の見立て）。今の使い方は1本の流れなので作り直しは小さい。</p></div>
+<div class="notes-src" id="notes-compare"><h5>選択肢の比較</h5><p>「3つの案を、蔵さんの基準で比べました。A：Notion AI中心、B：今のMakeにClaudeを足す、C：Claude Code中心です。正直に言うと、月額だけならAやBの方が安いです。それでもCを薦めるのは、最終ゴールのマッチングとサービス化に耐えられ、道具が一番少ないからです。月額を下げたい場合は、Cのまま契約をProにできます。」</p><p>【推測】●の数は当方の見立て。Makeの今の契約額は未確認。</p></div>
+<div class="notes-src" id="notes-q3"><h5>ご相談3：構成と月額</h5><p>「構成は3つだけです。Zoom自身の録画機能で音声と文字起こしを残し、Claude Codeで作った自動プログラムがそれを取りに行ってClaudeで整理し、Notionに書き込みます。月額の目安はClaude Maxの約15,000円で、MakeとNotionは0円になります。」</p><p>前提：月100件、1ドル150円、Zoomは今の契約を継続。AIの利用料0〜1,200円は推測。</p></div>
+<div class="notes-src" id="notes-flow"><h5>ご相談3：面談1件の流れ</h5><p>「面談1件がどう流れるかです。事前アンケートで志や求めるものと同意をもらい、面談の直後に『誰とつなぎたいか』を1分だけ声で残します。そのあとはAIが要約、人物カード、お礼文3通の下書きまで作るので、蔵さんは確認して送るだけです。月に一度、つなぎ先の候補と理由が届きます。」</p><p>録音はZoomのクラウド録画で、録音ボットは参加しない。相手の画面に「録画中」の表示は出るので、最初にひとこと伝える。</p></div>
+<div class="notes-src" id="notes-output"><h5>ご相談3：できあがるもの</h5><p>「面談のたびに残るのは、人物カード、お礼文の下書き、つなぎ先の提案の3つです。ここに出している山田さん、佐藤さんは、イメージを伝えるための架空の例です。項目や文面は蔵さんの言葉に合わせて作り込みます。紹介するかどうかは、最後は蔵さんが決めます。」</p></div>
+<div class="notes-src" id="notes-q4"><h5>ご相談4：サービス化に向けた設計</h5><p>「将来、他の経営者にも提供するなら、今のうちに決めておくのは3つです。記録する項目を先に決めること、録音や紹介に使う同意を取ること、データの本体を自分で持ちNotionは画面にとどめることです。」</p><p>個人情報の扱いは、事業にする前に専門家の確認を受ける（法的助言ではない）。</p></div>
+<div class="notes-src" id="notes-extra"><h5>ご相談に加えて大事なこと</h5><p>「ご相談にはなかったのですが、成果を左右するのは仕組みよりも次の3点だと考えています。1つ目、情報はたまるだけでは価値にならず、紹介が成立したときに価値が生まれるので、紹介の型を決めます。2つ目、録音だけでは『求めているもの』やご本人の目利きが抜けるので、事前アンケートと1分メモを足します。3つ目、2026年4月に同じ発想のサービスがすでに始まっているので、蔵さんの信頼と『志』という基準、紹介後の成果の記録を強みにします。」</p></div>
+<div class="notes-src" id="notes-plan"><h5>進め方</h5><p>「自分で確かめてから広げます。12月に準備、1〜2月に自動の整理を作って切り替え、3〜6月につなぎ先の提案、7月以降に他の経営者3〜5人に試してもらいます。各段階の黄色の条件を満たしたら次へ進み、満たせなければ進まずに直します。今週は、紹介の型と項目を決める、アンケートと同意の文面を作る、1分メモを始める、の3つです。」</p><p>時期は目安。準備の開始時期によって全体がずれる。</p></div>
+<div class="notes-src" id="notes-ask"><h5>確認したいこと</h5><ul><li>Notionを面談記録のほかに何へ使っているか</li><li>Zoomの契約プランと、Makeの今の月額</li><li>誰が作り、誰が不具合を直すか</li><li>月額予算の上限（MaxかProか）</li></ul><p>「この4点を伺えれば、構成と月額を確定できます。」</p></div>
+<div class="notes-src" id="notes-source"><h5>根拠・出典</h5><p>価格は2026年11月28日の閲覧時点。本資料の作成時に再確認はしていない。「推測」「要確認」とある箇所は、準備の段階で実際に試して更新する。</p></div>
+
+<script>
+(function(){
+  const stage=document.getElementById('stage');
+  const slides=[...document.querySelectorAll('.slide')];
+  const total=slides.length;
+  let cur=0;
+  const mq=matchMedia('(max-width: 820px) and (orientation: portrait)');
+  function fit(){
+    document.documentElement.classList.toggle('mobile',mq.matches);
+    if(mq.matches){stage.style.transform='';return}
+    const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform='scale('+s+')';
+  }
+  if(mq.addEventListener)mq.addEventListener('change',fit);
+  addEventListener('resize',fit);fit();
+
+  // footer with page number on every slide except the cover
+  slides.forEach((s,i)=>{
+    if(i===0)return;
+    const f=document.createElement('div');f.className='ft';
+    f.innerHTML='<span class="no">'+String(i+1).padStart(2,'0')+' / '+total+'</span>';
+    s.appendChild(f);
+  });
+
+  function go(i){
+    i=Math.max(0,Math.min(total-1,i));
+    slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.toggle('prev',k<i)});
+    cur=i;
+    document.getElementById('progress').style.width=((i+1)/total*100)+'%';
+    const src=document.getElementById('notes-'+slides[i].dataset.n);
+    document.getElementById('notesBody').innerHTML=src?src.innerHTML:'';
+    document.getElementById('notesHead').textContent='台本　'+(i+1)+' / '+total;
+    setStep(slides[i],0);
+    if(mq.matches)window.scrollTo(0,0);
+    try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+  }
+  // step-by-step builds: elements with data-s light up as the step counter grows
+  function setStep(s,n){
+    s.dataset.cur=n;
+    s.querySelectorAll('[data-s]').forEach(el=>el.classList.toggle('on',+el.dataset.s<=n));
+    for(let k=1;k<=9;k++)s.classList.toggle('s'+k,k<=n);
+    s.querySelectorAll('[data-meter]').forEach(el=>el.textContent=n);
+  }
+  function step(s){
+    const max=+s.dataset.steps||0,n=+s.dataset.cur||0;
+    if(n<max){setStep(s,n+1);return true}
+    return false;
+  }
+  function next(){if(step(slides[cur]))return;go(cur+1)}
+  function prev(){go(cur-1)}
+  document.getElementById('bNext').onclick=next;
+  document.getElementById('bPrev').onclick=prev;
+  // swipe left/right on phones
+  let tx=null,ty=null;
+  addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY},{passive:true});
+  addEventListener('touchend',e=>{if(tx===null)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;tx=null;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?go(cur+1):go(cur-1)}},{passive:true});
+  const notes=document.getElementById('notes');
+  document.getElementById('bNotes').onclick=()=>notes.classList.toggle('show');
+  function full(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+  document.getElementById('bFull').onclick=full;
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+    else if(e.key==='n'||e.key==='N')notes.classList.toggle('show');
+    else if(e.key==='f'||e.key==='F')full();
+    else if(e.key==='Home')go(0);
+    else if(e.key==='End')go(total-1);
+  });
+  document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>step(b.closest('.slide')));
+  document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>setStep(b.closest('.slide'),0));
+  document.querySelectorAll('.fs,.ban,.day[data-s],.dl,.gbar').forEach(el=>el.onclick=()=>step(el.closest('.slide')));
+
+  setTimeout(()=>document.getElementById('help').classList.add('hide'),6000);
+  window.__go=go;window.__step=(n)=>setStep(slides[cur],n);
+  const h=parseInt(location.hash.slice(1));go(h>0?h-1:0);
+})();
+
+document.querySelectorAll('.tb').forEach(t=>{const h=[...t.querySelectorAll('th')].map(x=>x.textContent);t.querySelectorAll('tr').forEach(r=>[...r.children].forEach((c,i)=>{if(c.tagName==='TD'&&h[i])c.dataset.l=h[i]}))});
+
+document.querySelectorAll('.sc').forEach(e=>{const v=+e.dataset.v;e.innerHTML=[1,2,3,4,5].map(k=>'<i class="'+(k<=v?'f':'')+'"></i>').join('');e.setAttribute('aria-label','5段階中'+v)});
+</script>
+
+</body>
+</html>
