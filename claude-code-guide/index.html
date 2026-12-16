@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Claude Code はじめてガイド</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== TriFuse brand tokens (05_ブランド資産/build_template.py の実測値) ===== */
+:root{
+  --navy:#0F1B2D; --ink:#16233A; --ink2:#5A6B82; --paper:#F7F9FC; --white:#FFFFFF;
+  --sky:#65CCFE; --muted:#8A9AB0; --rule:#D8DFE8;
+  --b1:#2B5FA8; --b2:#65CCFE; --b3:#40B69A; --b4:#82D548; --b5:#FEDA37; --b6:#F88039;
+  --warn:#F88039; --warnT:#B5500F; --safe:#2B5FA8; --ok:#2E9A7F; --okT:#1F7A63;
+  --brand:linear-gradient(90deg,#2B5FA8,#65CCFE,#40B69A,#82D548,#FEDA37,#F88039);
+  --font:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --mono:"Roboto Mono",ui-monospace,monospace;
+  --bg:var(--paper); --card:#FFFFFF; --cardline:var(--rule);
+}
+.theme-photo{--bg:#FFFFFF; --card:#F7F9FC}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#E9EDF3;color:var(--ink);font-family:var(--font);overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+.theme-trifuse .only-b{display:none!important}
+.theme-photo .only-a{display:none!important}
+
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center;background:var(--bg);overflow:hidden;box-shadow:0 10px 50px rgba(15,27,45,.18)}
+.slide{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease;transform:translateX(26px)}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+.slide.prev{transform:translateX(-26px)}
+
+/* ----- header band ----- */
+.hd{position:absolute;left:0;top:0;right:0;height:104px;background:var(--navy);color:#fff;padding:0 56px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;isolation:isolate}
+.hd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--brand)}
+.hd .chap{font-size:15px;font-weight:700;color:var(--sky);letter-spacing:.12em;margin-bottom:4px}
+.hd h2{font-size:31px;font-weight:900;line-height:1.25;letter-spacing:.01em}
+.hd .hbg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:-2}
+.hd .hbg.mono{filter:grayscale(1) contrast(1.1)}
+.theme-photo .hd{background:linear-gradient(100deg,#0F1B2D,#2B5FA8)}
+.theme-photo .hd .hbg+.shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,27,45,.92) 0%,rgba(15,27,45,.78) 45%,rgba(15,27,45,.35) 100%)}
+.credit{position:absolute;right:14px;bottom:10px;font-size:10px;color:rgba(255,255,255,.7);letter-spacing:.02em;z-index:3}
+.body{position:absolute;left:56px;right:56px;top:128px;bottom:58px}
+.ft{position:absolute;left:0;right:0;bottom:0;height:44px;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding:0 56px;font-size:12px;color:var(--muted);background:var(--bg)}
+.ft .no{font-family:var(--mono)}
+
+/* ----- common parts ----- */
+.card{background:var(--card);border:1px solid var(--cardline);border-radius:14px;padding:18px 20px}
+.theme-trifuse .card{box-shadow:0 2px 10px rgba(15,27,45,.05)}
+.lead{font-size:17px;color:var(--ink2);line-height:1.75}
+.hl{color:var(--safe);font-weight:900}
+.wt{color:var(--warnT);font-weight:900}
+.okt{color:var(--okT);font-weight:900}
+.mono{font-family:var(--mono)}
+.t3{font-size:19px;font-weight:900;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:30px;background:#EAF4FF;color:var(--safe)}
+.tag.w{background:#FFF1E6;color:var(--warnT)}
+.tag.g{background:#E7F6F1;color:var(--okT)}
+.row{display:flex;gap:18px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fade{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.slide.active .fade{opacity:1;transform:none}
+.slide.active .d1{transition-delay:.1s}.slide.active .d2{transition-delay:.25s}.slide.active .d3{transition-delay:.4s}
+.slide.active .d4{transition-delay:.55s}.slide.active .d5{transition-delay:.7s}.slide.active .d6{transition-delay:.85s}
+.ico{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible;flex:none}
+.btn{background:#fff;color:var(--ink);border:1.5px solid var(--rule);border-radius:8px;padding:7px 14px;font-size:14px;font-weight:700}
+.btn:hover{border-color:var(--safe)}
+.btn.pr{background:var(--safe);color:#fff;border-color:var(--safe)}
+.hint{font-size:12px;color:var(--muted)}
+.quote{border-left:5px solid var(--safe);background:var(--card);border-radius:0 12px 12px 0;padding:14px 20px;font-size:18px;font-weight:700;line-height:1.7}
+.theme-trifuse .quote{background:#fff}
+
+/* step flows (advance with →) */
+.flow{display:flex;align-items:stretch}
+.fs{flex:1;background:var(--card);border:1.5px solid var(--cardline);border-radius:12px;padding:12px 10px;text-align:center;font-size:16px;font-weight:700;line-height:1.5;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:.32;transform:scale(.96);transition:all .45s ease;min-height:132px}
+.fs .n{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:4px}
+.fs .ico{width:34px;height:34px;color:var(--muted);margin-bottom:6px;transition:color .4s}
+.fs.on{opacity:1;transform:none;border-color:var(--c,var(--safe));box-shadow:0 8px 24px -12px var(--c,var(--safe))}
+.fs.on .ico,.fs.on .n{color:var(--c,var(--safe))}
+.fs.last.on{background:color-mix(in srgb,var(--c,var(--safe)) 12%,#fff)}
+.fa{width:28px;display:flex;align-items:center;justify-content:center;color:var(--rule);font-size:20px;transition:color .4s}
+.fa.on{color:var(--c,var(--safe))}
+.stepbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+/* ===== S00 cover ===== */
+.cover{position:absolute;inset:0}
+.theme-trifuse .cover{background:linear-gradient(90deg,#EAF4FF,#FFF3E3)}
+.cover .brandbar{position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--brand)}
+.cover .kicker{font-size:16px;color:var(--ink2);font-weight:700;letter-spacing:.06em}
+.cover h1{font-size:50px;font-weight:900;line-height:1.22;color:var(--ink);letter-spacing:.01em}
+.cover h1 .hl2{color:var(--safe)}
+.cover .sub{font-size:19px;color:var(--ink2);line-height:1.7;font-weight:500}
+.theme-trifuse .cover-text{position:absolute;left:72px;top:150px;width:720px;display:flex;flex-direction:column;gap:22px}
+.theme-photo .cover-text{position:absolute;left:64px;right:64px;top:416px;display:flex;flex-direction:column;gap:12px}
+.theme-photo .cover h1{font-size:46px}
+.theme-photo .cover .sub{font-size:17px}
+.cover-ill{position:absolute;right:56px;top:120px;width:440px;height:460px}
+.cover-photos{position:absolute;left:0;right:0;top:0;height:360px;display:grid;grid-template-columns:1fr 1fr}
+.cph{position:relative;overflow:hidden;background:linear-gradient(135deg,#16233A,#2B5FA8)}
+.cph+.cph{background:linear-gradient(135deg,#2B5FA8,#16233A)}
+.noimg .credit{display:none}
+.cph .pbg{position:absolute;inset:0;background-size:cover;background-position:center}
+.cph .pbg.mono{filter:grayscale(1) contrast(1.1)}
+.cph .lbl{position:absolute;left:22px;bottom:18px;background:rgba(255,255,255,.94);color:var(--ink);font-weight:900;font-size:16px;padding:6px 14px;border-radius:30px;z-index:2}
+.cph .lbl small{font-weight:500;color:var(--ink2);margin-left:6px;font-size:13px}
+.cph .credit{bottom:auto;top:10px}
+.cover-vs{position:absolute;left:50%;top:150px;transform:translateX(-50%);width:62px;height:62px;border-radius:50%;background:#fff;border:3px solid var(--warn);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;color:var(--warnT);font-size:19px;z-index:3}
+.cover .date{font-family:var(--mono);font-size:14px;color:var(--muted)}
+
+/* ===== chrome ===== */
+#progress{position:absolute;left:0;top:0;height:4px;background:var(--sky);transition:width .4s ease;z-index:20}
+#nav{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;z-index:50;opacity:.3;transition:opacity .3s}
+#nav:hover{opacity:1}
+#nav button{background:#fff;color:var(--ink);border:1px solid var(--rule);border-radius:8px;width:40px;height:34px;font-size:14px}
+#nav button.wide{width:auto;padding:0 12px;font-size:13px}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:rgba(255,255,255,.98);border-top:4px solid var(--sky);padding:16px 32px 60px;font-size:16px;line-height:1.95;color:var(--ink);transform:translateY(100%);transition:transform .35s ease;z-index:40;box-shadow:0 -10px 30px rgba(15,27,45,.12)}
+#notes.show{transform:none}
+#notes h4{font-size:13px;color:var(--safe);letter-spacing:.12em;margin-bottom:6px}
+#notes p{margin-bottom:8px}
+#notes .dir{display:block;color:var(--warnT);font-size:14px;background:#FFF5EC;border-radius:6px;padding:2px 10px;margin:6px 0}
+#notes ul,#notes ol{margin:4px 0 10px 1.6em}
+#help{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;font-size:12px;color:var(--ink2);z-index:50;transition:opacity .6s;background:rgba(255,255,255,.9);padding:4px 10px;border-radius:6px}
+#help.hide{opacity:0;pointer-events:none}
+.notes-src{display:none}
+/* ===== smartphone (portrait): reflow each slide into a vertical scrolling page ===== */
+.mobile,.mobile body{height:auto;overflow:auto}
+.mobile #viewport{position:static;display:block}
+.mobile #stage{width:100%;height:auto;min-height:100vh;transform:none!important;box-shadow:none;overflow:visible}
+.mobile .slide{position:relative;inset:auto;display:none;transform:none;transition:none;opacity:1;padding-bottom:92px}
+.mobile .slide.active{display:block}
+.mobile .hd{position:relative;height:auto;padding:16px 16px 18px}
+.mobile .hd h2{font-size:21px}
+.mobile .hd .chap{font-size:12px}
+.mobile .body{position:relative;left:auto;right:auto;top:auto;bottom:auto;padding:16px 14px 8px;display:flex!important;flex-direction:column;gap:14px!important}
+.mobile .body>*{margin-top:0!important;margin-bottom:0!important}
+.mobile .ft{position:relative;height:auto;padding:12px 14px;font-size:11px;gap:8px}
+.mobile .g2,.mobile .g3,.mobile .sim,.mobile .sale,.mobile .waves,.mobile .checks,.mobile .pillars,.mobile .drop2,.mobile .lamps{grid-template-columns:1fr!important}
+.mobile .g4{grid-template-columns:1fr 1fr}
+.mobile .row,.mobile .crises{flex-direction:column}
+.mobile .card{padding:14px}
+.mobile .lead,.mobile p{font-size:15px!important}
+.mobile .quote{font-size:16px!important}
+.mobile .t3{font-size:17px}
+.mobile svg:not(.ico){max-width:100%;height:auto!important}
+/* step flows stack vertically */
+.mobile .flow{flex-direction:column;gap:2px}
+.mobile .fs{min-height:0;flex-direction:row;gap:10px;text-align:left;justify-content:flex-start;padding:10px 12px;font-size:15px}
+.mobile .fs br{display:none}
+.mobile .fs .ico{margin:0;width:30px;height:30px}
+.mobile .fs .n{margin:0;min-width:48px}
+.mobile .fa{width:auto;height:16px;transform:rotate(90deg);font-size:14px}
+.mobile .stepbar{flex-wrap:wrap}
+.mobile .dominos{margin-left:0}
+.mobile .landing{flex-basis:100%;margin:4px 0 0;height:60px}
+/* cover */
+.mobile .cover{position:relative;inset:auto;padding-bottom:20px}
+.mobile .cover-photos{position:relative;height:200px}
+.mobile .cover-vs{top:70px;width:46px;height:46px;font-size:15px}
+.mobile .cover-text{position:relative!important;left:auto!important;right:auto!important;top:auto!important;width:auto!important;padding:22px 18px 10px;gap:12px!important}
+.mobile .cover h1{font-size:30px!important}
+.mobile .cover .sub{font-size:15px!important}
+.mobile .cover-ill{position:relative;right:auto;top:auto;display:block;width:calc(100% - 36px);height:auto;margin:6px 18px 0}
+.mobile .cover .brandbar{position:relative;margin-top:18px}
+.mobile .cph .lbl{font-size:13px;left:10px;bottom:10px}
+.mobile #progress{position:fixed}
+.mobile #nav{opacity:1;left:0;right:0;bottom:0;justify-content:center;gap:10px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--rule)}
+.mobile #nav button{height:44px;width:64px;font-size:17px}
+.mobile #nav button.wide{width:auto;padding:0 18px;font-size:15px}
+.mobile #bFull{display:none}
+.mobile #notes{max-height:60vh;padding:14px 16px 90px;font-size:15px;z-index:60}
+.mobile #help{display:none}
+
+
+code{font-family:var(--mono);font-size:.9em;background:#EEF2F7;border-radius:5px;padding:1px 6px;color:var(--ink)}
+.note{font-size:13px;color:var(--ink2);line-height:1.6;margin-top:6px}
+.kbd{display:inline-block;font-family:var(--mono);font-size:14px;font-weight:700;border:1.5px solid var(--rule);border-bottom-width:3px;border-radius:6px;padding:1px 8px;background:#fff;color:var(--ink);margin:0 2px}
+.kbd.sm{font-size:12px;padding:0 5px}
+/* step-reveal generic */
+.mo{opacity:.25;transform:translateY(6px);transition:all .45s ease}
+.mo.on{opacity:1;transform:none}
+/* cover */
+.cover-photos.one{grid-template-columns:1fr}
+.cv-term{position:absolute;right:70px;top:70px;width:470px;background:rgba(15,27,45,.92);border-radius:12px;padding:0 0 16px;box-shadow:0 20px 50px rgba(0,0,0,.35);z-index:2}
+.cv-term .tbar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:10px}
+.cv-term .tbar i{width:11px;height:11px;border-radius:50%;background:#F88039}.cv-term .tbar i+i{background:#FEDA37}.cv-term .tbar i+i+i{background:#82D548}
+.cv-term code{display:block;background:none;color:#fff;font-size:17px;padding:5px 20px}
+.cv-term code b{color:var(--sky)}
+.cv-term code.dim{color:#B9C7DA}.cv-term code.ok{color:#82D548}
+/* verdict */
+.verdict{margin-top:18px}
+.vc{background:var(--card);border:1.5px solid var(--rule);border-top:6px solid var(--c);border-radius:12px;padding:18px 20px;min-height:300px}
+.vc .vh{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:900;margin-bottom:12px}
+.vc .vh .ico{width:30px;height:30px;color:var(--c)}
+.vc p{font-size:16px;line-height:1.75;margin-bottom:8px}
+.vc code{font-size:14px}
+/* loop */
+.cmp{background:var(--card);border:1.5px solid var(--rule);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.cmp.hi{border-color:var(--b1);background:#EAF4FF}
+.cmp .ch{display:flex;align-items:center;gap:10px;font-size:19px;margin-bottom:6px}
+.cmp .ch .ico{width:30px;height:30px;color:var(--b1)}
+.cmp p{font-size:16px;line-height:1.7;color:var(--ink)}
+.loop{width:100%;height:470px}
+.loop text{text-anchor:middle;font-family:var(--font)}
+.loop .lt1{font-size:22px;font-weight:900;fill:var(--ink)}.loop .lt1.s{font-size:17px}
+.loop .lt2{font-size:15px;fill:var(--ink2)}
+.lnode rect{fill:#fff;stroke:#D8DFE8;stroke-width:3;transition:all .45s}
+.lnode{opacity:.3;transition:opacity .45s}
+.lnode.on{opacity:1}.lnode.on rect{stroke:#40B69A;fill:#E7F6F1}
+.lnode.ask.on rect{stroke:#F88039;fill:#FFF3E3}
+.larc{stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset .8s ease}
+.larc.on{stroke-dashoffset:0}
+.larc[stroke-dasharray="8 8"]{stroke-dashoffset:0;opacity:0;transition:opacity .6s}
+.larc[stroke-dasharray="8 8"].on{opacity:1}
+/* prep */
+.pc{border-top:6px solid var(--c);min-height:330px}
+.pc .ico.big{width:46px;height:46px;color:var(--c);margin-bottom:10px}
+.pc b{display:block;font-size:20px;margin-bottom:10px}
+.pc p{font-size:16px;line-height:1.75}
+/* route */
+.rt{background:var(--card);border:2px solid var(--c);border-radius:14px;padding:20px 24px;min-height:330px}
+.rt .rh{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.rt .rh .ico{width:44px;height:44px;color:var(--c)}
+.rt .rh b{font-size:21px;margin-right:10px}
+.rt ul,.pl{margin-left:1.3em}
+.rt li{font-size:17px;line-height:2}
+.pl li{font-size:15px;line-height:1.8}
+/* cli */
+.ck2{background:var(--card);border:1.5px solid var(--rule);border-top:6px solid var(--c);border-radius:12px;padding:16px 18px;min-height:400px}
+.ck2 .ckh{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:900;margin-bottom:12px}
+.ck2 .ckh span{width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--mono)}
+.ck2 p{font-size:15px;line-height:1.7;margin-top:8px}
+.code{background:var(--navy);color:#E6F4FF;font-family:var(--mono);font-size:13.5px;line-height:1.55;border-radius:8px;padding:9px 12px;margin-bottom:8px;word-break:break-all}
+.code em{display:block;font-style:normal;font-family:var(--font);font-size:11.5px;color:var(--sky);font-weight:700;margin-bottom:2px}
+/* first */
+.bub{background:#EAF4FF;border-radius:16px 16px 16px 4px;padding:10px 16px;font-size:17px;font-weight:700;margin:10px 0;display:inline-block}
+.card .bub{display:block}
+.bub.bad{background:#FFF1E6;color:var(--warnT)}
+.bub.good{background:#E7F6F1;color:var(--ink);font-weight:700;line-height:1.6}
+.vs{margin-bottom:12px}
+/* modes */
+.md{background:var(--card);border:1.5px solid var(--rule);border-top:6px solid var(--c);border-radius:12px;padding:16px;text-align:center;position:relative;min-height:236px}
+.md .ico{width:40px;height:40px;color:var(--c)}
+.md b{display:block;font-size:21px;margin-top:6px}
+.md small{display:block;font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:8px}
+.md p{font-size:15px;line-height:1.65;text-align:left}
+.md .lv{position:absolute;top:10px;right:10px;font-size:12px;font-weight:700;color:var(--c);border:1.5px solid var(--c);border-radius:20px;padding:1px 8px;background:#fff}
+.md.on{box-shadow:0 10px 26px -14px var(--c)}
+/* claude.md */
+.tree{margin-top:16px}
+.tr{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--rule);border-left:6px solid var(--c);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.tr .ico{width:28px;height:28px;color:var(--c)}
+.tr code{font-size:15px;font-weight:700;background:none;padding:0;min-width:200px}
+.tr span{font-size:14px;color:var(--ink2)}
+.memo{background:#FFFDF5;border:1.5px solid #EBDDA8;border-radius:12px;margin-top:14px;overflow:hidden}
+.memo .mh{background:#FFF3C9;font-size:13px;font-weight:700;padding:6px 14px;color:#7A5B00}
+.memo pre{font-family:var(--mono);font-size:14px;line-height:1.6;padding:12px 16px;white-space:pre-wrap;color:var(--ink)}
+/* commands */
+.cmdgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cg{background:var(--card);border:1.5px solid var(--rule);border-top:6px solid var(--c);border-radius:12px;padding:14px 14px 6px}
+.cg h4{font-size:17px;margin-bottom:10px;color:var(--c)}
+.cm{margin-bottom:12px}
+.cm code{display:inline-block;font-size:16px;font-weight:700;margin-bottom:3px}
+.cm span{display:block;font-size:14px;color:var(--ink2);line-height:1.5}
+/* keys */
+.ky{background:var(--card);border:1.5px solid var(--rule);border-radius:12px;padding:14px 18px;min-height:150px}
+.ky>div{margin-bottom:8px}
+.ky b{font-size:18px;display:block;margin-bottom:4px}
+.ky p{font-size:14.5px;line-height:1.65;color:var(--ink2)}
+/* skills */
+.sk{background:var(--card);border:1.5px solid var(--rule);border-left:6px solid var(--c);border-radius:10px;padding:12px 16px;margin-top:14px}
+.sk>b{display:block;font-size:16px;margin-bottom:8px}
+.sk .cm{margin-bottom:6px}
+.sk .cm code{font-size:13.5px}
+.skills-pre{}
+/* trouble */
+.tc{background:var(--card);border:1.5px solid var(--rule);border-left:6px solid var(--b6);border-radius:10px;padding:14px 16px;min-height:150px}
+.tc b{font-size:17px;display:block;margin-bottom:6px}
+.tc p{font-size:14.5px;line-height:1.7;color:var(--ink)}
+.tc code{font-size:12.5px}
+/* reuse */
+.five{display:flex;gap:6px;margin:6px 0 10px}
+.five span{flex:1;text-align:center;background:#E7F6F1;color:var(--okT);font-weight:900;border-radius:8px;padding:8px 0;font-size:15px}
+.rp{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
+.rp th{background:#FFF1E6;color:var(--warnT);text-align:left;padding:6px 8px}
+.rp td{border-bottom:1px solid var(--rule);padding:8px;vertical-align:top;line-height:1.6}
+.rp td:first-child{width:38%}
+.rp code{font-size:12.5px}
+/* summary */
+.sum{display:flex;align-items:center;gap:14px;background:var(--card);border:1.5px solid var(--rule);border-radius:12px;padding:13px 16px;margin-bottom:11px;font-size:17px}
+.sum span{flex:none;width:34px;height:34px;border-radius:50%;background:var(--b1);color:#fff;font-family:var(--mono);font-weight:700;display:flex;align-items:center;justify-content:center}
+.src{list-style:none}
+.src li{padding:9px 0;border-bottom:1px solid var(--rule)}
+.src b{display:block;font-size:16px}
+.src span{font-family:var(--mono);font-size:13px;color:var(--ink2)}
+/* mobile */
+.mobile .cmdgrid,.mobile .modes,.mobile .keys,.mobile .tb,.mobile .verdict,.mobile .prep,.mobile .route,.mobile .cli{grid-template-columns:1fr!important}
+.mobile .mo{opacity:1;transform:none}
+.mobile .lnode,.mobile .larc{opacity:1!important;stroke-dashoffset:0!important}
+.mobile .cv-term{position:relative;right:auto;top:auto;width:auto;margin:20px 14px}
+.mobile .cover-photos.one{height:auto;min-height:200px}
+.mobile .vc,.mobile .pc,.mobile .rt,.mobile .ck2,.mobile .md,.mobile .ky,.mobile .tc{min-height:0}
+.mobile .tr{flex-wrap:wrap}.mobile .tr code{min-width:0}
+.mobile .five{flex-wrap:wrap}.mobile .five span{flex:1 0 30%}
+.mobile .loop{height:auto}
+.mobile .code{font-size:12px}
+/* ---- density tuning ---- */
+.lead{font-size:18px}
+.vc{min-height:390px;padding:22px 24px}.vc p{font-size:18px}.vc .vh{font-size:21px}.vc code{font-size:15px}.vc .note{font-size:15px}
+.pc{min-height:420px;padding:24px}.pc b{font-size:22px}.pc p{font-size:18px}.pc .note{font-size:15px}
+.rt{min-height:400px}.rt li{font-size:19px;line-height:2.1}.rt .note{font-size:15px;margin-top:12px}
+.flow .fs{min-height:170px;font-size:18px}
+.pl li{font-size:17px;line-height:1.95}
+.ck2{min-height:430px}.ck2 p{font-size:16px}.code{font-size:14.5px}
+.bub{font-size:19px;padding:12px 18px}
+.md{min-height:270px}.md p{font-size:16.5px}
+.modes+.g2 .lead{font-size:16.5px!important}
+.tr{padding:16px}.tr code{font-size:17px;min-width:230px}.tr span{font-size:16px}
+.memo pre{font-size:15.5px}
+.cmdgrid{gap:16px}.cg{padding:18px 18px 8px}.cg h4{font-size:19px}.cm{margin-bottom:18px}.cm code{font-size:18px}.cm span{font-size:15.5px}
+.ky{min-height:205px;padding:18px 22px}.ky b{font-size:20px}.ky p{font-size:16.5px}.keys{gap:18px}
+.sk{padding:16px 18px}.sk .cm code{font-size:15px}.sk .cm span{font-size:15px}.sk p{font-size:16px!important}
+.memo pre{font-size:16px;line-height:1.75}
+.tc{min-height:220px;padding:18px 20px}.tc b{font-size:19px}.tc p{font-size:16.5px;line-height:1.8}.tc code{font-size:14px}.tb{gap:18px}
+.five span{font-size:17px;padding:10px 0}.rp{font-size:15.5px}.rp td{padding:11px 8px}
+.sum{font-size:19px;padding:16px 18px;margin-bottom:14px}
+.src b{font-size:17px}.src li{padding:12px 0}
+.mobile .vc,.mobile .pc,.mobile .rt,.mobile .ck2,.mobile .md,.mobile .ky,.mobile .tc,.mobile .flow .fs{min-height:0}
+.vc{min-height:440px}.pc{min-height:470px}.rt{min-height:450px}
+.flow+.g2 .card{min-height:250px;padding:22px}
+.ck2{min-height:470px}
+.md{min-height:300px;padding-top:22px}.modes+.g2 .card{min-height:150px}
+.cg{min-height:440px}
+.ky{min-height:225px}
+.tc{min-height:240px}
+.rp td{padding:16px 8px}.reuse-pl li{font-size:18px}
+.five+p+.pl li{font-size:18px;line-height:2.1}
+.mobile .vc,.mobile .pc,.mobile .rt,.mobile .ck2,.mobile .md,.mobile .ky,.mobile .tc,.mobile .cg,.mobile .flow+.g2 .card,.mobile .modes+.g2 .card{min-height:0}
+
+</style>
+</head>
+<body class="theme-photo">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-sprout" viewBox="0 0 64 64"><path d="M32 58V30"/><path d="M32 34c0-12-8-18-20-18 0 12 8 18 20 18z"/><path d="M32 28c0-10 8-16 18-16 0 10-8 16-18 16z"/><path d="M18 58h28"/></symbol>
+<symbol id="i-user" viewBox="0 0 64 64"><circle cx="32" cy="18" r="9"/><path d="M14 58c0-13 8-22 18-22s18 9 18 22"/></symbol>
+<symbol id="i-users" viewBox="0 0 64 64"><circle cx="22" cy="20" r="8"/><circle cx="44" cy="22" r="7"/><path d="M6 56c0-11 7-19 16-19s16 8 16 19"/><path d="M36 40c2-2 5-3 8-3 8 0 14 7 14 17"/></symbol>
+<symbol id="i-shield" viewBox="0 0 64 64"><path d="M32 4 54 12v16c0 14-9 25-22 32C19 53 10 42 10 28V12z"/><path d="M22 32l7 7 14-14"/></symbol>
+<symbol id="i-yen" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26"/><path d="M20 16l12 16 12-16M32 32v18M22 34h20M22 42h20"/></symbol>
+<symbol id="i-pc" viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="34" rx="3"/><path d="M24 56h16M32 44v12"/><path d="M14 34l10-8 8 6 8-12 10 4"/></symbol>
+<symbol id="i-link" viewBox="0 0 64 64"><path d="M26 38l12-12"/><path d="M22 30l-6 6a9 9 0 0 0 12 12l6-6"/><path d="M42 34l6-6a9 9 0 0 0-12-12l-6 6"/></symbol>
+<symbol id="i-flag" viewBox="0 0 64 64"><path d="M14 58V6"/><path d="M14 8h34l-8 10 8 10H14"/></symbol>
+<symbol id="i-search" viewBox="0 0 64 64"><circle cx="27" cy="27" r="17"/><path d="M40 40l18 18"/></symbol>
+<symbol id="i-warning" viewBox="0 0 64 64"><path d="M32 6 60 56H4z"/><path d="M32 24v14"/><circle cx="32" cy="47" r="1.5" fill="currentColor"/></symbol>
+<symbol id="i-coins" viewBox="0 0 64 64"><ellipse cx="26" cy="18" rx="18" ry="7"/><path d="M8 18v10c0 4 8 7 18 7s18-3 18-7V18"/><path d="M8 28v10c0 4 8 7 18 7"/><ellipse cx="42" cy="42" rx="16" ry="6"/><path d="M26 42v10c0 3 7 6 16 6s16-3 16-6V42"/></symbol>
+<symbol id="i-report" viewBox="0 0 64 64"><path d="M12 6h28l10 10v42H12z"/><path d="M40 6v10h10"/><path d="M18 26l8 8 6-5 12 14"/><path d="M36 43h8v-8"/></symbol>
+<symbol id="i-chart-up" viewBox="0 0 64 64"><path d="M8 6v50h50"/><path d="M14 44l10-10 8 6 10-14 10-10"/><path d="M42 16h10v10"/></symbol>
+<symbol id="i-scale" viewBox="0 0 64 64"><path d="M32 8v48M18 56h28M10 18h44"/><path d="M10 18l-7 16h14zM54 18l-7 16h14z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 64 64"><path d="M4 32s10-18 28-18 28 18 28 18-10 18-28 18S4 32 4 32z"/><circle cx="32" cy="32" r="8"/></symbol>
+<symbol id="i-chat" viewBox="0 0 64 64"><path d="M8 10h48v32H28L14 54V42H8z"/><path d="M18 22h28M18 31h18"/></symbol>
+<symbol id="i-video" viewBox="0 0 64 64"><rect x="4" y="16" width="38" height="32" rx="5"/><path d="M42 28l16-10v28L42 36z"/></symbol>
+<symbol id="i-handshake" viewBox="0 0 64 64"><path d="M2 22h10l8 22"/><path d="M62 22H52l-8 22"/><path d="M20 26l10-6c3-2 6-2 9 0l5 4"/><path d="M44 24l-10 7c-2 1.5-5 1-6-1-1-2 0-4 2-5"/><path d="M20 44l6 6c2 2 4 2 6 0M26 40l7 7c2 2 4 2 6 0M32 36l7 7c2 2 4 1 5-1"/></symbol>
+<symbol id="i-mic" viewBox="0 0 64 64"><rect x="23" y="5" width="18" height="32" rx="9"/><path d="M13 29a19 19 0 0 0 38 0M32 48v10M21 58h22"/></symbol>
+<symbol id="i-gear" viewBox="0 0 64 64"><circle cx="32" cy="32" r="10"/><path d="M32 6v9M32 49v9M6 32h9M49 32h9M13.6 13.6l6.4 6.4M44 44l6.4 6.4M50.4 13.6L44 20M20 44l-6.4 6.4"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="44" rx="5"/><path d="M8 25h48M20 6v12M44 6v12"/><path d="M18 35h7M29 35h7M40 35h7M18 45h7M29 45h7"/></symbol>
+<symbol id="i-check" viewBox="0 0 64 64"><path d="M12 34l13 13 27-28"/></symbol>
+<symbol id="i-building" viewBox="0 0 64 64"><path d="M10 58V8h28v50M38 24h16v34M5 58h54"/><path d="M18 18h4M28 18h4M18 28h4M28 28h4M18 38h4M28 38h4M45 34h3M45 44h3"/></symbol>
+<symbol id="i-pin" viewBox="0 0 64 64"><path d="M32 58S12 38 12 24a20 20 0 0 1 40 0c0 14-20 34-20 34z"/><circle cx="32" cy="24" r="7"/></symbol>
+<symbol id="i-form" viewBox="0 0 64 64"><rect x="12" y="5" width="40" height="54" rx="5"/><path d="M20 17h24M20 27h24M20 37h13"/><path d="M34 47l5 5 9-10"/></symbol>
+<symbol id="i-heart" viewBox="0 0 64 64"><path d="M32 54S8 40 8 22a12 12 0 0 1 24-5 12 12 0 0 1 24 5c0 18-24 32-24 32z"/></symbol>
+<symbol id="i-star" viewBox="0 0 64 64"><path d="M32 6l7.6 16.4L58 24.6 44.6 37l3.6 18L32 46.6 15.8 55l3.6-18L6 24.6l18.4-2.2z"/></symbol>
+<symbol id="i-target" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25"/><circle cx="32" cy="32" r="15"/><circle cx="32" cy="32" r="5" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 64 64"><path d="M23 44c0-7-9-11-9-22a18 18 0 0 1 36 0c0 11-9 15-9 22z"/><path d="M24 51h16M27 58h10"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 64 64"><path d="M5 18h54v9a5 5 0 0 0 0 10v9H5v-9a5 5 0 0 0 0-10z"/><path d="M41 20v4M41 30v4M41 40v4"/></symbol>
+<symbol id="i-board" viewBox="0 0 64 64"><rect x="22" y="6" width="38" height="26" rx="3"/><path d="M30 24l7-7 6 5 9-9"/><circle cx="13" cy="26" r="6"/><path d="M3 58c0-11 4-18 10-18s10 7 10 18"/><path d="M18 40l10-6"/></symbol>
+<symbol id="i-seed" viewBox="0 0 64 64"><path d="M32 58V34"/><path d="M32 38c0-10-7-15-17-15 0 10 7 15 17 15z"/><path d="M32 32c0-9 7-14 16-14 0 9-7 14-16 14z"/><path d="M16 58h32"/></symbol>
+<symbol id="i-net" viewBox="0 0 64 64"><circle cx="32" cy="14" r="7"/><circle cx="12" cy="48" r="7"/><circle cx="52" cy="48" r="7"/><circle cx="32" cy="38" r="5"/><path d="M32 21v12M28 41l-11 4M36 41l11 4M18 44l10-14M46 44L36 30"/></symbol>
+<symbol id="i-door" viewBox="0 0 64 64"><path d="M14 58V8h30v50"/><path d="M44 14h8v44M6 58h52"/><circle cx="37" cy="34" r="2.5" fill="currentColor"/></symbol>
+<symbol id="i-room" viewBox="0 0 64 64"><rect x="6" y="8" width="52" height="22" rx="3"/><circle cx="16" cy="44" r="5"/><circle cx="32" cy="44" r="5"/><circle cx="48" cy="44" r="5"/><path d="M8 60c0-6 4-9 8-9s8 3 8 9M24 60c0-6 4-9 8-9s8 3 8 9M40 60c0-6 4-9 8-9s8 3 8 9"/></symbol>
+<symbol id="i-term" viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="44" rx="5"/><path d="M16 26l8 6-8 6"/><path d="M30 40h14"/></symbol>
+<symbol id="i-folder" viewBox="0 0 64 64"><path d="M6 16h18l6 6h28v30H6z"/></symbol>
+<symbol id="i-file" viewBox="0 0 64 64"><path d="M16 6h22l12 12v40H16z"/><path d="M38 6v12h12"/><path d="M24 32h18M24 40h18M24 48h12"/></symbol>
+<symbol id="i-down" viewBox="0 0 64 64"><path d="M32 8v32"/><path d="M20 28l12 12 12-12"/><path d="M10 46v8h44v-8"/></symbol>
+<symbol id="i-key" viewBox="0 0 64 64"><circle cx="20" cy="32" r="10"/><path d="M30 32h26M48 32v8M56 32v6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 64 64"><rect x="12" y="28" width="40" height="28" rx="4"/><path d="M20 28v-8a12 12 0 0 1 24 0v8"/></symbol>
+<symbol id="i-undo" viewBox="0 0 64 64"><path d="M20 18 8 30l12 12"/><path d="M8 30h30a16 16 0 0 1 0 32H24"/></symbol>
+<symbol id="i-bot" viewBox="0 0 64 64"><rect x="12" y="20" width="40" height="32" rx="8"/><circle cx="24" cy="36" r="4"/><circle cx="40" cy="36" r="4"/><path d="M32 8v12"/><circle cx="32" cy="8" r="3"/></symbol>
+<symbol id="i-book" viewBox="0 0 64 64"><path d="M8 12h18a6 6 0 0 1 6 6v36a6 6 0 0 0-6-6H8z"/><path d="M56 12H38a6 6 0 0 0-6 6v36a6 6 0 0 1 6-6h18z"/></symbol>
+<symbol id="i-x" viewBox="0 0 64 64"><path d="M16 16l32 32M48 16 16 48"/></symbol>
+<symbol id="i-tri" viewBox="0 0 64 64"><path d="M32 8 58 54H6z"/><path d="M32 26v12M32 46v1"/></symbol>
+<symbol id="i-slash" viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="44" rx="5"/><path d="M36 20 26 44"/></symbol>
+
+</defs></svg>
+<div id="viewport"><div id="stage"><div id="progress"></div>
+<!-- 01 表紙 -->
+<section class="slide" data-n="title">
+  <div class="cover">
+    <div class="cover-photos one">
+      <div class="cph"><div class="pbg" style="background-image:url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1600&q=70&auto=format&fit=crop')"></div><span class="credit">Photo: Adi Goldstein / Unsplash</span>
+        <div class="cv-term fade d2"><div class="tbar"><i></i><i></i><i></i></div><code><b>$</b> claude</code><code class="dim">&gt; このフォルダの中身を教えて</code><code class="ok">● 3つのファイルを読みました…</code></div>
+      </div>
+    </div>
+    <div class="cover-text">
+      <div class="kicker fade d1">はじめての人向け ｜ 2026年12月11日時点 ｜ Anthropic公式ドキュメントで確認済み</div>
+      <h1 class="fade d2">Claude Code <span class="hl2">はじめてガイド</span></h1>
+      <p class="sub fade d3">入れる → 話しかける → 任せ方を決める → 覚えさせる。まずはこの4つだけ。</p>
+    </div>
+    <div class="brandbar"></div>
+  </div>
+</section>
+
+<!-- 02 画像の判定 -->
+<section class="slide" data-n="verdict" data-steps="3">
+  <header class="hd"><span class="chap">はじめに</span><h2>拾った「Claude完全マスター講座」は、丸暗記しなくてよい</h2></header>
+  <div class="body">
+    <p class="lead fade d1">結論：<b class="hl">骨組みのヒントとして一部だけ使い、手順は公式ドキュメントを正とします。</b>理由は次の3つです。</p>
+    <div class="g3 verdict">
+      <div class="vc mo" data-s="1" style="--c:var(--b6)"><div class="vh"><svg class="ico"><use href="#i-x"/></svg>実在しないコマンドがある</div>
+        <p><code>/summarize</code> <code>/rewrite</code> <code>/translate</code> <code>/critique</code> などは、Claude Code の組み込みコマンド一覧にありません。</p>
+        <p class="note">「要約して」と普通に頼めば同じことができます。</p></div>
+      <div class="vc mo" data-s="2" style="--c:var(--b5)"><div class="vh"><svg class="ico"><use href="#i-tri"/></svg>中身の大半はチャット全般の話</div>
+        <p>10章のうち Claude Code の章は8章だけ。インストール・権限・CLAUDE.md など、始めるのに必要な手順が載っていません。</p>
+        <p class="note">章番号も重複（6章「61〜60」と7章「61〜70」）。</p></div>
+      <div class="vc mo" data-s="3" style="--c:var(--b3)"><div class="vh"><svg class="ico"><use href="#i-check"/></svg>使える部分もある</div>
+        <p>「プロンプトの構成要素（役割・文脈・タスク・制約・出力形式）」や「初心者がやりがちな間違い」は、公式のコツとも矛盾しません。</p>
+        <p class="note">p.15 でこの部分だけ取り込みます。</p></div>
+    </div>
+    <p class="hint fade d4" style="margin-top:14px">→ で1つずつ表示。出典：code.claude.com/docs/en/commands（組み込みコマンド一覧、2026-12-11確認）</p>
+  </div>
+</section>
+
+<!-- 03 Claude Codeとは -->
+<section class="slide" data-n="what" data-steps="4">
+  <header class="hd"><span class="chap">1. Claude Codeとは</span><h2>チャットは「答える」、Claude Code は「手を動かす」</h2></header>
+  <div class="body g2" style="grid-template-columns:420px 1fr;align-items:center">
+    <div>
+      <div class="cmp fade d1"><div class="ch"><svg class="ico"><use href="#i-chat"/></svg><b>Claude（チャット）</b></div><p>質問に文章で答える。ファイルは自分で貼り付けて渡す。</p></div>
+      <div class="cmp hi fade d2"><div class="ch"><svg class="ico"><use href="#i-bot"/></svg><b>Claude Code</b></div><p>指定した<b>フォルダの中身を自分で読み</b>、ファイルを書き換え、コマンドを実行して、結果を確かめるところまでやる。</p></div>
+      <p class="hint fade d3" style="margin-top:10px">公式：「Claude Code reads your project files as needed. You don't have to manually add context.」</p>
+    </div>
+    <svg class="loop" viewBox="0 0 640 470">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#2B5FA8"/></marker></defs>
+      <g class="lp-you"><circle cx="90" cy="235" r="62" fill="#EAF4FF" stroke="#2B5FA8" stroke-width="3"/><text x="90" y="228" class="lt1">あなた</text><text x="90" y="254" class="lt2">日本語で頼む</text></g>
+      <path class="lp-in" d="M152 235 H232" stroke="#2B5FA8" stroke-width="4" fill="none" marker-end="url(#ar)"/>
+      <g class="lnode" data-s="1"><rect x="250" y="40" width="200" height="86" rx="14"/><text x="350" y="78" class="lt1">① 読む</text><text x="350" y="104" class="lt2">フォルダのファイルを調べる</text></g>
+      <g class="lnode" data-s="2"><rect x="430" y="192" width="200" height="86" rx="14"/><text x="530" y="230" class="lt1">② 書く・実行</text><text x="530" y="256" class="lt2">編集／コマンド実行</text></g>
+      <g class="lnode" data-s="3"><rect x="250" y="344" width="200" height="86" rx="14"/><text x="350" y="382" class="lt1">③ 確かめる</text><text x="350" y="408" class="lt2">結果を見て直す</text></g>
+      <path class="larc" data-s="2" d="M450 90 Q520 110 530 185" stroke="#40B69A" stroke-width="4" fill="none" marker-end="url(#ar)"/>
+      <path class="larc" data-s="3" d="M530 285 Q520 370 456 386" stroke="#40B69A" stroke-width="4" fill="none" marker-end="url(#ar)"/>
+      <path class="larc" data-s="4" d="M250 380 Q200 235 250 90" stroke="#F88039" stroke-width="4" fill="none" stroke-dasharray="8 8" marker-end="url(#ar)"/>
+      <g class="lnode ask" data-s="4"><rect x="160" y="200" width="150" height="70" rx="35"/><text x="235" y="231" class="lt1 s">必要なら</text><text x="235" y="254" class="lt2">あなたに確認</text></g>
+    </svg>
+  </div>
+</section>
+
+<!-- 04 準備 -->
+<section class="slide" data-n="prep">
+  <header class="hd"><span class="chap">2. 準備</span><h2>始める前にそろえるのは3つだけ</h2></header>
+  <div class="body">
+    <div class="g3 prep">
+      <div class="card pc fade d1" style="--c:var(--b1)"><svg class="ico big"><use href="#i-key"/></svg><b>① 有料のClaudeアカウント</b><p>Pro・Max・Ultra・Team・Enterprise のどれか。<br>または Claude Console（API・前払い）。</p><p class="note">無料プランでは使えません（アプリでは「アップグレード」の案内が出ます）。</p></div>
+      <div class="card pc fade d2" style="--c:var(--b3)"><svg class="ico big"><use href="#i-pc"/></svg><b>② パソコン</b><p>Mac・Windows・Linux。<br>アプリ版ならターミナル操作は不要。</p><p class="note">Windowsでターミナル版を使うなら「Git for Windows」を入れておくのが公式の推奨。</p></div>
+      <div class="card pc fade d3" style="--c:var(--b6)"><svg class="ico big"><use href="#i-folder"/></svg><b>③ 作業用のフォルダ</b><p>Claude Code は「フォルダ単位」で働きます。<br>最初は練習用の小さなフォルダで。</p><p class="note">大事なファイルは、試す前にコピーを取っておくと安心（推奨・筆者の判断）。</p></div>
+    </div>
+    <p class="hint fade d4" style="margin-top:16px">出典：Quickstart「Before you begin」／Desktop quickstart（code.claude.com/docs）</p>
+  </div>
+</section>
+
+<!-- 05 2つの使い方 -->
+<section class="slide" data-n="route" data-steps="2">
+  <header class="hd"><span class="chap">2. 準備</span><h2>使い方は2通り。初心者はアプリ版から</h2></header>
+  <div class="body">
+    <div class="g2 route">
+      <div class="rt mo" data-s="1" style="--c:var(--b3)"><div class="rh"><svg class="ico"><use href="#i-pc"/></svg><div><b>A. デスクトップアプリ（Codeタブ）</b><span class="tag g">おすすめ</span></div></div>
+        <ul><li>Claudeアプリをダウンロードしてログイン</li><li>サイドバー上部の <b>Code</b> タブを開く</li><li>フォルダを選んで、入力欄に頼むだけ</li><li>変更前後の差分を画面で確認できる</li></ul>
+        <p class="note">公式：アプリに Claude Code が入っているので、Node.js や CLI の導入は不要。</p></div>
+      <div class="rt mo" data-s="2" style="--c:var(--b1)"><div class="rh"><svg class="ico"><use href="#i-term"/></svg><div><b>B. ターミナル（CLI）</b><span class="tag">慣れたら</span></div></div>
+        <ul><li>コマンド1行でインストール</li><li>フォルダに移動して <code>claude</code> と打つ</li><li>キー操作が速く、機能が一番そろっている</li><li>VS Code など編集ソフトの中でも使える</li></ul>
+        <p class="note">初めてターミナルを触る人向けに公式「Terminal guide」あり。</p></div>
+    </div>
+    <p class="lead fade d3" style="margin-top:14px;font-size:15px"><b>アプリ版をすすめる理由：</b>黒い画面のコマンドを覚えずに始められ、変更点が画面で見えるので「何をされたか」が分かりやすいから（※おすすめは筆者の判断）。</p>
+  </div>
+</section>
+
+<!-- 06 アプリ版の手順 -->
+<section class="slide" data-n="app" data-steps="5">
+  <header class="hd"><span class="chap">3. 始め方 A</span><h2>アプリ版：5ステップで最初の一言まで</h2></header>
+  <div class="body">
+    <div class="flow">
+      <div class="fs" data-s="1" style="--c:var(--b1)"><span class="n">STEP 1</span><svg class="ico"><use href="#i-down"/></svg>アプリを<br>ダウンロード</div><div class="fa" data-s="2" style="--c:var(--b1)">▶</div>
+      <div class="fs" data-s="2" style="--c:var(--b2)"><span class="n">STEP 2</span><svg class="ico"><use href="#i-key"/></svg>起動して<br>ログイン</div><div class="fa" data-s="3" style="--c:var(--b2)">▶</div>
+      <div class="fs" data-s="3" style="--c:var(--b3)"><span class="n">STEP 3</span><svg class="ico"><use href="#i-slash"/></svg>サイドバーの<br><b>Code</b>タブ</div><div class="fa" data-s="4" style="--c:var(--b3)">▶</div>
+      <div class="fs" data-s="4" style="--c:var(--b4)"><span class="n">STEP 4</span><svg class="ico"><use href="#i-folder"/></svg><b>Local</b>を選び<br>Open folder…</div><div class="fa" data-s="5" style="--c:var(--b4)">▶</div>
+      <div class="fs last" data-s="5" style="--c:var(--b6)"><span class="n">STEP 5</span><svg class="ico"><use href="#i-chat"/></svg>入力欄に<br>頼む</div>
+    </div>
+    <div class="g2" style="margin-top:20px;grid-template-columns:1.15fr 1fr">
+      <div class="card fade d2"><div class="t3"><svg class="ico" style="width:24px;height:24px;color:var(--b1)"><use href="#i-search"/></svg>各ステップのポイント</div>
+        <ul class="pl"><li>1：公式ページからMac版／Windows版を入手（Linuxはベータ版）</li><li>3：アイコンしか出ないときは、カーソルを乗せると名前が出る</li><li>4：入力欄の下の「環境」で <b>Local</b> を選ぶ（自分のPCで動く）</li><li>5：モデルは入力欄の下で選べる。最初はそのままでOK</li></ul></div>
+      <div class="card fade d3"><div class="t3"><svg class="ico" style="width:24px;height:24px;color:var(--warnT)"><use href="#i-warning"/></svg>Codeタブで止まったら</div>
+        <ul class="pl"><li><b>アップグレードの案内</b> → 有料プランが必要</li><li><b>オンラインでサインインの案内</b> → サインイン後、アプリを再起動</li><li><b>403エラー</b> → 公式の認証トラブル対処ページへ</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 ターミナル版 -->
+<section class="slide" data-n="cli" data-steps="3">
+  <header class="hd"><span class="chap">3. 始め方 B</span><h2>ターミナル版：入れる → 確かめる → 起動する</h2></header>
+  <div class="body">
+    <div class="g3 cli">
+      <div class="ck2 mo" data-s="1" style="--c:var(--b1)"><div class="ckh"><span>1</span>インストール（OSごとに1行）</div>
+        <div class="code"><em>Mac・Linux・WSL</em>curl -fsSL https://claude.ai/install.sh | bash</div>
+        <div class="code"><em>Windows PowerShell</em>irm https://claude.ai/install.ps1 | iex</div>
+        <div class="code"><em>Windows CMD</em>curl -fsSL https://claude.ai/install.cmd -o install.cmd &amp;&amp; install.cmd &amp;&amp; del install.cmd</div>
+        <p class="note">ダウンロード中は進み具合が表示されません。待つだけでOK。</p></div>
+      <div class="ck2 mo" data-s="2" style="--c:var(--b3)"><div class="ckh"><span>2</span>新しいターミナルで確認</div>
+        <div class="code">claude --version</div>
+        <p>バージョン番号と <code>(Claude Code)</code> が出れば成功。</p>
+        <p class="note">「claude が見つからない」と出たら、PATHの設定が必要（p.14）。</p></div>
+      <div class="ck2 mo" data-s="3" style="--c:var(--b6)"><div class="ckh"><span>3</span>フォルダへ移動して起動</div>
+        <div class="code">cd 作業フォルダの場所<br>claude</div>
+        <p>初回はブラウザが開いてログイン。<br>ログインは保存されるので次回から不要。</p>
+        <p class="note">アカウントを切り替えるときは、起動中に <code>/login</code>。</p></div>
+    </div>
+    <p class="hint fade d4" style="margin-top:12px">ほかの入れ方：Mac は <code>brew install --cask claude-code</code>、Windows は <code>winget install Anthropic.ClaudeCode</code>（この2つは自動更新されないので定期的にアップグレード）。出典：Quickstart</p>
+  </div>
+</section>
+
+<!-- 08 最初の指示 -->
+<section class="slide" data-n="first" data-steps="2">
+  <header class="hd"><span class="chap">4. 話しかけ方</span><h2>最初の一言は「調べて」から。頼むときは具体的に</h2></header>
+  <div class="body g2" style="grid-template-columns:1fr 1.1fr">
+    <div class="card fade d1"><div class="t3"><svg class="ico" style="width:24px;height:24px;color:var(--b1)"><use href="#i-search"/></svg>まず、見てもらう（何も変わらない）</div>
+      <div class="bub">このフォルダには何が入っている？</div>
+      <div class="bub">この表の列はそれぞれ何を表している？</div>
+      <div class="bub">Claude Code で何ができる？</div>
+      <p class="note" style="margin-top:8px">日本語でそのまま通じます。公式も最初の例として「what does this project do?」を挙げています。</p></div>
+    <div>
+      <div class="vs mo" data-s="1"><span class="tag w">あいまい</span><div class="bub bad">表を直して</div></div>
+      <div class="vs mo" data-s="2"><span class="tag g">具体的</span><div class="bub good">12月の経費一覧.csv で、日付が空の行を探して一覧にして。<br>ファイルはまだ直さないで。</div>
+        <ul class="pl" style="margin-top:8px"><li><b>どのファイル</b>か名前を出す</li><li><b>何をしてほしいか</b>を1つに絞る</li><li><b>やってほしくないこと</b>も書く</li><li>大きな作業は「1.〜 2.〜 3.〜」と分ける</li></ul></div>
+      <p class="hint fade d3">公式の初心者向けのコツ：Be specific／Use step-by-step instructions／Let Claude explore first</p>
+    </div>
+  </div>
+</section>
+
+<!-- 09 権限モード -->
+<section class="slide" data-n="perm" data-steps="4">
+  <header class="hd"><span class="chap">5. 任せ方を決める</span><h2>「どこまで聞かずにやってよいか」は権限モードで決まる</h2></header>
+  <div class="body">
+    <div class="g4 modes">
+      <div class="md mo" data-s="1" style="--c:var(--b1)"><svg class="ico"><use href="#i-shield"/></svg><b>Manual</b><small>default</small><p>ファイル編集やコマンド実行の前に、毎回あなたに確認する。</p><span class="lv">慎重</span></div>
+      <div class="md mo" data-s="2" style="--c:var(--b3)"><svg class="ico"><use href="#i-file"/></svg><b>Accept edits</b><small>acceptEdits</small><p>フォルダ内のファイル編集は自動で通す。</p><span class="lv">ふつう</span></div>
+      <div class="md mo" data-s="3" style="--c:var(--b4)"><svg class="ico"><use href="#i-search"/></svg><b>Plan</b><small>plan</small><p>調べて計画を出すだけ。大きな変更の前に使う。</p><span class="lv">相談だけ</span></div>
+      <div class="md mo" data-s="4" style="--c:var(--b6)"><svg class="ico"><use href="#i-bot"/></svg><b>Auto</b><small>auto</small><p>確認なしで進め、裏で別の仕組みが危ない操作を止める。</p><span class="lv">おまかせ</span></div>
+    </div>
+    <div class="g2" style="margin-top:16px;grid-template-columns:1.2fr 1fr">
+      <div class="card fade d2"><div class="t3"><span class="kbd">Shift</span>+<span class="kbd">Tab</span>で切り替え（ターミナル版）</div>
+        <p class="lead" style="font-size:15px">今のモードは画面下に「⏸ manual mode on」などと表示されます。アプリ版は入力欄の下で選びます。<br><b>v2.1.283以降は、ターミナル版・VS Code版の最初のモードが Auto</b> です。</p></div>
+      <div class="card fade d3" style="border-color:var(--b3)"><div class="t3" style="color:var(--okT)">初心者へのおすすめ（筆者の判断）</div>
+        <p class="lead" style="font-size:15px">慣れるまでは <b>Manual</b>（または Plan で計画を見てから）。確認画面で中身を読んで「Yes」を押す練習になるからです。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 CLAUDE.md -->
+<section class="slide" data-n="claudemd" data-steps="3">
+  <header class="hd"><span class="chap">6. 覚えさせる</span><h2>毎回言うことは CLAUDE.md に書いておく</h2></header>
+  <div class="body g2" style="grid-template-columns:1fr 1.05fr">
+    <div>
+      <p class="lead fade d1">Claude Code は毎回まっさらな状態で始まります。<b class="hl">CLAUDE.md</b> は起動のたびに読まれる「申し送りメモ」です。</p>
+      <div class="tree fade d2">
+        <div class="tr mo" data-s="1" style="--c:var(--b1)"><svg class="ico"><use href="#i-user"/></svg><code>~/.claude/CLAUDE.md</code><span>自分用・全フォルダ共通</span></div>
+        <div class="tr mo" data-s="2" style="--c:var(--b3)"><svg class="ico"><use href="#i-users"/></svg><code>./CLAUDE.md</code><span>このフォルダ用・チームで共有</span></div>
+        <div class="tr mo" data-s="3" style="--c:var(--b6)"><svg class="ico"><use href="#i-lock"/></svg><code>./CLAUDE.local.md</code><span>このフォルダの自分だけのメモ</span></div>
+      </div>
+      <p class="hint fade d3" style="margin-top:10px">複数あるときは上書きではなく、全部つなげて読まれます。</p>
+    </div>
+    <div>
+      <div class="card fade d2"><div class="t3"><span class="kbd">/init</span>で下書きを自動作成</div><p class="lead" style="font-size:15px">フォルダの中身を調べて CLAUDE.md を作ってくれます。すでにある場合は上書きせず、改善案を出します。</p></div>
+      <div class="memo fade d3"><div class="mh">CLAUDE.md の例</div><pre># このフォルダについて
+CLCの経理資料。freeeから出したCSVを置く。
+
+# ルール
+- 元のCSVは書き換えない。結果は reports/ に出す
+- 金額は税込で扱う
+- 税務の判断は断定しない</pre></div>
+      <p class="hint fade d4" style="margin-top:8px">目安は1ファイル200行以内（長いほど守られにくい）。編集は <code>/memory</code> から。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 コマンド -->
+<section class="slide" data-n="cmds">
+  <header class="hd"><span class="chap">7. 本物のコマンド</span><h2>入力欄で「/」を打つと一覧が出る。まず覚えるのはこの12個</h2></header>
+  <div class="body">
+    <div class="cmdgrid">
+      <div class="cg fade d1" style="--c:var(--b1)"><h4>困ったとき</h4>
+        <div class="cm"><code>/help</code><span>使えるコマンドを表示</span></div>
+        <div class="cm"><code>/doctor</code><span>インストールや設定の不具合を点検</span></div>
+        <div class="cm"><code>/usage</code><span>使った量・プランの上限を確認</span></div></div>
+      <div class="cg fade d2" style="--c:var(--b3)"><h4>会話を整える</h4>
+        <div class="cm"><code>/clear</code><span>新しい会話を始める</span></div>
+        <div class="cm"><code>/compact</code><span>これまでの会話を要約して軽くする</span></div>
+        <div class="cm"><code>/resume</code><span>前の会話の続きを開く</span></div></div>
+      <div class="cg fade d3" style="--c:var(--b6)"><h4>やり直す・決める</h4>
+        <div class="cm"><code>/rewind</code><span>会話やファイルを前の時点に戻す</span></div>
+        <div class="cm"><code>/permissions</code><span>許可・禁止のルールを管理</span></div>
+        <div class="cm"><code>/model</code><span>使うモデルを切り替える</span></div></div>
+      <div class="cg fade d4" style="--c:var(--b4)"><h4>覚えさせる・広げる</h4>
+        <div class="cm"><code>/init</code><span>CLAUDE.md の下書きを作る</span></div>
+        <div class="cm"><code>/memory</code><span>CLAUDE.md を開いて編集</span></div>
+        <div class="cm"><code>/skills</code><span>使えるスキルの一覧</span></div></div>
+    </div>
+    <p class="hint fade d5" style="margin-top:12px">終了は <code>/exit</code>。コマンドは文の先頭に書いたときだけ動きます。出典：Commands reference（2026-12-11確認）。バージョンで増減するので、最新は <code>/help</code> で確認。</p>
+  </div>
+</section>
+
+<!-- 12 キー操作 -->
+<section class="slide" data-n="keys">
+  <header class="hd"><span class="chap">7. 本物のコマンド</span><h2>ターミナル版で知っておくと安心なキー操作</h2></header>
+  <div class="body">
+    <div class="g3 keys">
+      <div class="ky fade d1"><div><span class="kbd">Esc</span></div><b>止める</b><p>作業中の Claude をその場で止めて、指示を出し直せる。それまでの作業は残る。</p></div>
+      <div class="ky fade d1"><div><span class="kbd">Esc</span> <span class="kbd">Esc</span></div><b>戻す</b><p>入力欄が空のときに2回押すと、巻き戻しメニュー（/rewind）が開く。</p></div>
+      <div class="ky fade d2"><div><span class="kbd">Shift</span>+<span class="kbd">Tab</span></div><b>任せ方を切り替え</b><p>権限モードを順番に切り替える（p.9）。</p></div>
+      <div class="ky fade d2"><div><span class="kbd">@</span>ファイル名</div><b>ファイルを指名</b><p>「@経費.csv を見て」のように、対象をはっきり渡せる。</p></div>
+      <div class="ky fade d3"><div><span class="kbd">\</span>+<span class="kbd">Enter</span></div><b>改行</b><p>どのターミナルでも使える改行。<span class="kbd sm">Ctrl</span>+<span class="kbd sm">J</span> でも可。</p></div>
+      <div class="ky fade d3"><div><span class="kbd">Ctrl</span>+<span class="kbd">C</span></div><b>中断・終了</b><p>実行中は中断。何もしていないときは入力を消し、もう一度押すと終了。</p></div>
+    </div>
+    <p class="hint fade d4" style="margin-top:14px">ほかに：<span class="kbd sm">↑</span> で前の入力を呼び出し、先頭に <code>!</code> を付けるとコマンドを直接実行。出典：Interactive mode（code.claude.com/docs）</p>
+  </div>
+</section>
+
+<!-- 13 スキル -->
+<section class="slide" data-n="skills" data-steps="3">
+  <header class="hd"><span class="chap">8. スキル</span><h2>決まった手順は「スキル」にすると、/名前 で呼び出せる</h2></header>
+  <div class="body g2" style="grid-template-columns:1fr 1fr">
+    <div>
+      <p class="lead fade d1">スキル＝<b class="hl">手順書を1つのファイル（SKILL.md）にしたもの</b>。関係する場面では Claude が自分で使い、<code>/スキル名</code> で直接呼ぶこともできます。</p>
+      <div class="sk mo" data-s="1" style="--c:var(--b1)"><b>置き場所</b><div class="cm"><code>~/.claude/skills/名前/SKILL.md</code><span>自分の全フォルダで使う</span></div><div class="cm"><code>.claude/skills/名前/SKILL.md</code><span>このフォルダ（チーム共有）</span></div></div>
+      <div class="sk mo" data-s="3" style="--c:var(--b3)"><b>CLCではもう1つある</b><p style="font-size:14px;color:var(--ink2)">経理の雛形に <code>monthly-expense-check</code>（月次の経費チェック）を作成済み。<code>/monthly-expense-check</code> で呼び出す形です。</p></div>
+    </div>
+    <div class="memo mo" data-s="2"><div class="mh">SKILL.md の最小の形</div><pre>---
+name: monthly-expense-check
+description: 月次の経費チェック。
+  freeeの仕訳CSVを確認するときに使う
+---
+
+1. input/ のCSVを読む
+2. 日付・金額・科目の空欄を探す
+3. 結果を reports/ に書く
+4. 元のCSVは変更しない</pre>
+      <p class="note" style="margin:8px 14px 12px">description（いつ使うか）が一番大事。Claude はこれを見て使うか判断します。</p></div>
+  </div>
+</section>
+
+<!-- 14 つまずき -->
+<section class="slide" data-n="trouble">
+  <header class="hd"><span class="chap">9. つまずきポイント</span><h2>よくある詰まり方と、公式の対処</h2></header>
+  <div class="body">
+    <div class="g3 tb">
+      <div class="tc fade d1"><b>「claude が見つからない」</b><p>新しいターミナルを開き直す。それでもダメなら、インストール先がPATHに入っていない → 公式「Troubleshoot installation」の手順で直す。</p></div>
+      <div class="tc fade d1"><b>Windowsで入れられない</b><p><code>'&amp;&amp;' is not a valid…</code> → 今いるのはPowerShell。<code>'irm' is not recognized</code> → 今いるのはCMD。合う方のコマンドを使う。</p></div>
+      <div class="tc fade d2"><b>Codeタブが使えない</b><p>アップグレードの案内＝無料プラン。有料プランへの切り替えが必要。</p></div>
+      <div class="tc fade d2"><b>話が長くなって精度が落ちた</b><p>話題を変えるなら <code>/clear</code>、続けるなら <code>/compact</code>。今の使用量は <code>/context</code> で見られる。</p></div>
+      <div class="tc fade d3"><b>変更を取り消したい</b><p><code>/rewind</code>（または Esc を2回）で、会話とファイルを前の時点に戻せる。</p></div>
+      <div class="tc fade d3"><b>CLAUDE.md を守ってくれない</b><p>長すぎ・あいまいが原因になりやすい。200行以内に絞り、<code>/memory</code> で読み込まれているか確認。</p></div>
+    </div>
+    <p class="hint fade d4" style="margin-top:12px">出典：Quickstart／Desktop quickstart／Commands／How Claude remembers your project（code.claude.com/docs、2026-12-11確認）</p>
+  </div>
+</section>
+
+<!-- 15 画像から活かす -->
+<section class="slide" data-n="reuse" data-steps="2">
+  <header class="hd"><span class="chap">10. 拾った画像の活かし方</span><h2>画像から残すのは「頼み方の型」と「失敗例」だけ</h2></header>
+  <div class="body g2" style="grid-template-columns:1fr 1fr">
+    <div class="card mo" data-s="1" style="border-color:var(--b3)"><div class="t3" style="color:var(--okT)"><svg class="ico" style="width:24px;height:24px"><use href="#i-check"/></svg>そのまま使える</div>
+      <div class="five"><span>役割</span><span>文脈</span><span>タスク</span><span>制約</span><span>出力形式</span></div>
+      <p class="lead" style="font-size:15px">頼み方の5要素。p.8 の「具体的に」を分解したものとして使える。</p>
+      <ul class="pl"><li>依頼があいまい・目的がない</li><li>期待する形式を伝えていない</li><li>出力を確認しない</li></ul><p class="note">「初心者がやりがちな間違い」も有効。</p></div>
+    <div class="card mo" data-s="2" style="border-color:var(--b6)"><div class="t3" style="color:var(--warnT)"><svg class="ico" style="width:24px;height:24px"><use href="#i-x"/></svg>置き換える・捨てる</div>
+      <table class="rp"><tr><th>画像の記載</th><th>実際は</th></tr>
+        <tr><td><code>/summarize</code> <code>/translate</code> など8個</td><td>組み込みにはない。「要約して」と普通に頼む。必要なら自分でスキルを作れば /名前 で呼べる</td></tr>
+        <tr><td>章番号 61〜60／61〜70</td><td>番号の重複・誤り</td></tr>
+        <tr><td>「100レッスン」の構成</td><td>チャット全般向け。Claude Code の始め方は本資料 p.4〜13 を使う</td></tr></table></div>
+  </div>
+</section>
+
+<!-- 16 次に -->
+<section class="slide" data-n="next">
+  <header class="hd"><span class="chap">まとめ</span><h2>覚えるより「/help と公式を見る」習慣を</h2></header>
+  <div class="body g2" style="grid-template-columns:1.1fr 1fr">
+    <div>
+      <div class="sum fade d1"><span>1</span><div><b>アプリ版の Code タブ</b>で、練習用フォルダから始める</div></div>
+      <div class="sum fade d2"><span>2</span><div>最初は<b>「調べて」</b>。頼むときは具体的に、1つずつ</div></div>
+      <div class="sum fade d3"><span>3</span><div>慣れるまで<b> Manual / Plan </b>で中身を見てから許可</div></div>
+      <div class="sum fade d4"><span>4</span><div>毎回言うことは<b> CLAUDE.md</b>、決まった手順は<b>スキル</b>に</div></div>
+      <p class="lead fade d5" style="font-size:14px;margin-top:10px">Claude Code は更新が速く、コマンドや既定値が変わります（例：v2.1.283で最初のモードが変更）。丸暗記より、その場で <code>/help</code> や「〜のやり方は？」と本人に聞く方が確実です。</p>
+    </div>
+    <div class="card fade d3"><div class="t3"><svg class="ico" style="width:24px;height:24px;color:var(--b1)"><use href="#i-book"/></svg>公式の情報源</div>
+      <ul class="src"><li><b>Quickstart</b><span>code.claude.com/docs/en/quickstart</span></li><li><b>デスクトップ版の始め方</b><span>code.claude.com/docs/en/desktop-quickstart</span></li><li><b>ターミナル入門</b><span>code.claude.com/docs/en/terminal-guide</span></li><li><b>コマンド一覧</b><span>code.claude.com/docs/en/commands</span></li><li><b>無料講座 Claude Code 101</b><span>academy.claude.com</span></li></ul></div>
+  </div>
+</section>
+
+</div></div>
+<div id="nav"><button id="bPrev" aria-label="前へ">◀</button><button id="bNext" aria-label="次へ">▶</button><button class="wide" id="bNotes">台本</button><button class="wide" id="bFull">全画面</button></div>
+<div id="notes"><h4 id="notesHead">台本</h4><div id="notesBody"></div></div>
+<div id="help">← → でスライド移動・N で台本・F で全画面</div>
+<div class="notes-src" id="notes-title"><p>はじめて Claude Code を使う人向けのまとめです。2026年12月11日時点で、Anthropic の公式ドキュメント（code.claude.com/docs）を確認して書いています。</p>
+<p>→キー（スマホは▶）で進みます。図がある画面は、押すたびに1段ずつ表示されます。</p>
+<p>「筆者の判断」「推奨」と書いた所は、公式の記載ではなく、この資料の作り手のおすすめです。</p></div>
+<div class="notes-src" id="notes-verdict"><p>拾った画像「Claude完全マスター講座」を正確に覚えるべきか、への答えは「いいえ」です。</p>
+<p>理由1：/summarize、/rewrite、/translate、/expand、/shorten、/format_as、/generate_ideas、/critique は、Claude Code の組み込みコマンド一覧（Commands reference）にありません。</p>
+<p>理由2：10章のうち Claude Code の章は8章だけで、残りはチャット全般の話です。インストール・権限・CLAUDE.md など始めるのに必要な手順がありません。章番号も6章「61〜60」と7章「61〜70」が重なっています。</p>
+<p>理由3：ただし「プロンプトの構成要素」や「初心者がやりがちな間違い」は公式のコツと矛盾しないので、そこだけ使います（p.15）。</p>
+<p>※画像の作成者や出どころは確認できていません。</p></div>
+<div class="notes-src" id="notes-what"><p>Claude（チャット）は、質問に文章で答えるのが基本です。Claude Code は、指定したフォルダのファイルを自分で読み、書き換え、コマンドを実行し、結果を確かめるところまで進めます。</p>
+<p>公式の説明では「必要に応じてプロジェクトのファイルを読むので、自分で文脈を貼り付ける必要はない」とされています。</p>
+<p>図の「必要ならあなたに確認」の部分は、次の「権限モード」（p.9）で、どこまで聞かずに進めるかを決められます。</p></div>
+<div class="notes-src" id="notes-prep"><p>必要なのは、有料のClaudeアカウント、パソコン、作業用フォルダの3つです。</p>
+<p>アカウントは Pro・Max・Ultra・Team・Enterprise のいずれか、または Claude Console（APIの前払いクレジット）、またはクラウド事業者経由です（Quickstart「Before you begin」）。アプリ版のCodeタブでは、無料プランだとアップグレードの案内が出ます。</p>
+<p>Windowsでターミナル版を使う場合、公式は Git for Windows を推奨しています（無い場合は PowerShell で動きます）。</p>
+<p>練習用フォルダから始め、大事なファイルはコピーを取っておくのは、この資料の作り手のおすすめです。</p></div>
+<div class="notes-src" id="notes-route"><p>使い方は大きく2つ。デスクトップアプリの Code タブと、ターミナル（CLI）です。ほかに Web（claude.ai/code）、VS Code・JetBrains の拡張もあります。</p>
+<p>アプリ版は Claude Code が同梱されていて、Node.js や CLI のインストールは不要です（Desktop quickstart）。</p>
+<p>初心者にアプリ版をすすめるのは、コマンドを覚えずに始められ、変更点が差分として画面で見えるからです。これは筆者の判断です。</p></div>
+<div class="notes-src" id="notes-app"><p>アプリ版の手順です。</p>
+<p>1. 公式ページから Mac 版または Windows 版をダウンロードして入れる（Linux はベータ版で apt から）。</p>
+<p>2. 起動して Anthropic アカウントでサインイン。</p>
+<p>3. サイドバー上部の Code タブを開く。アイコンだけのときはカーソルを乗せると名前が出ます。</p>
+<p>4. 入力欄の下の環境選択で Local の一番上を選び、隣のフォルダ選択から Open folder… で作業フォルダを選ぶ。</p>
+<p>5. 必要ならモデルを選び、入力欄にやってほしいことを書く。</p>
+<p>Codeタブで止まった場合：アップグレード案内は有料プランが必要、オンラインでサインインの案内はサインイン後に再起動、403エラーは公式の認証トラブル対処へ。</p></div>
+<div class="notes-src" id="notes-cli"><p>ターミナル版の手順です。コマンドは公式 Quickstart の記載どおりです。</p>
+<p>1. OSに合わせて1行のインストールコマンドを実行。ダウンロード中は進捗が出ません。</p>
+<p>2. 新しいターミナルを開いて claude --version。バージョン番号と (Claude Code) が出れば成功。</p>
+<p>3. cd で作業フォルダへ移動して claude と打つ。初回はブラウザでログイン。ログインは保存されます。アカウントを変えるときは起動中に /login。</p>
+<p>Homebrew（brew install --cask claude-code）と WinGet（winget install Anthropic.ClaudeCode）でも入れられますが、自動更新されないので定期的にアップグレードが必要です。公式の推奨はネイティブインストール（自動更新あり）です。</p></div>
+<div class="notes-src" id="notes-first"><p>最初は、何も変えない「調べて」系の質問から始めると安全です。公式 Quickstart も最初の例に「このプロジェクトは何をするもの？」を挙げています。</p>
+<p>頼むときは具体的に。公式の初心者向けのコツは「具体的に頼む」「手順に分ける」「先に調べさせる」の3つです。</p>
+<p>悪い例「表を直して」、良い例「12月の経費一覧.csv で、日付が空の行を探して一覧にして。ファイルはまだ直さないで。」</p>
+<p>例のファイル名は説明用の架空のものです。</p></div>
+<div class="notes-src" id="notes-perm"><p>権限モードは「どこまで聞かずに進めてよいか」の設定です。主に4つ。</p>
+<p>Manual（default）：編集やコマンド実行の前に確認。Accept edits：フォルダ内のファイル編集を自動で通す。Plan：調べて計画を出す。Auto：確認なしで進め、裏の分類器が危ない操作を止める。</p>
+<p>ほかに、上級者向けの dontAsk と bypassPermissions がありますが、初心者は使わなくてよいものです。</p>
+<p>ターミナル版は Shift+Tab で切り替え。v2.1.283以降、ターミナル版とVS Code版の最初のモードは Auto です（Permission modes）。</p>
+<p>慣れるまで Manual か Plan をすすめるのは筆者の判断です。確認画面を読む習慣がつくためです。</p></div>
+<div class="notes-src" id="notes-claudemd"><p>Claude Code はセッションごとにまっさらな状態から始まります。CLAUDE.md は起動時に読み込まれる指示書です。</p>
+<p>置き場所は3つ。~/.claude/CLAUDE.md は自分用で全プロジェクト共通。./CLAUDE.md（または ./.claude/CLAUDE.md）はプロジェクト用でチーム共有。./CLAUDE.local.md はそのプロジェクトの自分だけのメモ（Gitに入れない）。</p>
+<p>複数ある場合は上書きではなく、すべてつなげて読み込まれます。</p>
+<p>/init でフォルダを調べて下書きを作れます。既にある場合は上書きせず改善案を出します。編集は /memory から。目安は1ファイル200行以内です。</p>
+<p>このほか、Claude が自分でメモを残す「auto memory」という仕組みもあります。</p>
+<p>画面の CLAUDE.md の中身は説明用の例です。</p></div>
+<div class="notes-src" id="notes-cmds"><p>入力欄で / を打つと、使えるコマンドとスキルの一覧が出ます。ここに挙げた12個は、すべて公式 Commands reference にある実在のコマンドです。</p>
+<p>困ったとき：/help、/doctor、/usage。会話を整える：/clear、/compact、/resume。やり直す・決める：/rewind、/permissions、/model。覚えさせる・広げる：/init、/memory、/skills。終了は /exit。</p>
+<p>コマンドは文の先頭に書いたときだけ認識されます。バージョンによって増減するので、最新は /help で確認してください。</p></div>
+<div class="notes-src" id="notes-keys"><p>ターミナル版のキー操作です（Interactive mode）。</p>
+<p>Esc：作業中の Claude を止めて指示し直す。それまでの作業は残ります。</p>
+<p>Esc を2回：入力欄が空なら巻き戻しメニュー（rewind）を開く。</p>
+<p>Shift+Tab：権限モードの切り替え。@ファイル名：ファイルを指名。\+Enter または Ctrl+J：改行。Ctrl+C：実行中は中断、何もしていなければ入力を消し、もう一度で終了。</p>
+<p>↑で入力履歴、先頭に ! でコマンドを直接実行できます。</p></div>
+<div class="notes-src" id="notes-skills"><p>スキルは、手順や指示を SKILL.md というファイルにまとめたものです。関係する場面では Claude が自分で使い、/スキル名 で直接呼ぶこともできます。</p>
+<p>置き場所は、自分用が ~/.claude/skills/名前/SKILL.md、プロジェクト用が .claude/skills/名前/SKILL.md です。</p>
+<p>以前の「カスタムコマンド（.claude/commands/）」はスキルに統合されました。古いものもそのまま動きます。</p>
+<p>description（いつ使うか）が特に大事です。公式も description を書くことを推奨しています。</p>
+<p>CLCでは経理の雛形に monthly-expense-check（月次の経費チェック）を作ってあります。画面の SKILL.md はそれを簡略化した例です。</p></div>
+<div class="notes-src" id="notes-trouble"><p>よくある詰まり方と公式の対処です。</p>
+<p>claude が見つからない：新しいターミナルを開き直す。それでもダメならPATHの問題で、公式 Troubleshoot installation の手順で直す。</p>
+<p>Windows：「The token '&&' is not a valid statement separator」は PowerShell にいる印、「'irm' is not recognized」は CMD にいる印。合う方のコマンドを使う。</p>
+<p>Codeタブ：アップグレード案内は有料プランが必要。</p>
+<p>長い会話：話題を変えるなら /clear、続けるなら /compact、使用量は /context。</p>
+<p>取り消し：/rewind または Esc 2回。CLAUDE.md が守られない：200行以内に絞り、/memory や /context で読み込まれているか確認。</p></div>
+<div class="notes-src" id="notes-reuse"><p>拾った画像から残すのは2つだけです。</p>
+<p>1つ目は頼み方の5要素（役割・文脈・タスク・制約・出力形式）。公式の「具体的に頼む」を分解したものとして使えます。</p>
+<p>2つ目は「初心者がやりがちな間違い」（依頼があいまい、目的がない、形式を伝えない、出力を確認しない など）。</p>
+<p>/summarize などの8個のコマンドは組み込みにはありません。「要約して」と普通に頼めば足ります。どうしても /名前 で呼びたいなら、自分でスキルを作れば実現できます。</p>
+<p>画像の100レッスン構成はチャット全般向けなので、Claude Code の始め方には本資料を使ってください。</p></div>
+<div class="notes-src" id="notes-next"><p>まとめです。1. アプリ版の Code タブで、練習用フォルダから始める。2. 最初は「調べて」から。頼むときは具体的に1つずつ。3. 慣れるまでは Manual か Plan で中身を見てから許可。4. 毎回言うことは CLAUDE.md、決まった手順はスキルに。</p>
+<p>Claude Code は更新が速く、既定値やコマンドが変わります。丸暗記より、/help を見たり Claude 本人に「〜のやり方は？」と聞いたりする方が確実です。</p>
+<p>公式の情報源：Quickstart、Desktop quickstart、Terminal guide、Commands reference、無料講座 Claude Code 101（Claude Academy）。</p></div>
+
+<script>
+(function(){
+  const stage=document.getElementById('stage');
+  const slides=[...document.querySelectorAll('.slide')];
+  const total=slides.length;
+  let cur=0;
+  const mq=matchMedia('(max-width: 820px) and (orientation: portrait)');
+  function fit(){
+    document.documentElement.classList.toggle('mobile',mq.matches);
+    if(mq.matches){stage.style.transform='';return}
+    const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform='scale('+s+')';
+  }
+  if(mq.addEventListener)mq.addEventListener('change',fit);
+  addEventListener('resize',fit);fit();
+
+  slides.forEach((s,i)=>{
+    if(i===0)return;
+    const f=document.createElement('div');f.className='ft';
+    f.innerHTML='<span class="lt">Claude Code はじめてガイド ｜ 2026年12月時点</span><span class="no">'+String(i+1).padStart(2,'0')+' / '+total+'</span>';
+    s.appendChild(f);
+  });
+
+  function go(i){
+    i=Math.max(0,Math.min(total-1,i));
+    slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.toggle('prev',k<i)});
+    cur=i;
+    document.getElementById('progress').style.width=((i+1)/total*100)+'%';
+    const src=document.getElementById('notes-'+slides[i].dataset.n);
+    document.getElementById('notesBody').innerHTML=src?src.innerHTML:'';
+    document.getElementById('notesHead').textContent='台本　'+(i+1)+' / '+total;
+    setStep(slides[i],0);
+    onEnter(slides[i]);
+    if(mq.matches)window.scrollTo(0,0);
+    try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+  }
+  function setStep(s,n){
+    s.dataset.cur=n;
+    s.querySelectorAll('[data-s]').forEach(el=>el.classList.toggle('on',+el.dataset.s<=n));
+    for(let k=1;k<=8;k++)s.classList.toggle('s'+k,k<=n);
+  }
+  function step(s){
+    const max=+s.dataset.steps||0,n=+s.dataset.cur||0;
+    if(n<max){setStep(s,n+1);return true}
+    return false;
+  }
+  function next(){if(step(slides[cur]))return;go(cur+1)}
+  function prev(){go(cur-1)}
+  document.getElementById('bNext').onclick=next;
+  document.getElementById('bPrev').onclick=prev;
+  let tx=null,ty=null;
+  addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY},{passive:true});
+  addEventListener('touchend',e=>{if(tx===null)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;tx=null;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?go(cur+1):go(cur-1)}},{passive:true});
+  const notes=document.getElementById('notes');
+  document.getElementById('bNotes').onclick=()=>notes.classList.toggle('show');
+  function full(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+  document.getElementById('bFull').onclick=full;
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+    else if(e.key==='n'||e.key==='N')notes.classList.toggle('show');
+    else if(e.key==='f'||e.key==='F')full();
+    else if(e.key==='Home')go(0);
+    else if(e.key==='End')go(total-1);
+  });
+  document.querySelectorAll('.fs,.sblk,.mo,.rcard,.reason').forEach(el=>el.addEventListener('click',()=>step(el.closest('.slide'))));
+  document.querySelectorAll('.ck').forEach(el=>el.addEventListener('click',()=>el.classList.toggle('on')));
+
+  const timers=[];
+  function later(f,ms){timers.push(setTimeout(f,ms))}
+  function onEnter(s){
+    timers.splice(0).forEach(clearTimeout);
+    s.querySelectorAll('.prow .bar').forEach((b,k)=>{
+      b.style.left=(b.dataset.l||0)+'%';b.style.width='0';
+      later(()=>{b.style.width=b.dataset.w+'%'},300+k*180);
+    });
+    s.querySelectorAll('.stack').forEach((st,k)=>{
+      st.querySelectorAll('i').forEach(i=>{i.style.width='0'});
+      later(()=>st.querySelectorAll('i').forEach(i=>{i.style.width=(i.dataset.v/20*100)+'%'}),300+k*200);
+    });
+  }
+
+  const probe=new Image();probe.onerror=()=>document.body.classList.add('noimg');
+  probe.src='https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=40&q=10&auto=format&fit=crop';
+  setTimeout(()=>document.getElementById('help').classList.add('hide'),6000);
+  const h=parseInt(location.hash.slice(1));go(h>0?h-1:0);
+})();
+</script>
+
+</body>
+</html>
