@@ -739,6 +739,31 @@ button{font-family:inherit;cursor:pointer}
 .ksbottom b{width:auto;min-width:68px;white-space:nowrap}
 .mobile .ag{min-height:0;padding:18px 14px 14px}
 .mobile .ag .ico{width:44px;height:44px}
+/* v4: one course */
+.onehd{display:flex;align-items:center;gap:16px;background:linear-gradient(90deg,#EAF4FF,#FFF3E3);border-radius:16px;padding:16px 22px;margin-bottom:16px}
+.onehd .badge{font-size:14px;font-weight:900;color:#fff;background:var(--safe);border-radius:30px;padding:5px 14px;white-space:nowrap}
+.onehd b{display:block;font-size:30px;font-weight:900;color:var(--ink)}
+.onehd span:not(.badge){font-size:17px;color:var(--ink2);font-weight:700}
+.one{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.core h4,.scenes h4{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:900;margin-bottom:12px}
+.core h4 .ico,.scenes h4 .ico{width:32px;height:32px;color:var(--safe)}
+.cr{display:grid;grid-template-columns:124px 1fr;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--rule)}
+.cr .k{font-size:16px;font-weight:900;color:#fff;background:var(--c);border-radius:8px;padding:6px 10px;text-align:center}
+.cr p{font-size:16.5px;line-height:1.55;font-weight:500}
+.sc{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.sc span{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700;background:#EAF4FF;border-radius:30px;padding:7px 14px}
+.sc .ico{width:22px;height:22px;color:var(--safe)}
+.scenes p{font-size:15.5px;color:var(--ink2);line-height:1.65}
+.fmt{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.fmt span{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700;background:var(--navy);color:#fff;border-radius:10px;padding:9px 14px}
+.fmt .ico{width:22px;height:22px;color:var(--b5)}
+.mobile .one{grid-template-columns:1fr}
+.mobile .onehd{flex-direction:column;align-items:flex-start;gap:8px}
+.mobile .onehd b{font-size:22px}
+.mobile .cr{grid-template-columns:96px 1fr}
+.mobile .fmt span{font-size:14px}
+.cr{grid-template-columns:116px 1fr}
+.cr p{font-size:16px}
 
 </style>
 </head>
@@ -792,7 +817,7 @@ button{font-family:inherit;cursor:pointer}
     <div class="cover-text">
       <div class="kicker fade d1">ゆり姐さんへのご提案 ｜ 合同会社CLC ｜ 2026年12月</div>
       <h1 class="fade d2">「一人じゃできない」を、<span class="hl2">チームで形にする</span></h1>
-      <p class="sub fade d3">Tアップ＆セットアップ講座　立ち上げプラン</p>
+      <p class="sub fade d3">人をつなぐ伝え方講座（Tアップ＆セットアップ）　立ち上げプラン</p>
       <div class="cover-chips fade d4"><span style="--c:var(--b1)"><svg class="ico"><use href="#i-video"/></svg>2月 無料Zoom</span><i>▶</i><span style="--c:var(--b3)"><svg class="ico"><use href="#i-heart"/></svg>個別相談</span><i>▶</i><span style="--c:var(--b4)"><svg class="ico"><use href="#i-room"/></svg>3月 モニター講座</span><i>▶</i><span style="--c:var(--b6)"><svg class="ico"><use href="#i-star"/></svg>4月〜 本講座</span></div>
     </div>
     <div class="brandbar"></div>
@@ -913,7 +938,7 @@ button{font-family:inherit;cursor:pointer}
         </ul>
       </div>
     </div>
-    <div class="premise fade d3"><span class="lb">前提</span><span><svg class="ico"><use href="#i-building"/></svg>CLCが事業として一緒にやる方針</span><span><svg class="ico"><use href="#i-calendar"/></svg>2月ごろにセミナーを始めたい</span><span><svg class="ico"><use href="#i-pin"/></svg>東京で対面講座</span></div>
+    <div class="premise fade d3"><span class="lb">前提</span><span><svg class="ico"><use href="#i-building"/></svg>CLCが事業として一緒にやる方針</span><span><svg class="ico"><use href="#i-calendar"/></svg>2月ごろにセミナーを始めたい</span><span><svg class="ico"><use href="#i-pin"/></svg>東京で対面講座</span><span><svg class="ico"><use href="#i-mic"/></svg>講師は平日週3日（9〜17時）</span></div>
   </div>
 </section>
 
@@ -934,7 +959,7 @@ button{font-family:inherit;cursor:pointer}
           <div class="lgrow"><div class="lgl">FP向け営業力講座（資格学校）<small>対面・3時間</small></div><div class="lgtrack"><i class="pt" style="left:22%"></i></div><div class="lgv">5,500円</div></div>
           <div class="lgrow"><div class="lgl">個別コーチング<small>1回・中価格帯</small></div><div class="lgtrack"><i class="rg" style="left:34.9%;width:23.9%"></i></div><div class="lgv">1〜3万円</div></div>
           <div class="lgrow"><div class="lgl">研修会社の公開講座<small>コミュニケーション・1日</small></div><div class="lgtrack"><i class="rg" style="left:58.8%;width:11.1%"></i></div><div class="lgv">3〜5万円</div></div>
-          <div class="lgrow us"><div class="lgl">★ゆり姐さんの講座（提案）<small>モニター1日 ／ 本講座 全3回</small></div><div class="lgtrack"><i class="rg y" style="left:50%;width:8.8%"></i><i class="rg y" style="left:77.2%;width:16.6%"></i></div><div class="lgv">2〜3万<br>7〜15万円</div></div>
+          <div class="lgrow us"><div class="lgl">★ゆり姐さんの講座（提案）<small>モニター1日 ／ 本講座 全4回</small></div><div class="lgtrack"><i class="rg y" style="left:50%;width:8.8%"></i><i class="rg y" style="left:77.2%;width:16.6%"></i></div><div class="lgv">2〜3万<br>7〜15万円</div></div>
           <p class="lgnote">目盛りは右へ行くほど間隔が広がります（安い価格の違いも見えるように）</p>
         </div>
       </div>
@@ -960,8 +985,8 @@ button{font-family:inherit;cursor:pointer}
       <div class="evc bad fade d2">
         <h3><svg class="ico"><use href="#i-warning"/></svg>このままだと詰まる点 <span>→ 打ち手</span></h3>
         <div class="evr"><span class="q">準備・事務を一人で回す前提</span><span class="a">CLCが受け持つ</span></div>
-        <div class="evr"><span class="q">2コース・3プランを最初から用意</span><span class="a">1コース・1日のモニター講座から</span></div>
-        <div class="evr"><span class="q">告知が「ネットワークビジネスのお悩み解決！」</span><span class="a">勧誘の場と見られないよう、呼び方を変える</span></div>
+        <div class="evr"><span class="q">2コース・3プランを最初から用意</span><span class="a">1つの講座にまとめ、1日のモニター講座から</span></div>
+        <div class="evr"><span class="q">告知が「ネットワークビジネスのお悩み解決！」</span><span class="a">業界を限らない呼び方「人をつなぐ伝え方講座」に</span></div>
         <div class="evr"><span class="q">セミナーの最後にその場で募集</span><span class="a">個別相談を挟む（売り込みゼロと揃える）</span></div>
         <div class="evr"><span class="q">価格の根拠がない</span><span class="a">相場から仮の価格を置き、受講生の声で見直す</span></div>
         <div class="evr"><span class="q">集客にSNSも想定</span><span class="a">人脈へのLINEと紹介に絞る</span></div>
@@ -1017,35 +1042,36 @@ button{font-family:inherit;cursor:pointer}
       <div class="eqop">＝</div>
       <div class="eqc res" style="--c:var(--b6)"><span class="eqi"><svg class="ico"><use href="#i-star"/></svg></span><div><b>講座事業</b><span>2月にスタート</span></div></div>
     </div>
-    <p class="msg-sub fade d2">始め方：紹介で仕事をする人向けのコース1本 → 無料Zoom → 個別相談 → 1日のモニター講座</p>
+    <p class="msg-sub fade d2">始め方：「人をつなぐ伝え方講座」1本 → 無料Zoom → 個別相談 → 1日のモニター講座</p>
     <div class="reasons">
       <div class="card reason" data-s="1" style="--c:var(--b1)"><div class="top"><span class="num">1</span><svg class="ico"><use href="#i-handshake"/></svg></div><span class="from">根拠：03 足りないもの・05 評価</span><h3>一人でやらなくていい</h3><p>苦手な作業（ページ・フォーム・入金・経理・スライドの仕上げ）はCLCが担当。講師に集中できます。</p></div>
       <div class="card reason" data-s="2" style="--c:var(--b3)"><div class="top"><span class="num">2</span><svg class="ico"><use href="#i-net"/></svg></div><span class="from">根拠：03 強み・06 必要な人数</span><h3>人脈がそのまま集客になる</h3><p>SNSがなくても、これまでの人脈にLINEで直接声をかけられます。講座が扱う悩みも、その人たちの悩みです。</p></div>
       <div class="card reason" data-s="3" style="--c:var(--b6)"><div class="top"><span class="num">3</span><svg class="ico"><use href="#i-seed"/></svg></div><span class="from">根拠：04 市場の価格・05 評価</span><h3>小さく始めて確かめられる</h3><p>1コース・1プラン・1日なら2月に間に合い、価格や内容を受講生の反応を見て決め直せます。</p></div>
     </div>
-    <div class="nodo fade d4"><span class="lb">今はやらないこと</span><span class="x">職場向けコースの同時スタート</span><span class="x">3つの料金プランの同時販売</span><span class="x">SNSでの集客</span></div>
+    <div class="nodo fade d4"><span class="lb">今はやらないこと</span><span class="x">業界ごとに別のコースを作ること</span><span class="x">3つの料金プランの同時販売</span><span class="x">SNSでの集客</span></div>
   </div>
 </section>
 
 <!-- ================= 07 コース ================= -->
 <section class="slide" data-n="course">
-  <header class="hd"><span class="chap">比較と結論 ｜ 09 最初のコース</span><h2>まずは「紹介・人脈で仕事をする人」向けから</h2></header>
+  <header class="hd"><span class="chap">比較と結論 ｜ 09 講座の形</span><h2>講座は1つ。練習する場面は受講生が選ぶ</h2></header>
   <div class="body">
-    <div class="courses">
-      <div class="card course main fade d1"><span class="badge">まずはここから</span>
-        <h3><svg class="ico"><use href="#i-net"/></svg>A：紹介・人脈で仕事をする人向け</h3>
-        <div class="crow"><span class="k">対象</span><div>保険・代理店・紹介営業・ネットワークビジネス・コミュニティ運営など</div></div>
-        <div class="crow"><span class="k">悩み</span><div class="chips"><span class="chip">アポが取れない</span><span class="chip">断られるのが怖い</span><span class="chip">価値をうまく伝えられない</span><span class="chip">勧誘っぽくなって関係がぎくしゃく</span></div></div>
-        <div class="crow"><span class="k">切り口</span><div>売り込みゼロで「ぜひ話を聞きたい」とお願いされるTアップ＆セットアップ術</div></div>
-        <div class="crow"><span class="k">告知での<br>呼び方</span><div class="callname">「紹介・人脈で仕事をする方へ」</div></div>
+    <div class="onehd fade d1"><span class="badge">講座名</span><div><b>人をつなぐ伝え方講座</b><span>紹介・営業・対面で「ぜひ話を聞きたい」と言われる型</span></div></div>
+    <div class="one">
+      <div class="card core fade d2">
+        <h4><svg class="ico"><use href="#i-board"/></svg>中身は全員共通の型</h4>
+        <div class="cr"><span class="k" style="--c:var(--b1)">Tアップ</span><p>紹介する相手の価値を、聞き手に伝わる形で高めて伝える</p></div>
+        <div class="cr"><span class="k" style="--c:var(--b3)">セットアップ</span><p>話を聞いてもらう場（日時・目的・期待）を整える</p></div>
+        <div class="cr"><span class="k" style="--c:var(--b6)">マインド</span><p>断られる怖さを手放し、相手への貢献に意識を向ける</p></div>
       </div>
-      <div class="card course sub fade d2"><span class="badge">4月以降に検討</span>
-        <h3><svg class="ico"><use href="#i-building"/></svg>B：職場のコミュニケーション向け</h3>
-        <div class="crow"><span class="k">対象</span><div>会社員・チームリーダー・管理職・営業職</div></div>
-        <div class="crow"><span class="k">悩み</span><div class="chips"><span class="chip">話が伝わらない</span><span class="chip">会議の空気づくりが苦手</span><span class="chip">提案が通りにくい</span></div></div>
-        <div class="crow"><span class="k">後回しの<br>理由</span><div>会社員に届く集客の道がまだない。「Tアップ」という言葉も通じにくいので、名前から作り直す</div></div>
+      <div class="card scenes fade d3">
+        <h4><svg class="ico"><use href="#i-users"/></svg>練習は、自分の場面を持ち込む</h4>
+        <div class="sc"><span><svg class="ico"><use href="#i-handshake"/></svg>営業</span><span><svg class="ico"><use href="#i-net"/></svg>紹介</span><span><svg class="ico"><use href="#i-link"/></svg>ネットワークビジネス</span><span><svg class="ico"><use href="#i-building"/></svg>職場・社内</span><span><svg class="ico"><use href="#i-heart"/></svg>コミュニティ</span></div>
+        <p>3人1組（話す人・聞く人・見て伝える人）でロープレ。場面が混ざると、他の業界のやり方からも学べます。</p>
       </div>
     </div>
+    <div class="fmt fade d4"><span><svg class="ico"><use href="#i-calendar"/></svg>全4回・2週間おき（約7週間）</span><span><svg class="ico"><use href="#i-room"/></svg>1回3.5時間・対面</span><span><svg class="ico"><use href="#i-users"/></svg>定員6人（最少3人で開講）</span><span><svg class="ico"><use href="#i-target"/></svg>回の間に現場で試し、次の回で報告</span></div>
+    <p class="small fade d5" style="margin-top:10px">TアップとセットアップをこうまとめたのはGemini案をもとにした仮の言い方です。ゆり姐さんの言葉で直します。</p>
   </div>
 </section>
 
@@ -1095,7 +1121,7 @@ button{font-family:inherit;cursor:pointer}
       <div class="fa" data-s="4" style="--c:var(--b3)">▶</div>
       <div class="fs" data-s="4" style="--c:var(--b4)"><span class="n">STEP 4</span><svg class="ico"><use href="#i-room"/></svg>モニター講座<br>1日（4〜5時間）<span class="when">3月・目黒区内</span></div>
       <div class="fa" data-s="5" style="--c:var(--b4)">▶</div>
-      <div class="fs last" data-s="5" style="--c:var(--b6)"><span class="n">STEP 5</span><svg class="ico"><use href="#i-star"/></svg>本講座<br>全3回（月1回）<span class="when">4月〜</span></div>
+      <div class="fs last" data-s="5" style="--c:var(--b6)"><span class="n">STEP 5</span><svg class="ico"><use href="#i-star"/></svg>本講座<br>全4回（2週間おき）<span class="when">4月〜</span></div>
     </div>
     <div class="flow-note">
       <div class="on-fade" data-s="1">まずは知り合いから。<br>紹介もお願いする</div>
@@ -1158,11 +1184,11 @@ button{font-family:inherit;cursor:pointer}
     <div class="pchart">
       <div class="paxis"><span style="left:0%">0</span><span style="left:25%">5万</span><span style="left:50%">10万</span><span style="left:75%">15万</span><span style="left:100%">20万円</span></div>
       <div class="prow"><div class="grid"></div><div class="pl">モニター講座（3月）<small>1日講座＋個別相談60分×1</small></div><div class="band" style="left:20%;width:20%"></div><div class="bar rng" data-l="0" data-w="15"></div><div class="pv">2〜3万円<small>相場 4〜8万円</small></div></div>
-      <div class="prow"><div class="grid"></div><div class="pl">本講座 ベーシック<small>全3回（月1回・各4時間）</small></div><div class="band" style="left:45%;width:30%"></div><div class="bar" data-l="0" data-w="35"></div><div class="pv">7万円前後<small>相場 9〜15万円</small></div></div>
-      <div class="prow main"><div class="grid"></div><div class="pl">本講座 スタンダード ★主力<small>全3回＋個別相談60分×1</small></div><div class="band" style="left:50%;width:40%"></div><div class="bar" data-l="0" data-w="45"></div><div class="pv">9万円前後<small>相場 10〜18万円</small></div></div>
-      <div class="prow"><div class="grid"></div><div class="pl">本講座 プレミアム<small>全3回＋個別60分×2＋3か月チャット</small></div><div class="bar" data-l="0" data-w="75"></div><div class="pv">15万円前後<small>参考：コーチング月3〜8万円</small></div></div>
+      <div class="prow"><div class="grid"></div><div class="pl">本講座 ベーシック<small>全4回（2週間おき・各3.5時間）</small></div><div class="band" style="left:35%;width:25%"></div><div class="bar" data-l="0" data-w="35"></div><div class="pv">7万円前後<small>相場 7〜12万円</small></div></div>
+      <div class="prow main"><div class="grid"></div><div class="pl">本講座 スタンダード ★主力<small>全4回＋個別相談60分×1</small></div><div class="band" style="left:40%;width:35%"></div><div class="bar" data-l="0" data-w="45"></div><div class="pv">9万円前後<small>相場 8〜15万円</small></div></div>
+      <div class="prow"><div class="grid"></div><div class="pl">本講座 プレミアム<small>全4回＋個別60分×2＋3か月チャット</small></div><div class="bar" data-l="0" data-w="75"></div><div class="pv">15万円前後<small>参考：コーチング月3〜8万円</small></div></div>
     </div>
-    <div class="plegend"><span><i style="background:repeating-linear-gradient(135deg,#DCEBFB 0 4px,#EAF4FF 4px 8px);border:1px dashed #9CC3EE"></i>世の中の相場（研修会社の1日講座1人3〜5万円、個別コーチング1回1〜3万円から計算）</span><span><i style="background:var(--safe)"></i>提案する価格</span></div>
+    <div class="plegend"><span><i style="background:repeating-linear-gradient(135deg,#DCEBFB 0 4px,#EAF4FF 4px 8px);border:1px dashed #9CC3EE"></i>世の中の相場（研修会社の1日講座1人3〜5万円を1日6時間と仮定、個別コーチング1回1〜3万円から計算）</span><span><i style="background:var(--safe)"></i>提案する価格</span></div>
     <div class="pnotes">
       <div class="card"><b>会場費の目安</b>：目黒区民センターの集会室（24人まで）は、会社として借りて有料講座で使うと1日（2区分）約1.1万円。</div>
       <div class="card"><b>提案価格は仮説です</b>：相場をもとにした目安で、実績の数字ではありません。決めるのはゆり姐さんとCLCです。</div>
@@ -1185,7 +1211,7 @@ button{font-family:inherit;cursor:pointer}
     <div class="ba fade d4">
       <div class="bx before"><small>BEFORE（Gemini案の告知）</small>＼ ネットワークビジネスのお悩み解決！ ／<br>★ 知っているだけで結果が変わる！ ★</div>
       <div class="arr">▶</div>
-      <div class="bx after"><small>AFTER（おすすめ）</small>＼ 紹介・人脈で仕事をする方へ ／<br>★ 結果が変わる、きっかけに ★</div>
+      <div class="bx after"><small>AFTER（おすすめ）</small>＼ 紹介や営業など、対面で人と話す方へ ／<br>★ 結果が変わる、きっかけに ★</div>
     </div>
   </div>
 </section>
@@ -1201,19 +1227,19 @@ button{font-family:inherit;cursor:pointer}
           <rect width="470" height="470" fill="url(#fbg)"/>
           <g opacity=".9"><circle cx="360" cy="200" r="54" fill="#F3D6BC"/><path d="M262 360c4-68 44-104 98-104s94 36 98 104z" fill="#8FB8E8"/><rect x="250" y="318" width="120" height="76" rx="6" fill="#16233A"/><rect x="258" y="326" width="104" height="58" rx="3" fill="#65CCFE" opacity=".55"/><path d="M236 394h148" stroke="#16233A" stroke-width="6" stroke-linecap="round"/></g>
           <text x="370" y="438" text-anchor="middle" font-size="11" fill="#5A6B82" font-family="Noto Sans JP">ここに本人の笑顔の写真</text>
-          <rect x="22" y="22" width="300" height="38" rx="19" fill="#16233A"/><text x="172" y="47" text-anchor="middle" fill="#fff" font-size="16" font-weight="700" font-family="Noto Sans JP">＼ 紹介・人脈で仕事をする方へ ／</text>
+          <rect x="22" y="22" width="372" height="38" rx="19" fill="#16233A"/><text x="208" y="47" text-anchor="middle" fill="#fff" font-size="16" font-weight="700" font-family="Noto Sans JP">＼ 紹介や営業など、対面で人と話す方へ ／</text>
           <text x="26" y="98" font-size="17" font-weight="700" fill="#16233A" font-family="Noto Sans JP">アポが取れない… 断られるのが怖い…</text>
           <text x="26" y="122" font-size="15" fill="#16233A" font-family="Noto Sans JP">そんなあなたへ</text>
           <text x="26" y="178" font-size="30" font-weight="900" fill="#F88039" stroke="#16233A" stroke-width="5" paint-order="stroke" font-family="Noto Sans JP">★ 結果が変わる、</text>
           <text x="58" y="218" font-size="30" font-weight="900" fill="#FEDA37" stroke="#16233A" stroke-width="5" paint-order="stroke" font-family="Noto Sans JP">きっかけに ★</text>
-          <text x="26" y="262" font-size="15" font-weight="700" fill="#2B5FA8" font-family="Noto Sans JP">信頼されるプロになる</text>
-          <text x="26" y="288" font-size="18" font-weight="900" fill="#16233A" font-family="Noto Sans JP">Tアップ＆セットアップ</text>
+          <text x="26" y="262" font-size="15" font-weight="700" fill="#2B5FA8" font-family="Noto Sans JP">Tアップ＆セットアップで学ぶ</text>
+          <text x="26" y="288" font-size="18" font-weight="900" fill="#16233A" font-family="Noto Sans JP">人をつなぐ伝え方講座</text>
           <text x="26" y="312" font-size="18" font-weight="900" fill="#16233A" font-family="Noto Sans JP">入門セミナー</text>
-          <rect x="0" y="410" width="470" height="60" fill="#16233A"/><text x="22" y="436" font-size="14" font-weight="700" fill="#fff" font-family="Noto Sans JP">【日時】2月〇日（〇）20:00〜 ／ Zoom ／ 参加無料</text><text x="22" y="458" font-size="11.5" fill="#B9C7DA" font-family="Noto Sans JP">主催：合同会社CLC</text>
+          <rect x="0" y="410" width="470" height="60" fill="#16233A"/><text x="22" y="436" font-size="14" font-weight="700" fill="#fff" font-family="Noto Sans JP">【日時】2月〇日（〇）〇時〜 ／ Zoom ／ 参加無料</text><text x="22" y="458" font-size="11.5" fill="#B9C7DA" font-family="Noto Sans JP">主催：合同会社CLC</text>
         </svg>
       </div>
       <div class="fpts">
-        <div class="card fpt fade d2"><span class="n">1</span><div><b>上の帯：誰に向けた案内か</b><p>「紹介・人脈で仕事をする方へ」。ネットワークビジネスに限らず、保険や代理店の人にも届く言い方に。</p></div></div>
+        <div class="card fpt fade d2"><span class="n">1</span><div><b>上の帯：誰に向けた案内か</b><p>「紹介や営業など、対面で人と話す方へ」。業界を限らず、営業・保険・自営業・ネットワークビジネスの人にも届く言い方に。</p></div></div>
         <div class="card fpt fade d3"><span class="n">2</span><div><b>悩みへの共感</b><p>「アポが取れない… 断られるのが怖い…」で、自分のことだと思ってもらう。</p></div></div>
         <div class="card fpt fade d4"><span class="n">3</span><div><b>いちばん大きく：約束しすぎない一言</b><p>黄色や白に黒のふち取りで、ひと回り大きく太く。成果を保証する言い方は避ける。</p></div></div>
         <div class="card fpt fade d5"><span class="n">4</span><div><b>写真は本人の笑顔</b><p>明るいカフェや自宅でノートPCを開き、カメラに微笑みかける上半身の写真。やわらかい加工で。</p></div></div>
@@ -1233,7 +1259,7 @@ button{font-family:inherit;cursor:pointer}
       <div class="mo" data-s="2" style="--c:var(--b2)"><div class="dot">1月</div><div class="mcard"><div class="who2 y">ゆり姐さん</div><p>90分の中身を固め、リハーサル1回。下旬からLINEで声かけ</p><div class="who2 c">CLC</div><p>スライド・告知画像・申し込みフォーム・規約・特商法の表示・入金方法</p><div class="who2 o">できあがるもの</div><p class="out">セミナー一式・参加予約</p></div></div>
       <div class="mo" data-s="3" style="--c:var(--b3)"><div class="dot">2月</div><div class="mcard"><div class="who2 y">ゆり姐さん</div><p>無料Zoomを3〜4回。希望者と個別相談</p><div class="who2 c">CLC</div><p>受付・日程調整・参加者への連絡</p><div class="who2 o">できあがるもの</div><p class="out">モニター講座の申し込み4〜6人</p></div></div>
       <div class="mo" data-s="4" style="--c:var(--b4)"><div class="dot">3月</div><div class="mcard"><div class="who2 y">ゆり姐さん</div><p>1日のモニター講座（目黒区内）。感想と写真をもらう</p><div class="who2 c">CLC</div><p>会場・入金の管理</p><div class="who2 o">できあがるもの</div><p class="out">受講生の声・改善点</p></div></div>
-      <div class="mo" data-s="5" style="--c:var(--b6)"><div class="dot">4月〜</div><div class="mcard"><div class="who2 y">ゆり姐さん</div><p>振り返りと、全3回の本講座の中身づくり</p><div class="who2 c">CLC</div><p>本講座の募集ページと料金プラン</p><div class="who2 o">できあがるもの</div><p class="out">本講座の募集開始</p></div></div>
+      <div class="mo" data-s="5" style="--c:var(--b6)"><div class="dot">4月〜</div><div class="mcard"><div class="who2 y">ゆり姐さん</div><p>振り返りと、全4回の本講座の中身づくり</p><div class="who2 c">CLC</div><p>本講座の募集ページと料金プラン</p><div class="who2 o">できあがるもの</div><p class="out">本講座の募集開始</p></div></div>
     </div>
     <div class="first fade d6"><svg class="ico"><use href="#i-flag"/></svg><div>今週の最初の一歩：<b>声をかける人をまず50人書き出し、「知り合い」と「紹介してくれそうな人」に分けておく</b></div></div>
   </div>
@@ -1247,7 +1273,7 @@ button{font-family:inherit;cursor:pointer}
       <div class="card ck fade d1"><span class="box"><svg class="ico"><use href="#i-check"/></svg></span><div><b>2月に始めたいのは、無料Zoomですか、有料の講座ですか</b><p>この提案は「2月に無料Zoom、3月にモニター講座」と読んでいます</p></div><span class="who3">ゆり姐さん</span></div>
       <div class="card ck fade d2"><span class="box"><svg class="ico"><use href="#i-check"/></svg></span><div><b>声をかけられる人は、どんな人が何人くらいいますか</b><p>自分の組織の外の人（以前の仕事の知人など）がどれくらいいるか</p></div><span class="who3">ゆり姐さん</span></div>
       <div class="card ck fade d3"><span class="box"><svg class="ico"><use href="#i-check"/></svg></span><div><b>講師・セミナーの経験と、Tアップで出した実績</b><p>告知に書ける事実を集めます</p></div><span class="who3">ゆり姐さん</span></div>
-      <div class="card ck fade d4"><span class="box"><svg class="ico"><use href="#i-check"/></svg></span><div><b>準備に使える時間は、週に何時間くらいですか</b><p>1月の準備の量を決めます</p></div><span class="who3">ゆり姐さん</span></div>
+      <div class="card ck fade d4"><span class="box"><svg class="ico"><use href="#i-check"/></svg></span><div><b>Zoomは夜（20時ごろ）もできますか</b><p>平日の昼だけなら、セミナーの時間を昼にします</p></div><span class="who3">ゆり姐さん</span></div>
       <div class="card ck fade d5"><span class="box"><svg class="ico"><use href="#i-check"/></svg></span><div><b>価格の幅はこれで良いですか</b><p>モニター講座2〜3万円、本講座7〜15万円</p></div><span class="who3">ゆり姐さん・CLC</span></div>
     </div>
     <p class="hint" style="margin-top:10px">押すとチェックが付きます（この画面の中だけで、保存はされません）</p>
@@ -1281,7 +1307,7 @@ button{font-family:inherit;cursor:pointer}
 <div id="nav"><button id="bPrev" aria-label="前へ">◀</button><button id="bNext" aria-label="次へ">▶</button><button class="wide" id="bNotes">台本</button><button class="wide" id="bFull">全画面</button></div>
 <div id="notes"><h4 id="notesHead">台本</h4><div id="notesBody"></div></div>
 <div id="help">← → でスライド移動・N で台本・F で全画面</div>
-<div class="notes-src" id="notes-title"><p>ゆり姐さんから相談のあった「Tアップ＆セットアップ講座」を、CLCの事業として一緒に形にするための提案です。</p>
+<div class="notes-src" id="notes-title"><p>ゆり姐さんから相談のあったTアップ＆セットアップの講座（講座名「人をつなぐ伝え方講座」）を、CLCの事業として一緒に形にするための提案です。</p>
 <p>この資料は、Geminiとの相談で作った設計図をまず分析し、そのうえで「何から・誰が・いつ・いくらで」始めるかを決められるように整理しました。</p>
 <p>→キー（スマホは▶）で進みます。図がある画面は、押すたびに図が1段ずつ動きます。</p></div>
 <div class="notes-src" id="notes-agenda"><p>この資料は4つの部分に分かれています。①受け止め（何をやりたいか）→ ②分析 → ③比較と結論 → ④進め方。</p>
@@ -1311,20 +1337,21 @@ button{font-family:inherit;cursor:pointer}
 <div class="notes-src" id="notes-ketsuron"><p>ここまでの分析から、結論は「CLCと組んで、小さく始めて、確かめながら広げる」です。</p>
 <p>理由は3つ。①苦手な作業はCLCが持つので、一人でやらなくていい。②SNSがなくても、これまでの人脈に直接声をかけられる。③1コース・1プラン・1日なら2月に間に合い、反応を見て決め直せる。</p>
 <p>逆に、職場向けコースの同時スタート、3つの料金プランの同時販売、SNSでの集客は、今はやりません。準備が増えて2月に間に合わなくなるためです。</p></div>
-<div class="notes-src" id="notes-course"><p>Gemini案ではコースが2つありました。まずは「紹介・人脈で仕事をする人」向けのAから始めます。</p>
-<p>理由は、ゆり姐さんの人脈にいる人たちの悩みそのものだからです。告知では「紹介・人脈で仕事をする方へ」と呼び、保険・代理店・紹介営業の人にも届く言い方にします。</p>
-<p>職場向けのBは、会社員に届く集客の道がまだないので、4月以降に検討します。</p></div>
+<div class="notes-src" id="notes-course"><p>講座は1つにまとめ、名前は「人をつなぐ伝え方講座」にします。紹介・営業・ネットワークビジネス・職場・コミュニティのどこでも使える、対面で人とつなぐ技術の講座です。</p>
+<p>中身は全員共通の型です。Tアップ（紹介する相手の価値を、聞き手に伝わる形で高めて伝える）、セットアップ（話を聞いてもらう場を整える）、マインド（断られる怖さを手放し、相手への貢献に意識を向ける）。この言い方はGemini案をもとにした仮のもので、ゆり姐さんの言葉で直します。</p>
+<p>練習は3人1組のロープレで、受講生が自分の場面を持ち込みます。6人なら2組できて、全員が毎回練習できます。</p>
+<p>形は全4回・2週間おき（約7週間）・1回3.5時間。月1回×3回だと間が4週間あいて、習ったことを試す前に忘れたり途中で抜けたりしやすいので、2週間おきにして「習う、現場で試す、報告して直す」を3回まわします。</p></div>
 <div class="notes-src" id="notes-roles"><p>役割は「伝える・声をかける」と「仕組み・お金・資料」に分けます。</p>
 <p>ゆり姐さんは、講座の中身、LINEでの声かけ、Zoomの講師、個別相談に集中。CLCは、スライドや告知画像の仕上げ、申し込みページ、フォーム、規約、受付、入金、経理、会場予約を受け持ちます。</p>
 <p>告知に使う写真と内容の最終確認は、ゆり姐さんにお願いします。</p></div>
 <div class="notes-src" id="notes-flow"><p>受講生がたどる道のりを5つに分けました。押すたびに人のアイコンが1つずつ進みます。</p>
-<p>STEP1 声かけ（1月下旬〜）→ STEP2 無料Zoom（2月に3〜4回）→ STEP3 個別相談30分 → STEP4 3月に1日のモニター講座 → STEP5 4月から全3回の本講座。</p>
+<p>STEP1 声かけ（1月下旬〜）→ STEP2 無料Zoom（2月に3〜4回）→ STEP3 個別相談30分 → STEP4 3月に1日のモニター講座 → STEP5 4月から全4回（2週間おき）の本講座。</p>
 <p>ポイントは、無料Zoomの場で売り込まず、個別相談で「この人に合うか」を確かめてから申し込んでもらうことです。講座が教える「売り込みゼロ」と、集客のやり方をそろえます。</p></div>
 <div class="notes-src" id="notes-seminar"><p>無料Zoomは90分。4つのパートで組み立てます。</p>
 <p>①なぜ多くの人がTアップで失敗するのか（共感）②明日から使える型・フレーズを1つ深く、プチワークで試す ③スキルを活かすマインドの大切さ ④最後の10分で個別相談の案内。</p>
 <p>ゴールは「1つ持ち帰れた」と感じてもらい、自分の場合を相談したくなってもらうことです。各パートの時間配分はリハーサルで決めます。</p></div>
 <div class="notes-src" id="notes-price"><p>価格の目安です。斜線の帯が世の中の相場、色の棒が提案する価格です。</p>
-<p>研修会社の1日公開講座は1人3〜5万円前後、個別コーチングは1回1〜3万円が中価格帯です。そこから計算すると、モニター講座の相場は4〜8万円、全3回の本講座は9〜15万円になります。</p>
+<p>研修会社の1日公開講座は1人3〜5万円前後、個別コーチングは1回1〜3万円が中価格帯です。1日を6時間と仮定して計算すると、モニター講座の相場は4〜8万円、全4回（計14時間）の本講座は7〜12万円になります。</p>
 <p>最初は実績がないので、モニター講座は2〜3万円（感想と写真の協力が条件）、本講座はベーシック7万円前後、主力のスタンダード9万円前後、プレミアム15万円前後を提案します。どれも相場からの仮説で、受講生の声がそろったら見直します。</p>
 <p>会場は、目黒区民センターの集会室（24人まで）なら、有料講座で1日借りて約1.1万円です。</p></div>
 <div class="notes-src" id="notes-rules"><p>始める前に守る線が3つあります。</p>
@@ -1332,13 +1359,14 @@ button{font-family:inherit;cursor:pointer}
 <p>②ネットで申し込みを受ける有料講座には、特定商取引法の表示が必要です。販売者はCLCなので、ゆり姐さん個人の住所などを出す必要はありません。キャンセル規定も先に決めます。</p>
 <p>③「必ず」「魔法の」など、成果を保証すると受け取られる言葉は避けます。告知の言い方も、右下のように直すことをおすすめします。法律面は、規約を作るときに専門家へ確認します。</p></div>
 <div class="notes-src" id="notes-flyer"><p>LINEで送る告知画像のイメージです。人物はイラストの仮置きで、実際はゆり姐さんの笑顔の写真を入れます。</p>
-<p>上の帯で誰に向けた案内かを示し、悩みへの共感、いちばん大きな一言、講座名、下の帯に日時と主催、の順に並べます。</p>
+<p>上の帯で「紹介や営業など、対面で人と話す方へ」と誰に向けた案内かを示し、悩みへの共感、いちばん大きな一言、講座名、下の帯に日時と主催、の順に並べます。</p>
 <p>申し込み先のリンクは画像には入れず、LINEの本文に貼ります。</p></div>
 <div class="notes-src" id="notes-schedule"><p>12月から4月までの進め方です。押すたびに1か月ずつ進みます。</p>
 <p>12月は決めること（対象の言い方・3月の講座の日・価格の幅）と、声をかける人をまず50人書き出すこと。1月は90分の中身とリハーサル、CLCは告知画像やフォームなど一式を準備。下旬から声かけ。</p>
 <p>2月に無料Zoomと個別相談、3月に1日のモニター講座、4月から本講座の募集です。</p>
 <p>今週の最初の一歩は、声をかける人をまず50人書き出し、「知り合い」と「紹介してくれそうな人」に分けておくことです。</p></div>
 <div class="notes-src" id="notes-check"><p>ここは、ゆり姐さんに答えていただきたいことです。答えによって計画を調整します。</p>
+<p>Zoomの時間は、夜（20時ごろ）ができなければ平日の昼にします。</p>
 <p>特に1つ目の「2月に始めたいのは無料Zoomか、有料の講座か」で、スケジュールが変わります。この提案は「2月に無料Zoom、3月にモニター講座」と読んで作っています。</p></div>
 <div class="notes-src" id="notes-sources"><p>価格の相場、会場費、申し込み率の目安、特定商取引法の出典です。閲覧日は2026年12月11日。</p>
 <p>比較の点数、提案価格、申し込み率は見立てで、実績の数字ではありません。</p></div>
